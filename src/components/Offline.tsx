@@ -17,7 +17,16 @@ export function Offline() {
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register(`${base}/sw.js`, { scope: `${base}/` }).catch(() => {});
+      navigator.serviceWorker
+        .register(`${base}/sw.js`, { scope: `${base}/` })
+        .then((reg) => {
+          // Проверяем обновление сразу и при каждом возврате на вкладку,
+          // иначе телефон может неделю показывать старую версию сайта.
+          reg.update().catch(() => {});
+          const recheck = () => { if (!document.hidden) reg.update().catch(() => {}); };
+          document.addEventListener("visibilitychange", recheck);
+        })
+        .catch(() => {});
     }
     const update = () => setOffline(!navigator.onLine);
     update();
