@@ -27,6 +27,7 @@ const HUB: { href: string; icon: IconName; motif: MotifName; tint: string }[] = 
   { href: "/stays/", icon: "bed", motif: "kochkor", tint: "rgba(142,36,32,.09)" },
   { href: "/map/", icon: "pin", motif: "bugu", tint: "rgba(43,95,126,.10)" },
   { href: "/guide/", icon: "book", motif: "itkuyruk", tint: "rgba(176,122,40,.11)" },
+  { href: "/trip/", icon: "calendar", motif: "gul", tint: "rgba(47,107,107,.11)" },
   { href: "/history/", icon: "mount", motif: "tumar", tint: "rgba(122,82,48,.10)" },
   { href: "/stories/", icon: "chat", motif: "kyial", tint: "rgba(79,107,58,.10)" },
   { href: "/experiences/", icon: "horse", motif: "gul", tint: "rgba(168,91,43,.10)" },

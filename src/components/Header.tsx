@@ -26,6 +26,7 @@ export function Header() {
             { href: "/stays/", label: t.nav.stays },
             { href: "/map/", label: t.common.mapPage },
             { href: "/guide/", label: t.nav.guide },
+            { href: "/trip/", label: t.nav.trip },
             { href: "/history/", label: t.common.history },
             { href: "/stories/", label: t.common.stories },
             { href: "/experiences/", label: t.nav.experiences },
@@ -61,7 +62,7 @@ export function TabBar() {
     { href: "/stays/", label: t.nav.stays, icon: "bed", active: path.startsWith("/stays") || path.startsWith("/place") },
     { href: "/map/", label: t.common.mapPage, icon: "pin", active: path.startsWith("/map") },
     { href: "/guide/", label: t.nav.guide, icon: "book", active: path.startsWith("/guide") },
-    { href: "/stories/", label: t.common.stories, icon: "chat", active: path.startsWith("/stories") || path.startsWith("/history") },
+    { href: "/trip/", label: t.nav.trip, icon: "calendar", active: path.startsWith("/trip") },
     { href: "/bookings/", label: t.nav.bookings, icon: "check", active: path.startsWith("/bookings") },
   ];
 
@@ -114,6 +115,7 @@ export function Footer() {
               <Link href="/stays/" className={link}>{t.nav.stays}</Link>
               <Link href="/map/" className={link}>{t.common.mapPage}</Link>
               <Link href="/guide/" className={link}>{t.nav.guide}</Link>
+              <Link href="/trip/" className={link}>{t.nav.trip}</Link>
               <Link href="/history/" className={link}>{t.common.history}</Link>
             </div>
             <div className="flex flex-col gap-2">
