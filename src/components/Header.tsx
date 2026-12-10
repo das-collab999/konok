@@ -2,54 +2,144 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLang } from "@/lib/i18n";
+import { useEffect, useState } from "react";
+import { PLACES } from "@/data/places";
+import { useFavourites } from "@/lib/favourites";
+import { pick, useLang } from "@/lib/i18n";
 import { LangPicker } from "./LangPicker";
 import { Icon, Tunduk, type IconName } from "./ui";
 
 export function Header() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const path = usePathname() ?? "/";
-  const nav = "inline-flex h-11 items-center text-[13px] font-medium tracking-[0.04em] text-fg-muted no-underline transition-colors hover:text-fg";
+  const fav = useFavourites();
+  const [menu, setMenu] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const nav = "inline-flex h-11 items-center text-[14px] font-semibold text-fg-muted no-underline transition-colors hover:text-ink";
+
+  useEffect(() => { setMenu(false); setDrawer(false); }, [path]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 10);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  useEffect(() => {
+    document.body.style.overflow = drawer ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [drawer]);
+
+  const links = [
+    { href: "/stays/", label: t.nav.stays },
+    { href: "/map/", label: t.common.mapPage },
+    { href: "/guide/", label: t.nav.guide },
+    { href: "/trip/", label: t.nav.trip },
+    { href: "/history/", label: t.common.history },
+    { href: "/stories/", label: t.common.stories },
+    { href: "/experiences/", label: t.nav.experiences },
+    { href: "/bookings/", label: t.nav.bookings },
+    { href: "/hosts/", label: t.nav.hosts },
+  ];
+  const saved = PLACES.filter((p) => fav.has(p.slug));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-cream/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-5 px-5 sm:h-20 sm:px-10">
-        <Link href="/" className="flex h-11 items-center gap-2.5 text-fg no-underline">
-          <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-accent text-cream sm:h-9 sm:w-9">
+    <>
+    <header className={`sticky top-0 z-50 border-b border-rule/70 backdrop-blur-[14px] transition-shadow ${scrolled ? "bg-cream/[.97] shadow-[0_4px_16px_rgba(15,53,48,.06)]" : "bg-cream/[.88]"}`}>
+      <div className="relative mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-5 px-5 sm:h-[76px] sm:px-10">
+        <Link href="/" className="flex h-11 flex-none items-center gap-2.5 text-fg no-underline">
+          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[11px] bg-[linear-gradient(135deg,var(--color-ink),var(--color-teal))] text-white sm:h-[38px] sm:w-[38px]">
             <Tunduk size={20} strokeWidth={1.6} />
           </span>
-          <span className="display text-[20px] leading-none sm:text-[26px]">Конок</span>
+          <span className="flex flex-col leading-[1.05]">
+            <strong className="text-[16px] font-bold uppercase tracking-[0.06em] text-ink">Конок</strong>
+            <small className="text-[11.5px] font-semibold text-fg-muted">Кыргызстан</small>
+          </span>
         </Link>
 
-        <nav aria-label={t.common.sections} className="hidden items-center gap-5 lg:flex xl:gap-6">
-          {[
-            { href: "/stays/", label: t.nav.stays },
-            { href: "/map/", label: t.common.mapPage },
-            { href: "/guide/", label: t.nav.guide },
-            { href: "/trip/", label: t.nav.trip },
-            { href: "/history/", label: t.common.history },
-            { href: "/stories/", label: t.common.stories },
-            { href: "/experiences/", label: t.nav.experiences },
-            { href: "/bookings/", label: t.nav.bookings },
-            { href: "/hosts/", label: t.nav.hosts },
-          ].map((i) => {
+        <nav aria-label={t.common.sections} className="hidden items-center gap-5 whitespace-nowrap min-[1360px]:flex">
+          {links.map((i) => {
             const on = path === i.href || (i.href !== "/" && path.startsWith(i.href));
             return (
-              <Link key={i.href} href={i.href} className={`${nav} ${on ? "text-accent" : ""}`} aria-current={on ? "page" : undefined}>
+              <Link key={i.href} href={i.href} className={`${nav} ${on ? "!text-teal" : ""}`} aria-current={on ? "page" : undefined}>
                 {i.label}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <LangPicker />
-          <span className="hidden sm:block lg:hidden xl:block">
-            <Link href="/stays/" className="pill pill-solid h-11 px-6">{t.nav.search}</Link>
-          </span>
+          <button
+            type="button" onClick={() => setDrawer(true)}
+            className="hidden h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-paper px-3.5 text-[14px] font-semibold transition-[border-color,box-shadow] hover:border-teal hover:shadow-[0_4px_16px_rgba(15,53,48,.06)] sm:inline-flex"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="text-teal" aria-hidden="true">
+              <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
+            </svg>
+            {t.common.favourites}
+            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-full bg-ink px-1.5 text-[12px] text-white">{fav.list.length}</span>
+          </button>
+          <button
+            type="button" onClick={() => setMenu((v) => !v)} aria-expanded={menu} aria-label={t.common.sections}
+            className="flex h-[42px] w-[42px] cursor-pointer flex-col justify-between rounded-[10px] border border-rule bg-paper px-2 py-[11px] min-[1360px]:hidden"
+          >
+            <span className={`block h-0.5 w-full rounded bg-ink transition-transform ${menu ? "translate-y-[7px] rotate-45" : ""}`} />
+            <span className={`block h-0.5 w-full rounded bg-ink transition-opacity ${menu ? "opacity-0" : ""}`} />
+            <span className={`block h-0.5 w-full rounded bg-ink transition-transform ${menu ? "-translate-y-[7px] -rotate-45" : ""}`} />
+          </button>
         </div>
       </div>
+
+      {/* меню на телефоне, как в NOMAD: выпадает под шапкой */}
+      {menu && (
+        <nav className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(15,53,48,.1)] min-[1360px]:hidden">
+          {links.map((i) => (
+            <Link key={i.href} href={i.href} className="flex h-11 items-center justify-between rounded-[10px] px-3 text-[15.5px] font-semibold text-fg no-underline hover:bg-cream">
+              {i.label}
+              <Icon name="arrow" size={15} strokeWidth={1.8} className="text-teal" />
+            </Link>
+          ))}
+          <button type="button" onClick={() => { setMenu(false); setDrawer(true); }} className="mt-1 flex h-11 cursor-pointer items-center justify-between rounded-[10px] bg-cream px-3 text-[15.5px] font-semibold sm:hidden">
+            {t.common.favourites}
+            <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-full bg-ink px-1.5 text-[12px] text-white">{fav.list.length}</span>
+          </button>
+        </nav>
+      )}
     </header>
+
+    {/* «Мой маршрут»: выезжающая справа панель с сохранёнными местами */}
+    {drawer && (
+      <div className="fixed inset-0 z-[150] flex justify-end bg-[rgba(7,26,24,.65)] backdrop-blur-[5px]" onClick={() => setDrawer(false)} role="dialog" aria-modal="true" aria-label={t.common.favourites}>
+        <div className="flex h-full w-[min(440px,100%)] flex-col bg-paper shadow-[0_24px_60px_rgba(8,33,30,.24)]" onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center justify-between border-b border-rule px-[22px] py-5">
+            <div>
+              <span className="eyebrow">{t.common.onlyFavourites}</span>
+              <h3 className="display m-0 text-[28px]">{t.common.favourites}</h3>
+            </div>
+            <button type="button" onClick={() => setDrawer(false)} aria-label="×" className="grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-full border border-rule bg-paper text-[20px] leading-none">×</button>
+          </div>
+          <div className="flex-1 overflow-y-auto px-[22px] py-[18px]">
+            {saved.length === 0 ? (
+              <p className="m-0 text-[15px] leading-relaxed text-fg-muted">{t.common.noFavourites}</p>
+            ) : saved.map((p) => (
+              <div key={p.slug} className="mb-2.5 flex items-center justify-between gap-3 rounded-[10px] border border-rule bg-cream px-3.5 py-3">
+                <Link href={`/place/${p.slug}/`} className="min-w-0 text-fg no-underline">
+                  <strong className="block truncate text-[15px]">{pick(p.title, lang)}</strong>
+                  <small className="text-[13px] text-fg-muted">{pick(p.place, lang)} · ${p.pricePerPersonUsd}</small>
+                </Link>
+                <button type="button" onClick={() => fav.toggle(p.slug)} className="cursor-pointer px-2 py-1 text-[18px] font-bold text-[#b91c1c]" aria-label="−">×</button>
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-between gap-3 border-t border-rule bg-cream px-[22px] py-4">
+            <button type="button" onClick={() => saved.forEach((p) => fav.toggle(p.slug))} className="pill pill-ghost h-10 cursor-pointer px-4 text-[14px]">{t.common.reset}</button>
+            <Link href="/stays/" className="pill pill-accent h-10 px-5 text-[14px]">{t.common.allStays}</Link>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   );
 }
 
@@ -79,12 +169,12 @@ export function TabBar() {
         >
           <span
             className={`flex h-9 w-12 items-center justify-center rounded-2xl transition-colors ${
-              i.active ? "bg-accent text-cream shadow-[0_8px_18px_-10px_rgba(142,36,32,.9)]" : "text-fg-muted"
+              i.active ? "bg-ink text-white" : "text-fg-muted"
             }`}
           >
             <Icon name={i.icon} size={20} strokeWidth={1.7} />
           </span>
-          <span className={`text-[11px] leading-none ${i.active ? "font-semibold text-accent" : "text-fg-muted"}`}>
+          <span className={`text-[11px] leading-none ${i.active ? "font-semibold text-ink" : "text-fg-muted"}`}>
             {i.label}
           </span>
         </Link>
@@ -95,23 +185,28 @@ export function TabBar() {
 
 export function Footer() {
   const { t } = useLang();
-  const link = "inline-flex h-10 items-center text-[14px] text-on-dark-muted no-underline transition-colors hover:text-on-dark";
+  const link = "inline-flex h-9 items-center text-[14px] text-on-dark-muted no-underline transition-colors hover:text-[#8ee3d9]";
 
   return (
-    <footer className="mt-24 bg-ink text-on-dark-muted">
-      <div className="mx-auto max-w-[1280px] px-5 py-9 sm:py-14 sm:px-10">
-        <div className="flex flex-wrap items-start justify-between gap-12">
+    <footer className="bg-ink-2 text-on-dark-muted">
+      <div className="mx-auto max-w-[1220px] px-5 pb-7 pt-14 sm:px-10">
+        <div className="grid gap-8 border-b border-white/[.12] pb-9 md:grid-cols-[1.5fr_2fr]">
           <div className="max-w-[340px]">
             <div className="flex items-center gap-3 text-on-dark">
-              <Tunduk size={26} strokeWidth={1.2} />
-              <span className="display text-[24px] leading-none">Конок</span>
+              <span className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[11px] bg-[linear-gradient(135deg,var(--color-ink),var(--color-teal))] text-white">
+                <Tunduk size={20} strokeWidth={1.6} />
+              </span>
+              <span className="flex flex-col leading-[1.05]">
+                <strong className="text-[16px] font-bold uppercase tracking-[0.06em] text-white">Конок</strong>
+                <small className="text-[11.5px] font-semibold text-on-dark-muted">Кыргызстан</small>
+              </span>
             </div>
             <p className="mt-4 text-[14px] leading-relaxed">{t.common.footerNote}</p>
           </div>
 
-          <div className="flex flex-wrap gap-x-14 gap-y-10">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             <div className="flex flex-col gap-2">
-              <span className="eyebrow text-on-dark-muted">{t.common.sections}</span>
+              <span className="text-[15px] font-semibold text-white">{t.common.sections}</span>
               <Link href="/stays/" className={link}>{t.nav.stays}</Link>
               <Link href="/map/" className={link}>{t.common.mapPage}</Link>
               <Link href="/guide/" className={link}>{t.nav.guide}</Link>
@@ -119,7 +214,7 @@ export function Footer() {
               <Link href="/history/" className={link}>{t.common.history}</Link>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="eyebrow text-on-dark-muted">{t.common.forGuests}</span>
+              <span className="text-[15px] font-semibold text-white">{t.common.forGuests}</span>
               <Link href="/stories/" className={link}>{t.common.stories}</Link>
               <Link href="/experiences/" className={link}>{t.common.experiencesPage}</Link>
               <Link href="/bookings/" className={link}>{t.nav.bookings}</Link>
@@ -127,14 +222,14 @@ export function Footer() {
               <Link href="/photos/" className={link}>{t.common.photos}</Link>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="eyebrow text-on-dark-muted">{t.common.forHosts}</span>
+              <span className="text-[15px] font-semibold text-white">{t.common.forHosts}</span>
               <Link href="/hosts/" className={link}>{t.hosts.title}</Link>
               <Link href="/hosts/#join" className={link}>{t.hosts.joinTitle}</Link>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-between gap-3 border-t border-rule-dark pt-7 text-[12px] uppercase tracking-[0.14em]">
+        <div className="flex flex-wrap justify-between gap-3 pt-6 text-[13px] text-white/60">
           <span>© 2027 Конок · Бишкек</span>
           <span>{t.common.demo}</span>
         </div>

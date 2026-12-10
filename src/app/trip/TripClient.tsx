@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { pick, useLang } from "@/lib/i18n";
 import { Icon } from "@/components/ui";
-import { Medallion, Motif, OrnamentBand, Shyrdak, TermeBand, ZigzagBand } from "@/components/ethno";
-import { DrawIn, Reveal, RevealItem } from "@/components/motion";
+import { Medallion, Motif } from "@/components/ethno";
+import { Reveal, RevealItem } from "@/components/motion";
 import { BUDGET, COMFORT, MONEY, PACK_GROUPS, RATES, RATES_ASOF, ROUTES, type Comfort } from "@/data/trip";
 import { EMERGENCY } from "@/data/guide";
 import { PLACES } from "@/data/places";
+import { PageHead } from "@/components/PageHead";
 
 const IDS = ["routes", "budget", "pack", "money"] as const;
 type Section = (typeof IDS)[number];
@@ -74,32 +75,19 @@ export function TripClient() {
 
   return (
     <>
-      {/* ------------------------------------------------------- шапка */}
-      <section className="border-b border-rule">
-        <div className="mx-auto flex max-w-[1280px] gap-10 px-5 py-8 sm:py-12 sm:px-10">
-          <Shyrdak id="trip-shyrdak" rows={5} className="hidden w-[92px] flex-none lg:block" />
-          <div className="min-w-0">
-            <span className="eyebrow flex items-center gap-2.5">
-              <DrawIn duration={1200}><Motif name="kochkor" size={34} className="text-accent" /></DrawIn>
-              {t.trip.eyebrow}
-            </span>
-            <h1 className="display m-0 mt-5 max-w-[16ch] text-[clamp(30px,5vw,52px)]">{t.trip.title}</h1>
-            <p className="m-0 mt-6 max-w-[58ch] text-[17px] leading-relaxed text-fg-muted">{t.trip.sub}</p>
-          </div>
-        </div>
-      </section>
+      <PageHead eyebrow={t.trip.eyebrow} title={t.trip.title} sub={t.trip.sub} />
 
       {/* ------------------------------------------------------- вкладки */}
-      <nav aria-label={t.trip.title} className="sticky top-16 z-40 border-b border-rule bg-cream/95 backdrop-blur sm:top-20">
-        <ul className="m-0 flex list-none gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:mx-auto sm:max-w-[1280px] sm:px-10">
+      <nav aria-label={t.trip.title} className="sticky top-16 z-40 border-b border-rule bg-cream/95 backdrop-blur sm:top-[76px]">
+        <ul className="m-0 flex list-none gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:mx-auto sm:max-w-[1220px] sm:px-10">
           {IDS.map((id) => (
             <li key={id} className="flex-none">
               <a
                 href={`#${id}`}
                 onClick={(e) => { if (tabs) { e.preventDefault(); setTab(id); window.scrollTo({ top: 0, behavior: "smooth" }); } }}
                 aria-current={tabs && tab === id ? "page" : undefined}
-                className={`inline-flex h-11 items-center whitespace-nowrap rounded-full border px-4 text-[13px] no-underline transition-colors ${
-                  tabs && tab === id ? "border-ink bg-ink text-cream" : "border-rule-strong text-fg-muted hover:border-ink hover:text-fg"
+                className={`inline-flex h-11 items-center whitespace-nowrap rounded-full border px-5 text-[14px] font-semibold no-underline transition-colors ${
+                  tabs && tab === id ? "border-ink bg-ink text-white" : "border-rule bg-paper text-fg hover:border-teal"
                 }`}
               >
                 {t.trip.sections[id]}
@@ -109,13 +97,7 @@ export function TripClient() {
         </ul>
       </nav>
 
-      <div className="bg-accent">
-        <ZigzagBand id="zig-trip-top" height={16} />
-        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-trip" height={40} color="#EDE2C8" /></div></div>
-        <ZigzagBand id="zig-trip-bot" height={16} flip />
-      </div>
-
-      <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-10 sm:py-14">
+      <div className="mx-auto max-w-[1220px] px-5 py-10 sm:px-10 sm:py-14">
         {/* =============================================== МАРШРУТЫ */}
         {show("routes") && (
           <section id="routes" className="scroll-mt-32">
@@ -135,7 +117,7 @@ export function TripClient() {
                     className={`tile relative overflow-hidden p-5 text-left transition-transform ${
                       on ? "!border-accent shadow-[inset_0_0_0_1.5px_var(--color-accent),var(--sh-lift)]" : "hover:-translate-y-0.5"
                     }`}
-                    style={{ ["--tile-tint" as string]: on ? "rgba(142,36,32,.14)" : "rgba(181,127,42,.07)" }}
+                    style={{ ["--tile-tint" as string]: on ? "rgba(217,119,36,.14)" : "rgba(181,127,42,.07)" }}
                   >
                     <Motif name={r.id === "short" ? "bugu" : r.id === "classic" ? "kochkor" : "tumar"} className="tile-mark" />
                     <span className="relative block text-[11px] font-bold uppercase tracking-[.14em] text-accent">
@@ -408,7 +390,6 @@ export function TripClient() {
 
             {/* экстренные номера */}
             <div className="mt-10">
-              <TermeBand id="terme-trip" height={22} />
               <h3 className="display m-0 mt-7 text-[clamp(19px,2.6vw,26px)]">{t.trip.emergencyTitle}</h3>
               <p className="m-0 mt-2 max-w-[56ch] text-[14.5px] leading-relaxed text-fg-muted">{t.trip.emergencySub}</p>
               <ul className="m-0 mt-5 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">

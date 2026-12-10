@@ -6,9 +6,10 @@ import { REGIONS, type Place, type Region } from "@/data/places";
 import { pick, useLang } from "@/lib/i18n";
 import { PlaceCard } from "@/components/PlaceCard";
 import { Icon, type IconName } from "@/components/ui";
-import { Motif, TermeBand } from "@/components/ethno";
+import { Motif } from "@/components/ethno";
 import { Reveal } from "@/components/motion";
 import { useFavourites } from "@/lib/favourites";
+import { PageHead } from "@/components/PageHead";
 
 type Feature = "stove" | "bath" | "signal" | "car";
 
@@ -58,45 +59,33 @@ export function StaysClient({ places }: { places: Place[] }) {
   const toggle = (k: Feature) => setFeats((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : [...cur, k]));
 
   const chip = (on: boolean) =>
-    `inline-flex h-11 flex-none cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[13px] transition-colors ${
-      on ? "border-ink bg-ink text-cream" : "border-rule-strong text-fg-muted hover:border-ink hover:text-fg"
+    `inline-flex h-10 flex-none cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[13.5px] font-semibold transition-colors ${
+      on ? "border-ink bg-ink text-white" : "border-rule bg-paper text-fg hover:border-teal"
     }`;
-  const field = "h-11 w-full border-0 border-b border-rule-strong bg-transparent px-0 text-[16px] text-fg outline-none focus:border-ink";
 
   return (
     <>
-      <section className="border-b border-rule">
-        <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-10">
-          <span className="eyebrow flex items-center gap-2.5">
-            <Motif name="kochkor" size={30} className="text-accent" />
-            {t.nav.stays}
-          </span>
-          <h1 className="display m-0 mt-4 max-w-[16ch] text-[clamp(28px,4.4vw,46px)]">{t.home.staysTitle}</h1>
-          <p className="m-0 mt-5 max-w-[56ch] text-[16px] leading-relaxed text-fg-muted">{t.home.staysSub}</p>
-
-          <div className="mt-8 grid gap-6 border-t border-rule pt-7 sm:grid-cols-3">
-            <div className="flex flex-col gap-2">
-              <label htmlFor="s-region" className="eyebrow">{t.home.where}</label>
-              <select id="s-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className={`${field} cursor-pointer`}>
+      <PageHead eyebrow={t.nav.stays} title={t.home.staysTitle} sub={t.home.staysSub}>
+          <div className="mt-7 grid gap-4 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(8,33,30,.24)] sm:grid-cols-3 sm:p-5">
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="s-region" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.where}</label>
+              <select id="s-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className="field cursor-pointer">
                 {REGIONS.map((r) => <option key={r.key} value={r.key}>{pick(r.label, lang)}</option>)}
               </select>
             </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="s-date" className="eyebrow">{t.home.when}</label>
-              <input id="s-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className={field} />
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="s-date" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.when}</label>
+              <input id="s-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="field" />
             </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="s-guests" className="eyebrow">{t.home.guests}</label>
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="s-guests" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.guests}</label>
               <input id="s-guests" type="number" min={1} max={12} value={guests}
-                onChange={(e) => setGuests(Math.min(12, Math.max(1, Number(e.target.value) || 1)))} className={field} />
+                onChange={(e) => setGuests(Math.min(12, Math.max(1, Number(e.target.value) || 1)))} className="field" />
             </div>
           </div>
-        </div>
-      </section>
+      </PageHead>
 
-      <TermeBand id="terme-stays" height={24} />
-
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:px-10">
+      <section className="mx-auto max-w-[1220px] px-5 py-10 sm:px-10">
         <div className="flex flex-col gap-3">
           <div role="group" aria-label={t.home.where} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
             {REGIONS.map((r) => (
@@ -130,8 +119,8 @@ export function StaysClient({ places }: { places: Place[] }) {
         </div>
 
         {stays.length === 0 ? (
-          <div className="mt-12 border border-dashed border-rule-strong px-8 py-8 sm:py-12 sm:py-20 text-center">
-            <Motif name="kyial" size={64} className="mx-auto text-rule-strong" />
+          <div className="mt-12 rounded-2xl border border-dashed border-rule bg-paper px-8 py-8 sm:py-12 sm:py-20 text-center">
+            <Motif name="kyial" size={64} className="mx-auto text-teal/40" />
             <p className="serif m-0 mt-5 text-[24px]">{onlyFav && fav.list.length === 0 ? t.common.favourites : t.home.emptyTitle}</p>
             <p className="m-0 mt-3 text-[15px] text-fg-muted">{onlyFav && fav.list.length === 0 ? t.common.noFavourites : t.home.emptySub}</p>
           </div>

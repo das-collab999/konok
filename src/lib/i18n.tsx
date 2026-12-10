@@ -109,6 +109,7 @@ const ru = {
   home: {
     eyebrow: "Юрты и гостевые дома · Кыргызстан",
     heroTitle: "Ночь в юрте под звёздами Тянь-Шаня",
+    stats: { places: "проверенных мест", regions: "области Кыргызстана", poi: "точек на карте", langs: "языка сайта" },
     heroSub: "Юрты на жайлоо и гостевые дома в сёлах Кыргызстана. Честно о быте, живые хозяева, оплата картой.",
     where: "Куда",
     when: "Заезд",
@@ -174,6 +175,9 @@ const ru = {
     hostsText: "Расскажите о своей семье, юрте или доме — мы приедем, сфотографируем и покажем вас туристам со всего мира. Брони приходят прямо в Telegram на кыргызском, отвечать нужно одной кнопкой.",
     hostsBtn1: "Как приходит бронь",
     hostsBtn2: "Подключить лагерь",
+    natureEyebrow: "Природа и места", natureTitle: "Куда смотреть", natureSub: "Озёра, ущелья, ореховые леса и древние камни. Выберите место — покажем, чем оно знаменито.",
+    catalogEyebrow: "Все места", searchPh: "Поиск: озеро, юрта, Каракол…", toursEyebrow: "Маршруты", toursTitle: "Готовые поездки и впечатления", toursSub: "Маршруты, которые мы проехали сами, и занятия с местными семьями.", perPerson: "на человека", days: "дней",
+    contact: { eyebrow: "Единое окно", title: "Спланируйте поездку или подключите своё место", text: "Напишите, что хотите, — подберём юрты, маршрут и трансфер. Хозяева юрт и гостевых домов тоже пишут сюда.", role: "Кто вы", roles: ["Путешественник", "Хозяин юрты или дома", "Турагентство"], period: "Когда", periods: ["Лето (июнь — август)", "Осень (сентябрь — октябрь)", "Зима (декабрь — февраль)", "Весна (март — май)"], people: "Сколько человек", peopleOpts: ["1–2", "3–5", "6–10", "10+"], message: "Пожелания", send: "Отправить заявку", sent: "Заявка принята. Мы напишем вам в течение двух часов." },
     hostPerks: [
       { t: "Размещение бесплатно", d: "Комиссия — только когда гость приехал." },
       { t: "Съёмка за наш счёт", d: "Приезжаем и фотографируем юрту, семью и дорогу." },
@@ -410,6 +414,7 @@ const en: Dict = {
   home: {
     eyebrow: "Yurts and guesthouses · Kyrgyzstan",
     heroTitle: "A night in a yurt under the Tian Shan stars",
+    stats: { places: "verified places", regions: "regions of Kyrgyzstan", poi: "points on the map", langs: "site languages" },
     heroSub: "Yurt camps on summer pastures and village guesthouses across Kyrgyzstan. Honest about the basics, real hosts, card payment.",
     where: "Where", when: "Check-in", guests: "Guests", find: "Find a place", allRegions: "All regions",
     hubTitle: "Where to start",
@@ -471,6 +476,9 @@ const en: Dict = {
     hostsText: "Tell us about your family, yurt or house — we will come, photograph it and show you to travellers from all over the world. Bookings arrive in Telegram in Kyrgyz and are answered with one button.",
     hostsBtn1: "How a booking arrives",
     hostsBtn2: "List your camp",
+    natureEyebrow: "Nature and places", natureTitle: "What to see", natureSub: "Lakes, gorges, walnut forests and ancient stones. Pick a place and we show what it is known for.",
+    catalogEyebrow: "All places", searchPh: "Search: lake, yurt, Karakol…", toursEyebrow: "Routes", toursTitle: "Ready trips and experiences", toursSub: "Routes we have driven ourselves and activities with local families.", perPerson: "per person", days: "days",
+    contact: { eyebrow: "One window", title: "Plan a trip or list your place", text: "Tell us what you want and we will pick yurts, a route and a transfer. Yurt and guesthouse hosts write here too.", role: "Who you are", roles: ["Traveller", "Yurt or house host", "Travel agency"], period: "When", periods: ["Summer (June — August)", "Autumn (September — October)", "Winter (December — February)", "Spring (March — May)"], people: "How many people", peopleOpts: ["1–2", "3–5", "6–10", "10+"], message: "Wishes", send: "Send the request", sent: "Request received. We will write to you within two hours." },
     hostPerks: [
       { t: "Listing is free", d: "Commission only once the guest has arrived." },
       { t: "Photos on us", d: "We come and photograph the yurt, the family and the road." },
@@ -673,6 +681,7 @@ const zh: Dict = {
   home: {
     eyebrow: "毡房与民宿 · 吉尔吉斯斯坦",
     heroTitle: "在天山星空下的毡房过夜",
+    stats: { places: "实地核实的住处", regions: "个州", poi: "地图上的地点", langs: "种语言" },
     heroSub: "吉尔吉斯斯坦高山牧场的毡房营地与乡村民宿。条件如实相告，房东是真实的家庭，支持刷卡。",
     where: "目的地", when: "入住", guests: "人数", find: "查找住宿", allRegions: "全部地区",
     hubTitle: "从哪里开始",
@@ -733,6 +742,9 @@ const zh: Dict = {
     hostsTitle: "把你的家展示给世界",
     hostsText: "讲讲你的家庭、毡房或房子——我们会上门拍照，把你介绍给各国旅客。预订以吉尔吉斯语发到 Telegram，一键回复即可。",
     hostsBtn1: "预订是怎么来的", hostsBtn2: "登记我的营地",
+    natureEyebrow: "自然与地点", natureTitle: "看什么", natureSub: "湖泊、峡谷、核桃林和古老的石头。选一个地方，我们告诉你它为何出名。",
+    catalogEyebrow: "全部地点", searchPh: "搜索：湖、毡房、卡拉科尔…", toursEyebrow: "路线", toursTitle: "现成行程与体验", toursSub: "我们亲自走过的路线，以及与当地家庭的活动。", perPerson: "每人", days: "天",
+    contact: { eyebrow: "统一窗口", title: "规划行程或加入你的住处", text: "告诉我们你的想法，我们来挑选毡房、路线和接送。毡房和民宿的房东也在这里留言。", role: "你是", roles: ["旅行者", "毡房或民宿房东", "旅行社"], period: "时间", periods: ["夏季（6—8月）", "秋季（9—10月）", "冬季（12—2月）", "春季（3—5月）"], people: "人数", peopleOpts: ["1–2", "3–5", "6–10", "10+"], message: "备注", send: "提交申请", sent: "已收到申请。我们会在两小时内联系你。" },
     hostPerks: [
       { t: "登记免费", d: "只有客人到达后才收佣金。" },
       { t: "拍照我们出", d: "我们上门拍摄毡房、家人和道路。" },
@@ -872,7 +884,6 @@ const zh: Dict = {
   offline: "没有网络。已打开过的页面和你的预订仍可查看。",
 };
 
-
 /**
  * Кыргызча.
  *
@@ -909,6 +920,7 @@ const kyPart = {
   home: {
     eyebrow: "Юрталар жана конок үйлөрү · Кыргызстан",
     heroTitle: "Тянь-Шандын жылдыздары астында юртада түнөө",
+    stats: { places: "текшерилген жай", regions: "Кыргызстандын облусу", poi: "картадагы чекит", langs: "сайттын тили" },
     heroSub: "Жайлоодогу юрталар жана кыргыз айылдарындагы конок үйлөрү. Турмуш жөнүндө чынын айтабыз, үй ээлери тирүү, карта менен төлөм.",
     where: "Кайда", when: "Келүү", guests: "Конок", find: "Жай табуу", allRegions: "Бардык аймактар",
     hubTitle: "Эмнеден баштаса болот", hubSub: "Бүт сайт бөлүмдөргө бөлүнгөн — азыр эмне керек, ошону тандаңыз.",

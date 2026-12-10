@@ -21,8 +21,8 @@ export type RegionShape = {
 export const REGION_SHAPES: RegionShape[] = [
   {
     id: "chui",
-    color: "#4F6B3A",
-    name: { ky: "Чүй", ru: "Чүй", en: "Chui", zh: "楚河州" },
+    color: "#8DB255",
+    name: { ky: "Чүй", ru: "Чуй", en: "Chui", zh: "楚河州" },
     lead: { ru: "Столица, горы в часе езды и самые простые маршруты для первого дня.", en: "The capital, mountains an hour away and the easiest routes for a first day.", zh: "首都、车程一小时的群山，以及最适合第一天的路线。" },
     label: [532.8, 88.5],
     bbox: [349.4, 14.0, 716.1, 163.0],
@@ -30,8 +30,8 @@ export const REGION_SHAPES: RegionShape[] = [
   },
   {
     id: "issyk",
-    color: "#2B5F7E",
-    name: { ky: "Ысык-Көл", ru: "Ысык-Көл", en: "Issyk-Kul", zh: "伊塞克湖州" },
+    color: "#2E8FB8",
+    name: { ky: "Ысык-Көл", ru: "Иссык-Куль", en: "Issyk-Kul", zh: "伊塞克湖州" },
     lead: { ru: "Море среди гор: пляжи, ущелья, горячие источники и главный трек страны.", en: "A sea among mountains: beaches, gorges, hot springs and the country's best-known trek.", zh: "群山之间的海：沙滩、峡谷、温泉，以及全国最著名的徒步线。" },
     label: [780.8, 150.8],
     bbox: [575.7, 46.8, 986.0, 254.9],
@@ -39,7 +39,7 @@ export const REGION_SHAPES: RegionShape[] = [
   },
   {
     id: "naryn",
-    color: "#B07A28",
+    color: "#6E7BB3",
     name: { ky: "Нарын", ru: "Нарын", en: "Naryn", zh: "纳伦州" },
     lead: { ru: "Высокогорье и джайлоо: юрты, табуны, караван-сарай на Шёлковом пути.", en: "High pastures: yurts, horse herds and a Silk Road caravanserai.", zh: "高山牧场：毡房、马群，以及丝绸之路上的驿站。" },
     label: [605.8, 231.6],
@@ -48,7 +48,7 @@ export const REGION_SHAPES: RegionShape[] = [
   },
   {
     id: "talas",
-    color: "#8E2420",
+    color: "#D4A72C",
     name: { ky: "Талас", ru: "Талас", en: "Talas", zh: "塔拉斯州" },
     lead: { ru: "Долина Манаса: родина эпоса, тихие горы и мало туристов.", en: "The valley of Manas: home of the epic, quiet mountains, few tourists.", zh: "玛纳斯河谷：史诗的故乡，群山安静，游客稀少。" },
     label: [278.2, 106.9],
@@ -57,8 +57,8 @@ export const REGION_SHAPES: RegionShape[] = [
   },
   {
     id: "jalal",
-    color: "#7A5230",
-    name: { ky: "Жалал-Абад", ru: "Жалал-Абад", en: "Jalal-Abad", zh: "贾拉拉巴德州" },
+    color: "#4E7D3A",
+    name: { ky: "Жалал-Абад", ru: "Джалал-Абад", en: "Jalal-Abad", zh: "贾拉拉巴德州" },
     lead: { ru: "Самый большой ореховый лес в мире и заповедные озёра.", en: "The largest walnut forest in the world and protected lakes.", zh: "世界最大的核桃林与受保护的湖泊。" },
     label: [292.8, 214.2],
     bbox: [93.7, 132.0, 491.8, 296.3],
@@ -66,7 +66,7 @@ export const REGION_SHAPES: RegionShape[] = [
   },
   {
     id: "osh",
-    color: "#A85B2B",
+    color: "#C0563C",
     name: { ky: "Ош", ru: "Ош", en: "Osh", zh: "奥什州" },
     lead: { ru: "Южная столица: священная гора, базары и дорога к пику Ленина.", en: "The southern capital: a sacred mountain, bazaars and the road to Lenin Peak.", zh: "南方之都：圣山、巴扎，以及通往列宁峰的道路。" },
     label: [360.8, 371.9],
@@ -75,7 +75,7 @@ export const REGION_SHAPES: RegionShape[] = [
   },
   {
     id: "batken",
-    color: "#2F6B6B",
+    color: "#F09A3E",
     name: { ky: "Баткен", ru: "Баткен", en: "Batken", zh: "巴特肯州" },
     lead: { ru: "Абрикосовые сады, скалы для альпинистов и самый дальний угол страны.", en: "Apricot orchards, big walls for climbers and the country's farthest corner.", zh: "杏园、攀登者的岩壁，以及全国最远的角落。" },
     label: [157.9, 407.5],

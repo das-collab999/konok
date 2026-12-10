@@ -45,11 +45,11 @@ export function PhotoSlot({
 
   return (
     <div
-      className={`felt relative flex items-center justify-center overflow-hidden bg-cream-2 ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#e4eeeb,#f1ede4)] ${className}`}
       style={{ aspectRatio: ratio }}
       aria-hidden="true"
     >
-      <Medallion id={`slot-${name ?? alt}`} size={220} color="#8E2420" className="h-auto max-h-[68%] w-[62%] max-w-[180px] opacity-[0.13]" />
+      <Medallion id={`slot-${name ?? alt}`} size={220} color="#147D73" className="h-auto max-h-[60%] w-[50%] max-w-[150px] opacity-[0.16]" />
     </div>
   );
 }

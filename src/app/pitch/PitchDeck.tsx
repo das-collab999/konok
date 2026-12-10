@@ -115,7 +115,7 @@ function Title() {
         <Photo name="hero" alt="" priority sizes="100vw" className="pitch-cover-img" />
       )}
       <div className="pitch-cover-text">
-        <Medallion id="pitch-med" size={92} color="#DDAE52" />
+        <Medallion id="pitch-med" size={92} color="#F8C98A" />
         <h1 className="display pitch-h1">Конок</h1>
         <p className="pitch-lead">Юрты и гостевые дома Кыргызстана — в одном месте, на языке гостя</p>
         <p className="pitch-kg">«Конок келсе — кут келет»<span>Придёт гость — придёт достаток</span></p>
@@ -159,7 +159,7 @@ function Growth() {
             <div className="pitch-bar-track">
               <div
                 className="pitch-bar-fill"
-                style={{ height: `${(v.value / max) * 100}%`, background: v.year === 2025 ? "#8E2420" : "#B07A28" }}
+                style={{ height: `${(v.value / max) * 100}%`, background: v.year === 2025 ? "#D97724" : "#147D73" }}
               />
             </div>
             <span className="pitch-bar-year">{v.year}</span>

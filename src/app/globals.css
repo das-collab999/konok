@@ -1,41 +1,48 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------
-   Konok — editorial layout.
-   Cream paper, near-black ink, one deep red accent. Display serif
-   for headlines, neutral sans for everything you read or click.
+   Konok — дизайн-система «NOMAD»: Editorial Alpine & TravelTech.
+   Кремовый фон, глубокий хвойный (pine) для тёмных блоков и кнопок,
+   бирюза (teal) для подписей и ссылок, тёплый оранжевый акцент.
+   Заголовки — Cormorant Garamond, текст — Plus Jakarta Sans
+   (кириллица текста — Inter: у Jakarta нет русских букв).
+   Имена токенов прежние, чтобы все страницы перекрасились сразу.
    --------------------------------------------------------------- */
 @theme {
   /* Surfaces */
-  --color-cream: #efe9dd;      /* page */
-  --color-cream-2: #e7dfd0;    /* quiet band */
-  --color-paper: #fffdf8;      /* cards, inputs */
-  --color-ink: #16130f;        /* dark band, buttons, text */
-  --color-ink-2: #241f19;
+  --color-cream: #faf8f4;      /* page — bg-cream */
+  --color-cream-2: #f1ede4;    /* quiet band — bg-sand */
+  --color-paper: #ffffff;      /* cards, inputs */
+  --color-ink: #0f3530;        /* dark band, buttons — pine */
+  --color-ink-2: #071a18;      /* pine-dark */
 
   /* Lines */
-  --color-rule: #d4c9b4;
-  --color-rule-strong: #bdaf96;
-  --color-rule-dark: #3a332a;
+  --color-rule: #e3ddd2;
+  --color-rule-strong: #d2cabb;
+  --color-rule-dark: #1f4a44;
 
   /* Text */
-  --color-fg: #16130f;
-  --color-fg-muted: #5b5346;
-  --color-fg-subtle: #837a68;
-  --color-on-dark: #f0ebe1;
-  --color-on-dark-muted: #a79d8c;
+  --color-fg: #142220;
+  --color-fg-muted: #526360;
+  --color-fg-subtle: #7b8b88;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #b4c6c2;
 
-  /* Accent — цвета шырдака */
-  --color-accent: #8e2420;        /* кызыл — красный войлок */
-  --color-accent-soft: #f7ece8;
-  --color-ochre: #b57f2a;         /* сары — охра, окантовка узора */
-  --color-gold: #ddae52;
-  --color-indigo: #234b63;        /* көк — синий войлок */
-  --color-moss: #45614a;          /* жашыл — трава джайлоо */
-  --color-success: #3f6b4d;
+  /* Accent */
+  --color-accent: #d97724;        /* оранжевый акцент, кнопки брони */
+  --color-accent-hover: #be6215;
+  --color-accent-soft: #fbeee2;
+  --color-teal: #147d73;          /* подписи, ссылки, активные элементы */
+  --color-teal-soft: rgba(20, 125, 115, 0.1);
+  --color-mint: #5eead4;          /* подписи на тёмном */
+  --color-ochre: #be6215;
+  --color-gold: #f8c98a;
+  --color-indigo: #147d73;
+  --color-moss: #45614a;
+  --color-success: #147d73;
 
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-display: var(--font-playfair), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -45,34 +52,35 @@ body {
   color: var(--color-fg);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Display headlines: tall, tight, quiet */
+/* Заголовки: Cormorant Garamond, жирный, без капса */
 .display {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  color: inherit;
 }
 
 .serif {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.015em;
-  line-height: 1.14;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.12;
 }
 
-/* Small label above a heading or in a nav */
+/* Подпись над заголовком: бирюзовая, капсом */
 .eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-fg-muted);
+  color: var(--color-teal);
 }
+.eyebrow-light { color: var(--color-mint); }
 
 
 /* ── предметный слой ────────────────────────────────────────── *
@@ -81,13 +89,15 @@ body {
  * карточка выглядит предметом, а не прямоугольником.
  */
 :root {
-  --r-tile: 26px;
-  --r-card: 20px;
-  --r-btn: 16px;
-  --r-chip: 14px;
-  --sh-soft: inset 0 1px 0 rgba(255,255,255,.75), 0 1px 2px rgba(60,44,24,.05), 0 18px 40px -26px rgba(60,44,24,.42);
-  --sh-lift: inset 0 1px 0 rgba(255,255,255,.85), 0 2px 6px rgba(60,44,24,.07), 0 28px 54px -28px rgba(60,44,24,.55);
-  --sheen: linear-gradient(158deg, rgba(255,255,255,.62), rgba(255,255,255,0) 42%);
+  --r-tile: 24px;
+  --r-card: 16px;
+  --r-btn: 10px;
+  --r-chip: 999px;
+  --sh-soft: 0 4px 16px rgba(15, 53, 48, 0.06);
+  --sh-lift: 0 14px 36px rgba(15, 53, 48, 0.1);
+  --sh-deep: 0 24px 60px rgba(8, 33, 30, 0.24);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sheen: linear-gradient(transparent, transparent);
 }
 
 .surface {
@@ -99,9 +109,9 @@ body {
 .surface-hover { transition: box-shadow .35s ease, transform .35s ease, border-color .35s ease; }
 @media (hover: hover) {
   .surface-hover:hover {
-    border-color: var(--color-rule-strong);
+    border-color: var(--color-teal);
     box-shadow: var(--sh-lift);
-    transform: translateY(-4px);
+    transform: translateY(-3px);
   }
 }
 
@@ -112,55 +122,54 @@ body {
   border-radius: var(--r-tile);
   border: 1px solid var(--color-rule);
   background:
-    radial-gradient(125% 100% at 100% 100%, var(--tile-tint, rgba(142,36,32,.07)), transparent 62%),
+    radial-gradient(125% 100% at 100% 100%, var(--tile-tint, rgba(20,125,115,.08)), transparent 62%),
     var(--sheen), var(--color-paper);
   box-shadow: var(--sh-soft);
   transition: box-shadow .35s ease, transform .35s ease, border-color .35s ease;
 }
 @media (hover: hover) {
-  .tile:hover { transform: translateY(-4px); box-shadow: var(--sh-lift); border-color: var(--color-rule-strong); }
+  .tile:hover { transform: translateY(-3px); box-shadow: var(--sh-lift); border-color: var(--color-teal); }
   .tile:hover .tile-mark { transform: translate(4px, 4px) rotate(4deg); opacity: .22; }
 }
 .tile-mark {
   position: absolute; right: -14px; bottom: -16px;
   width: 128px; height: 128px; opacity: .14; pointer-events: none;
-  color: var(--color-accent);
+  color: var(--color-teal);
   transition: transform .5s cubic-bezier(.2,.7,.3,1), opacity .4s ease;
 }
 
 /* Панель: поиск, бронь, формы */
 .panel {
   background: var(--sheen), var(--color-paper);
-  border: 1px solid var(--color-rule-strong);
+  border: 1px solid var(--color-rule);
   border-radius: var(--r-tile);
-  box-shadow: var(--sh-lift);
+  box-shadow: var(--sh-deep);
 }
 
-/* Чип: фильтр, язык, область */
+/* Чип: фильтр, язык, область (pill из NOMAD) */
 .chip {
   display: inline-flex; align-items: center; gap: 8px;
-  height: 44px; padding: 0 16px;
-  border: 1.5px solid var(--color-rule-strong);
+  height: 42px; padding: 0 16px;
+  border: 1px solid var(--color-rule);
   border-radius: 999px;
-  background: var(--color-paper);
-  font-size: 13.5px; font-weight: 500; color: var(--color-fg-muted);
+  background: var(--color-cream);
+  font-size: 13.5px; font-weight: 600; color: var(--color-fg);
   white-space: nowrap; cursor: pointer;
-  transition: border-color .25s ease, background-color .25s ease, color .25s ease, box-shadow .25s ease;
+  transition: border-color .28s var(--ease), background-color .28s var(--ease), color .28s var(--ease);
 }
-.chip:hover { border-color: var(--color-ink); color: var(--color-fg); }
+.chip:hover { border-color: var(--color-teal); }
 .chip[aria-pressed="true"], .chip.is-on {
-  background: var(--color-ink); border-color: var(--color-ink); color: var(--color-cream);
-  box-shadow: 0 10px 22px -14px rgba(22,19,15,.9);
+  background: var(--color-ink); border-color: var(--color-ink); color: #fff;
 }
 
 /* Поле ввода */
 .field {
   width: 100%; height: 48px; padding: 0 16px;
-  border: 1.5px solid var(--color-rule-strong); border-radius: var(--r-btn);
+  border: 1px solid var(--color-rule); border-radius: var(--r-btn);
   background: var(--color-cream); font-size: 16px; color: var(--color-fg);
-  outline: none; transition: border-color .2s ease, box-shadow .2s ease;
+  outline: none; transition: border-color .28s var(--ease), background-color .28s var(--ease);
 }
-.field:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+.field:focus { border-color: var(--color-teal); background: var(--color-paper); }
 
 
 /* Подпись-ярлык: цена, высота, «проверено» */
@@ -175,40 +184,52 @@ body {
   letter-spacing: 0.03em;
 }
 
-/* Pill buttons — black by default, outline as the quiet twin */
+/* Кнопки-«таблетки» из NOMAD: pine — основная, оранжевая — бронь */
 .pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 50px;
-  padding: 0 26px;
+  height: 48px;
+  padding: 0 24px;
   border-radius: 999px;
-  font-size: 14px;
-  font-weight: 650;
-  letter-spacing: 0.06em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
   text-transform: none;
   text-decoration: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+  transition: transform .28s var(--ease), background-color .28s var(--ease), color .28s var(--ease), border-color .28s var(--ease), box-shadow .28s var(--ease);
 }
-.pill-solid { background: var(--color-ink); color: var(--color-cream); border: 1px solid var(--color-ink); }
-.pill-solid { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 14px 28px -14px rgba(22, 19, 15, .85); }
-.pill-solid:hover { background: var(--color-accent); border-color: var(--color-accent); }
-.pill-ghost { background: var(--color-paper); color: var(--color-ink); border: 1.5px solid var(--color-rule-strong); box-shadow: var(--sh-soft); }
-.pill-ghost:hover { border-color: var(--color-ink); }
-.pill-light { background: var(--color-cream); color: var(--color-ink); border: 1px solid var(--color-cream); }
-.pill-light:hover { background: var(--color-paper); }
+.pill:hover { transform: translateY(-1px); }
+.pill:active { transform: none; }
+.pill-solid { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
+.pill-solid:hover { background: var(--color-teal); border-color: var(--color-teal); }
+.pill-accent { background: var(--color-accent); color: #fff; border-color: var(--color-accent); box-shadow: 0 8px 20px rgba(217, 119, 36, 0.28); }
+.pill-accent:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.pill-ghost { background: transparent; color: var(--color-fg); border-color: var(--color-rule); }
+.pill-ghost:hover { border-color: var(--color-ink); background: var(--color-cream-2); }
+.pill-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.28); }
+.pill-light:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+/* Тёмный блок NOMAD: хвойный градиент */
+.pine-band { background: radial-gradient(circle at 30% 20%, #103b35 0%, #071a18 65%, #04100f 100%); color: #fff; }
+.pine-card { background: linear-gradient(135deg, var(--color-ink-2), var(--color-ink)); color: #fff; border-radius: var(--r-tile); box-shadow: var(--sh-deep); }
+
+/* Короткая линия перед подписью, как в шапке NOMAD */
+.eyebrow-line { display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow-line::before { content: ""; width: 28px; height: 1px; background: currentColor; flex: none; }
 
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 1.5px solid var(--color-accent);
+  outline: 2px solid var(--color-teal);
   outline-offset: 3px;
 }
 
 /* Images breathe on hover, nothing jumps */
-.zoom { transition: transform .9s cubic-bezier(.2,.7,.3,1); }
+.zoom { transition: transform .55s ease; }
 @media (hover: hover) {
-  .card:hover .zoom { transform: scale(1.04); }
+  .card:hover .zoom { transform: scale(1.05); }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
@@ -239,8 +260,8 @@ body {
 .reveal { opacity: 1; }
 .has-js .reveal {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity .9s cubic-bezier(.2,.7,.3,1), transform .9s cubic-bezier(.2,.7,.3,1);
+  transform: translateY(22px);
+  transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1);
   will-change: opacity, transform;
 }
 .has-js .reveal-in { opacity: 1; transform: none; }
@@ -272,7 +293,7 @@ body {
   z-index: 200;
   display: grid;
   place-items: center;
-  background: var(--color-ink);
+  background: radial-gradient(circle at 30% 20%, #103b35 0%, #071a18 65%, #04100f 100%);
   transition: transform 0.9s cubic-bezier(.76,0,.24,1), opacity .9s ease;
 }
 .intro-out { transform: translateY(-100%); opacity: 0; }
@@ -328,7 +349,7 @@ body.is-pitch { overflow: hidden; }
 .pitch-body { width: 100%; max-width: 980px; padding: 8px 4px; }
 .pitch-eyebrow {
   font-size: 12px; font-weight: 700; letter-spacing: .14em;
-  text-transform: uppercase; color: var(--color-accent);
+  text-transform: uppercase; color: var(--color-teal);
 }
 .pitch-h1 { margin: 10px 0 0; font-size: clamp(38px, 7vw, 84px); line-height: .92; }
 .pitch-h2 { margin: 14px 0 0; font-size: clamp(26px, 4.6vw, 52px); line-height: 1.02; }
@@ -349,7 +370,7 @@ body.is-pitch { overflow: hidden; }
 .pitch-stat.is-accent { background: var(--color-accent); border-color: var(--color-accent); }
 .pitch-stat.is-accent .pitch-stat-big, .pitch-stat.is-accent .pitch-stat-label { color: var(--color-cream); }
 .pitch-stat-big {
-  display: block; font-family: var(--font-display); font-weight: 500;
+  display: block; font-family: var(--font-display); font-weight: 700;
   font-size: clamp(28px, 4vw, 46px); line-height: 1; letter-spacing: -.02em;
 }
 .pitch-stat-label { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--color-fg-muted); }
@@ -364,7 +385,7 @@ body.is-pitch { overflow: hidden; }
 .pitch-list-tight li { font-size: clamp(14px, 1.5vw, 17px); }
 
 .pitch-card { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 16px; padding: 18px 20px; }
-.pitch-card-n { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--color-accent); }
+.pitch-card-n { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--color-teal); }
 .pitch-card h3 { margin-top: 10px; }
 .pitch-card p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--color-fg-muted); }
 
@@ -397,7 +418,7 @@ body.is-pitch { overflow: hidden; }
 .pitch-cover { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: var(--color-ink); }
 .pitch-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; }
 .pitch-cover-text { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; padding: clamp(20px, 3.4vw, 46px); color: var(--color-cream); }
-.pitch-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,19,15,.82) 0%, rgba(22,19,15,.25) 45%, rgba(22,19,15,.1) 100%); }
+.pitch-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,26,24,.82) 0%, rgba(7,26,24,.25) 45%, rgba(7,26,24,.1) 100%); }
 .pitch-cover-text { z-index: 1; }
 .pitch-cover-text .pitch-h1, .pitch-cover-text .pitch-lead { color: var(--color-cream); }
 .pitch-kg { margin: 16px 0 0; font-family: var(--font-display); font-size: clamp(17px, 2.2vw, 24px); color: var(--color-gold); }
@@ -434,3 +455,12 @@ body.is-pitch { overflow: hidden; }
   .pitch-page { page-break-after: always; height: 185mm; padding: 10mm; }
   body { background: #fff; }
 }
+
+/* Медленный наезд фото на главном экране (NOMAD) */
+.hero-zoom { animation: heroSlowZoom 22s ease-in-out infinite alternate; }
+@keyframes heroSlowZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* NOMAD — чистые поверхности: войлочная фактура выключена */
+.felt::before { display: none; }
+.tile-mark { display: none; }
+.tile { background: var(--color-paper); }

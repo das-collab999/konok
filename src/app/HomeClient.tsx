@@ -1,39 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { REGIONS, type Place, type Region } from "@/data/places";
 import { pick, useLang } from "@/lib/i18n";
 import { PlaceCard } from "@/components/PlaceCard";
-import { HeroArt, Icon, Tunduk, type IconName } from "@/components/ui";
-import { MOTIFS, Medallion, Motif, OrnamentBand, Shyrdak, TermeBand, ZigzagBand, type MotifName } from "@/components/ethno";
-import { DrawIn, Intro, Parallax, Reveal, RevealItem } from "@/components/motion";
-import { Art } from "@/components/art";
-import { KyrgyzMap } from "@/components/Map";
+import { HeroArt, Icon, type IconName } from "@/components/ui";
+import { Reveal, RevealItem } from "@/components/motion";
+import { RegionMap } from "@/components/RegionMap";
+import { HeroMesh } from "@/components/HeroMesh";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Photo, hasPhoto } from "@/components/Photo";
 import { STORIES } from "@/data/stories";
 import { STORY_PHOTO } from "@/data/photos";
+import { POI } from "@/data/poi";
+import { ROUTES } from "@/data/trip";
+import { CONDITIONS, EMERGENCY, MEALS, TRANSPORT } from "@/data/guide";
 
-const MOTIF_ORDER: MotifName[] = ["kochkor", "bugu", "itkuyruk", "kyial", "gul", "tumar"];
 const GUIDE_HREFS = ["/guide/#food", "/guide/#road", "/guide/#conditions", "/guide/#help"];
-const GUIDE_ART = ["beshbarmak", "transfer", "weather", "nosignal"] as const;
-const PERK_ICONS: IconName[] = ["shield", "camera", "chat", "coin"];
-const HOW_ICONS: IconName[] = ["search", "user", "check"];
-const PROMISE_MOTIFS: MotifName[] = ["kochkor", "itkuyruk", "gul", "tumar"];
+const GUIDE_ICONS: IconName[] = ["food", "car", "mount", "shield"];
+const EXP_ICONS: IconName[] = ["wool", "food", "horse", "ball"];
 
-/** Вкладки сайта: порядок совпадает с t.home.hub. */
-const HUB: { href: string; icon: IconName; motif: MotifName; tint: string }[] = [
-  { href: "/stays/", icon: "bed", motif: "kochkor", tint: "rgba(142,36,32,.09)" },
-  { href: "/map/", icon: "pin", motif: "bugu", tint: "rgba(43,95,126,.10)" },
-  { href: "/guide/", icon: "book", motif: "itkuyruk", tint: "rgba(176,122,40,.11)" },
-  { href: "/trip/", icon: "calendar", motif: "gul", tint: "rgba(47,107,107,.11)" },
-  { href: "/history/", icon: "mount", motif: "tumar", tint: "rgba(122,82,48,.10)" },
-  { href: "/stories/", icon: "chat", motif: "kyial", tint: "rgba(79,107,58,.10)" },
-  { href: "/experiences/", icon: "horse", motif: "gul", tint: "rgba(168,91,43,.10)" },
-  { href: "/bookings/", icon: "check", motif: "kochkor", tint: "rgba(47,107,107,.10)" },
-  { href: "/hosts/", icon: "user", motif: "bugu", tint: "rgba(142,36,32,.08)" },
+type Feature = "stove" | "bath" | "signal" | "car";
+const FEATURES: { key: Feature; icon: IconName; test: (p: Place) => boolean; label: { ru: string; en: string; zh: string } }[] = [
+  { key: "stove", icon: "fire", test: (p) => p.hasStove, label: { ru: "Печка", en: "Stove", zh: "有炉子" } },
+  { key: "bath", icon: "bath", test: (p) => p.hasBath, label: { ru: "Баня или душ", en: "Banya or shower", zh: "有浴" } },
+  { key: "signal", icon: "signal", test: (p) => p.hasSignal, label: { ru: "Есть связь", en: "Mobile signal", zh: "有信号" } },
+  { key: "car", icon: "car", test: (p) => p.carAccess === "car", label: { ru: "Обычная машина", en: "Ordinary car", zh: "轿车可达" } },
 ];
+
+const WRAP = "mx-auto w-full max-w-[1220px] px-5 sm:px-10";
+const SECTION = "py-14 sm:py-[84px]";
+
+/** Шапка раздела в стиле NOMAD: подпись и заголовок слева, пояснение справа. */
+function SectionHead({ eyebrow, title, lead, light = false }: { eyebrow: string; title: string; lead?: string; light?: boolean }) {
+  return (
+    <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 md:flex-row md:items-end md:gap-7">
+      <div>
+        <span className={`eyebrow ${light ? "eyebrow-light" : ""}`}>{eyebrow}</span>
+        <h2 className={`display m-0 mt-2.5 text-[clamp(32px,3.6vw,48px)] leading-[1.08] ${light ? "text-white" : "text-ink-2"}`}>{title}</h2>
+      </div>
+      {lead && <p className={`m-0 max-w-[470px] text-[15.5px] leading-relaxed ${light ? "text-white/80" : "text-fg-muted"}`}>{lead}</p>}
+    </div>
+  );
+}
 
 export function HomeClient({ places }: { places: Place[] }) {
   const { lang, t } = useLang();
@@ -54,402 +64,378 @@ export function HomeClient({ places }: { places: Place[] }) {
   const query = new URLSearchParams({ g: String(guests), d: date }).toString();
   const staysHref = `/stays/?${new URLSearchParams({ r: region, d: date, g: String(guests) }).toString()}`;
 
+  // каталог: поиск, область, удобства
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<Region | "all">("all");
+  const [feats, setFeats] = useState<Feature[]>([]);
+  const shown = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return places.filter((p) =>
+      (cat === "all" || p.region === cat) &&
+      FEATURES.every((f) => !feats.includes(f.key) || f.test(p)) &&
+      (!needle || [pick(p.title, lang), pick(p.place, lang), pick(p.short, lang)].join(" ").toLowerCase().includes(needle)));
+  }, [places, q, cat, feats, lang]);
+
+  // природа: вкладки по рассказам о местах
+  const nature = STORIES.filter((st) => st.kind === "place");
+  const [tab, setTab] = useState(nature[0]?.slug ?? "");
+  const cur = nature.find((n) => n.slug === tab) ?? nature[0];
+
+  // заявка
+  const [sent, setSent] = useState(false);
+
   return (
     <>
-      <Intro>
-        <div className="flex flex-col items-center gap-6">
-          <Medallion id="intro-med" size={240} color="#DDAE52" />
-          <span className="display text-[28px] tracking-[0.2em] text-cream">Конок</span>
+      {/* ------------------------------------------------------- Главный экран */}
+      <section className="relative flex min-h-[640px] flex-col justify-end overflow-hidden pb-10 pt-24 text-white sm:min-h-[680px] sm:pb-12">
+        <div className="absolute inset-0">
+          {hasPhoto("hero") ? (
+            <Photo name="hero" priority alt="Юрты на берегу Сон-Куля" sizes="100vw" className="hero-zoom block h-full w-full object-cover object-[center_45%]" />
+          ) : (
+            <HeroArt className="hero-zoom block h-full w-full object-cover" />
+          )}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,24,.5)_0%,rgba(7,26,24,.62)_55%,rgba(7,26,24,.92)_100%)]" />
         </div>
-      </Intro>
+        <HeroMesh className="z-[1] opacity-80 mix-blend-screen" />
 
-      {/* ---------------------------------------------------------- Шапка */}
-      <section className="relative overflow-hidden">
-        <Medallion
-          id="hero-watermark"
-          size={760}
-          color="#8E2420"
-          className="spin-slow pointer-events-none absolute -left-[300px] top-[40px] opacity-[0.05]"
-        />
+        <div className={`${WRAP} relative z-[2]`}>
+          <span className="eyebrow-line eyebrow m-0 !text-[#8ee3d9]">{t.home.eyebrow}</span>
+          <h1 className="display m-0 mt-3.5 max-w-[840px] text-[clamp(43px,5.6vw,75px)] leading-[1.02] text-white">{t.home.heroTitle}</h1>
+          <p className="m-0 mt-4 max-w-[660px] text-[clamp(16px,1.35vw,18px)] leading-relaxed text-white/90">{t.home.heroSub}</p>
 
-        <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-12 pt-10 sm:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:pb-10 sm:pb-16 lg:pt-10 sm:pt-16">
-          <div>
-            <span className="eyebrow flex items-center gap-2.5">
-              <DrawIn duration={1200}><Motif name="kochkor" size={34} className="text-accent" /></DrawIn>
-              {t.home.eyebrow}
-            </span>
-            <h1 className="display m-0 mt-5 max-w-[13ch] text-[clamp(34px,6.4vw,64px)]">{t.home.heroTitle}</h1>
-            <p className="m-0 mt-6 max-w-[46ch] text-[17px] leading-relaxed text-fg-muted">{t.home.heroSub}</p>
+          {/* поиск: белая «таблетка», на телефоне — карточка */}
+          <div className="mt-7 flex max-w-[800px] flex-col gap-3 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(8,33,30,.24)] md:flex-row md:items-center md:rounded-full md:py-2.5 md:pl-6 md:pr-3">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <label htmlFor="f-region" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.where}</label>
+              <select id="f-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className="cursor-pointer border-0 bg-transparent py-1 text-[15px] font-semibold outline-none">
+                {REGIONS.map((r) => <option key={r.key} value={r.key}>{pick(r.label, lang)}</option>)}
+              </select>
+            </div>
+            <span className="h-px w-full bg-rule md:h-9 md:w-px" />
+            <div className="flex min-w-0 flex-1 flex-col">
+              <label htmlFor="f-date" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.when}</label>
+              <input id="f-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="border-0 bg-transparent py-1 text-[15px] font-semibold outline-none" />
+            </div>
+            <span className="h-px w-full bg-rule md:h-9 md:w-px" />
+            <div className="flex min-w-0 flex-col md:w-[110px] md:flex-none">
+              <label htmlFor="f-guests" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.guests}</label>
+              <input
+                id="f-guests" type="number" min={1} max={12} value={guests}
+                onChange={(e) => setGuests(Math.min(12, Math.max(1, Number(e.target.value) || 1)))}
+                className="border-0 bg-transparent py-1 text-[15px] font-semibold outline-none"
+              />
+            </div>
+            <Link href={staysHref} className="pill pill-accent h-[52px] flex-none px-7">
+              <Icon name="search" size={16} strokeWidth={2} />
+              {t.home.find}
+            </Link>
+          </div>
 
-            {/* окно поиска: узорная лента сверху и снизу, внутри — тёплая бумага */}
-            <div className="panel mt-9 overflow-hidden">
-              <TermeBand id="terme-search-top" height={14} />
-              <div className="p-5 sm:p-6">
-                <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-[1.25fr_1fr_0.62fr]">
-                  <div className="col-span-2 flex flex-col gap-2 sm:col-span-1">
-                    <label htmlFor="f-region" className="eyebrow">{t.home.where}</label>
-                    <select id="f-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className="field cursor-pointer">
-                      {REGIONS.map((r) => <option key={r.key} value={r.key}>{pick(r.label, lang)}</option>)}
-                    </select>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="f-date" className="eyebrow">{t.home.when}</label>
-                    <input id="f-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="field" />
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    <label htmlFor="f-guests" className="eyebrow">{t.home.guests}</label>
-                    <input
-                      id="f-guests" type="number" min={1} max={12} value={guests}
-                      onChange={(e) => setGuests(Math.min(12, Math.max(1, Number(e.target.value) || 1)))}
-                      className="field"
-                    />
-                  </div>
-                </div>
-                <Link href={staysHref} className="pill pill-solid mt-6 w-full justify-center">
-                  <Icon name="search" size={16} strokeWidth={1.9} />
-                  {t.home.find}
-                </Link>
+          {/* цифры */}
+          <dl className="m-0 mt-9 grid grid-cols-2 gap-4 border-t border-white/[.18] pt-5 md:grid-cols-4">
+            {[
+              { n: places.length, l: t.home.stats.places },
+              { n: 7, l: t.home.stats.regions },
+              { n: POI.length, l: t.home.stats.poi },
+              { n: 4, l: t.home.stats.langs },
+            ].map((x) => (
+              <div key={x.l}>
+                <dt className="font-[family-name:var(--font-display)] text-[32px] font-bold leading-[1.1] tabular-nums">{x.n}</dt>
+                <dd className="m-0 text-[13.5px] text-white/[.78]">{x.l}</dd>
               </div>
-              <TermeBand id="terme-search-bot" height={14} />
-            </div>
-          </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
-          <div className="relative flex">
-            <Shyrdak id="hero-shyrdak" rows={4} className="hidden w-[92px] flex-none sm:block" />
-            <div className="relative flex-1 overflow-hidden">
-              <Parallax strength={0.06}>
-                {hasPhoto("hero") ? (
-                  <Photo
-                    name="hero" priority
-                    alt="Юрты на берегу Сон-Куля"
-                    sizes="(max-width: 1024px) 100vw, 620px"
-                    className="block aspect-[7/5] w-full scale-105 object-cover sm:aspect-[4/5]"
-                  />
-                ) : (
-                  <HeroArt className="block aspect-[7/5] w-full scale-110 object-cover sm:aspect-[4/5]" />
-                )}
-              </Parallax>
-              <div className="absolute bottom-0 left-0 flex items-center gap-3 bg-cream px-4 py-3 sm:px-5 sm:py-4">
-                <Tunduk size={22} strokeWidth={1.2} className="text-accent" />
-                <span className="text-[12px] uppercase tracking-[0.18em] text-fg-muted">Кош келиңиз!</span>
+      {/* ---------------------------------------------------- Карта по областям */}
+      <section id="map" className={`${SECTION} pine-band scroll-mt-20`}>
+        <div className={WRAP}>
+          <SectionHead eyebrow={t.common.regions} title={t.common.regionsTitle} lead={t.common.regionsSub} light />
+          <RegionMap places={places} full={false} />
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ Природа */}
+      {cur && (
+        <section className={SECTION}>
+          <div className={WRAP}>
+            <SectionHead eyebrow={t.home.natureEyebrow} title={t.home.natureTitle} lead={t.home.natureSub} />
+            <div className="-mx-5 mb-6 flex gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+              {nature.map((n) => (
+                <button
+                  key={n.slug} type="button" onClick={() => setTab(n.slug)} aria-pressed={tab === n.slug}
+                  className={`h-11 flex-none cursor-pointer rounded-full border px-5 text-[14.5px] font-semibold transition-colors ${tab === n.slug ? "border-ink bg-ink text-white" : "border-rule bg-paper hover:border-teal"}`}
+                >
+                  {pick(n.title, lang)}
+                </button>
+              ))}
+            </div>
+            <div className="surface grid items-center gap-6 p-4 sm:p-6 lg:grid-cols-[1.15fr_1fr] lg:gap-[34px]">
+              <div className="overflow-hidden rounded-2xl">
+                <PhotoSlot key={cur.slug} name={STORY_PHOTO[cur.slug]} alt={pick(cur.title, lang)} sizes="(max-width: 1024px) 92vw, 620px" className="aspect-[16/10] w-full" />
+              </div>
+              <div>
+                <span className="eyebrow">{t.common.aboutPlace}</span>
+                <h3 className="display m-0 mt-1 text-[clamp(30px,3vw,36px)] leading-[1.12] text-ink-2">{pick(cur.title, lang)}</h3>
+                <p className="m-0 mt-3 text-[15.5px] leading-relaxed text-fg-muted">{pick(cur.lead, lang)}</p>
+                <div className="mt-5 grid gap-3">
+                  {cur.facts.slice(0, 3).map((f) => (
+                    <div key={pick(f.k, lang)} className="rounded-[10px] border-l-[3px] border-teal bg-cream px-4 py-3">
+                      <strong className="block text-[12.5px] font-bold uppercase tracking-[0.05em] text-teal">{pick(f.k, lang)}</strong>
+                      <span className="text-[15px] text-fg">{pick(f.v, lang)}</span>
+                    </div>
+                  ))}
+                </div>
+                <Link href={`/stories/${cur.slug}/`} className="pill pill-solid mt-6">{t.common.readMore}<Icon name="arrow" size={14} strokeWidth={2} /></Link>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <div className="bg-accent">
-        <ZigzagBand id="zig-hero-top" height={16} />
-        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-hero" height={42} color="#EDE2C8" /></div></div>
-        <ZigzagBand id="zig-hero-bot" height={16} flip />
-      </div>
+      {/* ------------------------------------------------------ Каталог мест */}
+      <section id="places" className={`${SECTION} scroll-mt-20 bg-cream-2`}>
+        <div className={WRAP}>
+          <SectionHead eyebrow={t.home.catalogEyebrow} title={t.home.staysTitle} lead={t.home.staysSub} />
 
-      {/* ------------------------------------------------- Вкладки сайта */}
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-[30rem]">
-            <span className="eyebrow">{t.common.sections}</span>
-            <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.home.hubTitle}</h2>
-          </div>
-          <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.home.hubSub}</p>
-        </div>
-
-        <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {t.home.hub.map((s, i) => (
-            <li key={s.t}>
-              <Link
-                href={HUB[i].href}
-                className="tile flex h-full flex-col p-6 text-fg no-underline sm:min-h-[196px]"
-                style={{ ["--tile-tint" as string]: HUB[i].tint }}
-              >
-                <Motif name={HUB[i].motif} className="tile-mark" />
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-                  <Icon name={HUB[i].icon} size={20} strokeWidth={1.6} />
-                </span>
-                <h3 className="serif relative m-0 mt-4 text-[20px]">{s.t}</h3>
-                <p className="relative m-0 mt-2 text-[14px] leading-relaxed text-fg-muted">{s.d}</p>
-                <span className="relative mt-auto inline-flex items-center gap-2 pt-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">
-                  {t.common.open} <Icon name="arrow" size={14} strokeWidth={2} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <TermeBand id="terme-how" height={22} />
-
-      {/* ------------------------------------------------- Как это работает */}
-      <section className="bg-cream-2">
-        <div className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
-          <div className="max-w-[30rem]">
-            <span className="eyebrow">01 — 02 — 03</span>
-            <h2 className="display m-0 mt-4 text-[clamp(26px,3.6vw,38px)]">{t.home.howTitle}</h2>
-            <p className="m-0 mt-4 text-[16px] leading-relaxed text-fg-muted">{t.home.howSub}</p>
-          </div>
-
-          <ol className="m-0 mt-10 grid list-none grid-cols-1 gap-x-10 gap-y-8 p-0 md:grid-cols-3">
-            {t.home.how.map((s, i) => (
-              <RevealItem key={s.t} delay={i * 110} className="border-t border-rule-strong pt-5">
-                <div className="flex gap-4 md:block">
-                  <div className="flex flex-none items-center gap-3 md:mb-4">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-[15px] font-semibold text-cream">{i + 1}</span>
-                    <Icon name={HOW_ICONS[i]} size={20} strokeWidth={1.4} className="hidden text-fg-subtle md:block" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="serif m-0 text-[21px]">{s.t}</h3>
-                    <p className="m-0 mt-1.5 text-[15px] leading-relaxed text-fg-muted md:mt-2">{s.d}</p>
-                  </div>
-                </div>
-              </RevealItem>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <TermeBand id="terme-how-b" height={22} />
-
-      {/* --------------------------------------------------- Жильё: витрина */}
-      <section className="mx-auto max-w-[1280px] px-5 pt-10 sm:pt-16 pb-6 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-[30rem]">
-            <span className="eyebrow">{t.nav.stays}</span>
-            <h2 className="display m-0 mt-4 text-[clamp(28px,4.2vw,44px)]">{t.home.staysTitle}</h2>
-          </div>
-          <p className="m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.home.staysSub}</p>
-        </div>
-
-        <div className="-mx-5 mt-9 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-3 [scrollbar-width:none] sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:items-stretch sm:gap-7 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-          {places.slice(0, 3).map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 3) * 110} className="h-full w-[78vw] flex-none snap-start sm:w-auto">
-              <PlaceCard place={p} query={query} />
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-wrap gap-3">
-          <Link href="/stays/" className="pill pill-solid">{t.common.allStays} · {places.length}</Link>
-          <Link href="/map/" className="pill pill-ghost">{t.common.showOnMap}</Link>
-        </div>
-      </section>
-
-      {/* ---------------------------------------------------------- Карта */}
-      <section className="mx-auto max-w-[1280px] px-5 pb-6 pt-12 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-rule pt-10">
-          <div className="max-w-[30rem]">
-            <span className="eyebrow">{t.common.mapPage}</span>
-            <h2 className="display m-0 mt-4 text-[clamp(25px,3.4vw,36px)]">{t.common.mapTitle}</h2>
-          </div>
-          <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.common.mapSub}</p>
-        </div>
-        <div className="mt-8 border border-rule bg-paper p-4 sm:p-6">
-          <KyrgyzMap places={places} query={query} height="short" showList={false} />
-        </div>
-        <Link href="/map/" className="pill pill-solid mt-8">{t.common.mapPage} · {t.common.mapList}</Link>
-      </section>
-
-      {/* --------------------------------------------------- Путеводитель */}
-      <section className="mt-16 bg-cream-2">
-        <TermeBand id="terme-guide" height={26} />
-        <div className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-[30rem]">
-              <span className="eyebrow">{t.nav.guide}</span>
-              <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.home.guideTitle}</h2>
+          <div className="surface mb-8 p-5 sm:px-[22px]">
+            <div className="flex flex-wrap items-center justify-between gap-3.5 border-b border-rule pb-4">
+              <label className="relative min-w-0 flex-[1_1_320px]">
+                <Icon name="search" size={17} strokeWidth={1.8} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-muted" />
+                <input
+                  value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.home.searchPh} aria-label={t.home.searchPh}
+                  className="h-11 w-full rounded-full border border-rule bg-cream pl-11 pr-4 text-[15px] outline-none transition-colors focus:border-teal focus:bg-paper"
+                />
+              </label>
+              <span className="text-[14px] text-fg-muted" aria-live="polite">{t.common.found}: <strong className="text-ink">{shown.length}</strong></span>
             </div>
-            <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.home.guideSub}</p>
-          </div>
-
-          <ul className="-mx-5 m-0 mt-8 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-px sm:overflow-visible sm:bg-rule sm:px-0 lg:grid-cols-4">
-            {t.home.guideLinks.map((g, i) => (
-              <li key={g.t} className="w-[76vw] flex-none snap-start border border-rule bg-cream-2 sm:w-auto sm:border-0">
-                <Link href={GUIDE_HREFS[i]} className="flex h-full flex-col gap-3 p-6 text-fg no-underline transition-colors hover:bg-paper">
-                  <Art name={GUIDE_ART[i]} label={g.t} width={420} className="-mx-6 -mt-6 mb-1 block h-auto w-[calc(100%+3rem)]" />
-                  <h3 className="serif m-0 text-[20px]">{g.t}</h3>
-                  <p className="m-0 text-[14px] leading-relaxed text-fg-muted">{g.d}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">
-                    {t.common.open} <Icon name="arrow" size={14} strokeWidth={1.8} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <TermeBand id="terme-guide-b" height={26} />
-      </section>
-
-      {/* ---------------------------------------- История и живая культура */}
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
-        <div className="grid items-center gap-10 border-t border-rule pt-10 lg:grid-cols-[1fr_0.8fr]">
-          <div>
-            <span className="eyebrow">{t.common.history}</span>
-            <h2 className="display m-0 mt-4 max-w-[18ch] text-[clamp(25px,3.6vw,38px)]">{t.common.historyTitle}</h2>
-            <p className="m-0 mt-5 max-w-[56ch] text-[16px] leading-relaxed text-fg-muted">{t.common.historySub}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/history/" className="pill pill-solid">{t.common.history}</Link>
-              <Link href="/history/#culture" className="pill pill-ghost">{t.common.culture}</Link>
+            <div className="mt-3 flex flex-col gap-1.5 md:flex-row md:items-start md:gap-3">
+              <span className="min-w-[90px] pt-2 text-[13.5px] font-bold text-fg-muted">{t.home.where}</span>
+              <div className="flex flex-wrap gap-2">
+                {REGIONS.map((r) => (
+                  <button key={r.key} type="button" onClick={() => setCat(r.key)} aria-pressed={cat === r.key}
+                    className={`h-9 cursor-pointer rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors ${cat === r.key ? "border-ink bg-ink text-white" : "border-rule bg-cream hover:border-teal"}`}>
+                    {pick(r.label, lang)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-3 flex flex-col gap-1.5 md:flex-row md:items-start md:gap-3">
+              <span className="min-w-[90px] pt-2 text-[13.5px] font-bold text-fg-muted">{t.home.importantForMe}</span>
+              <div className="flex flex-wrap gap-2">
+                {FEATURES.map((f) => {
+                  const on = feats.includes(f.key);
+                  return (
+                    <button key={f.key} type="button" aria-pressed={on}
+                      onClick={() => setFeats((c) => (on ? c.filter((x) => x !== f.key) : [...c, f.key]))}
+                      className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors ${on ? "border-ink bg-ink text-white" : "border-rule bg-cream hover:border-teal"}`}>
+                      <Icon name={f.icon} size={14} strokeWidth={1.8} />
+                      {pick(f.label, lang)}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-          <DrawIn duration={2000} className="hidden justify-self-center lg:block">
-            <Medallion id="home-history-med" size={280} color="#8E2420" className="opacity-80" />
-          </DrawIn>
+
+          {shown.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-rule bg-paper px-6 py-14 text-center">
+              <p className="display m-0 text-[26px]">{t.home.emptyTitle}</p>
+              <p className="m-0 mt-2 text-[15px] text-fg-muted">{t.home.emptySub}</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {shown.map((p, i) => (
+                <Reveal key={p.slug} delay={(i % 3) * 90} className="h-full">
+                  <PlaceCard place={p} query={query} />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* --------------------------------------------------------- Рассказы */}
-      <section className="mx-auto max-w-[1280px] px-5 pb-10 sm:pb-16 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-rule pt-10">
-          <div className="max-w-[30rem]">
-            <span className="eyebrow">{t.common.stories}</span>
-            <h2 className="display m-0 mt-4 text-[clamp(25px,3.4vw,36px)]">{t.common.storiesTitle}</h2>
-          </div>
-          <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.common.storiesSub}</p>
-        </div>
-
-        <ul className="-mx-5 m-0 mt-8 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {STORIES.slice(0, 4).map((st, i) => (
-            <RevealItem key={st.slug} delay={i * 80} className="w-[76vw] flex-none snap-start overflow-hidden border border-rule bg-paper sm:w-auto">
-              <Link href={`/stories/${st.slug}/`} className="block text-fg no-underline">
-                <PhotoSlot name={STORY_PHOTO[st.slug]} alt={pick(st.title, lang)} sizes="(max-width: 640px) 76vw, 300px" className="aspect-[3/2]" />
-                <div className="p-5">
-                  <h3 className="serif m-0 text-[20px]">{pick(st.title, lang)}</h3>
-                  <p className="m-0 mt-2 line-clamp-3 text-[14px] leading-relaxed text-fg-muted">{pick(st.lead, lang)}</p>
-                  <span className="mt-3 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">
-                    {t.common.readMore} →
-                  </span>
-                </div>
-              </Link>
-            </RevealItem>
-          ))}
-        </ul>
-
-        <Link href="/stories/" className="pill pill-ghost mt-8">{t.common.allStories}</Link>
-      </section>
-
-      {/* -------------------------------------------------- Пословица */}
-      <section className="felt relative overflow-hidden bg-ink text-cream">
-        <ZigzagBand id="zig-saying-top" height={18} color="#8E2420" bg="#16130F" />
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-14 px-5 py-8 sm:py-12 sm:py-20 sm:px-10">
-          <DrawIn duration={2000}>
-            <Medallion id="saying-med" size={280} color="#DDAE52" className="flex-none" />
-          </DrawIn>
-          <Reveal className="max-w-[34rem]">
-            <span className="eyebrow text-gold">{t.home.sayingEyebrow}</span>
-            <p className="display m-0 mt-5 text-[clamp(25px,3.4vw,36px)] leading-[1.05] text-cream">{t.home.saying}</p>
-            <p className="m-0 mt-6 text-[17px] leading-relaxed text-on-dark-muted">{t.home.sayingText}</p>
-          </Reveal>
-        </div>
-        <ZigzagBand id="zig-saying-bot" height={18} color="#8E2420" bg="#16130F" flip />
-      </section>
-
-      {/* ------------------------------------------------- Впечатления */}
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-[26rem]">
-            <span className="eyebrow">{t.nav.experiences}</span>
-            <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.home.expTitle}</h2>
-          </div>
-          <p className="m-0 max-w-[40ch] text-[15px] leading-relaxed text-fg-muted">{t.home.expSub}</p>
-        </div>
-
-        <ul className="m-0 mt-10 flex list-none flex-col p-0">
-          {t.home.experiences.map((e, i) => (
-            <RevealItem key={e.t} delay={i * 70} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-rule py-6 last:border-b">
-              <div className="flex flex-1 basis-[260px] items-baseline gap-5">
-                <span className="serif w-8 flex-none text-[15px] text-accent">{String(i + 1).padStart(2, "0")}</span>
+      {/* ------------------------------------------- Маршруты и впечатления */}
+      <section className={SECTION}>
+        <div className={WRAP}>
+          <SectionHead eyebrow={t.home.toursEyebrow} title={t.home.toursTitle} lead={t.home.toursSub} />
+          <div className="grid grid-cols-1 gap-[22px] md:grid-cols-2">
+            {ROUTES.map((r, i) => (
+              <RevealItem key={r.id} delay={i * 80} className="surface surface-hover flex flex-col justify-between p-6 sm:p-[26px]">
                 <div>
-                  <h3 className="serif m-0 text-[22px]">{e.t}</h3>
-                  <p className="m-0 mt-2 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{e.d}</p>
+                  <div className="mb-3 flex items-center justify-between gap-2.5">
+                    <span className="rounded-full bg-teal-soft px-3 py-1 text-[12.5px] font-bold text-ink">{pick(r.season, lang)}</span>
+                    <span className="text-[14px] font-semibold text-fg-muted">{r.days} {t.home.days}</span>
+                  </div>
+                  <h3 className="display m-0 text-[28px] leading-[1.12]">{pick(r.title, lang)}</h3>
+                  <p className="m-0 mt-2 text-[14px] font-semibold text-teal">{r.plan.map((d) => pick(d.where, lang).split(" → ").pop()).filter((v, j, arr) => arr.indexOf(v) === j).join(" → ")}</p>
+                  <p className="m-0 mt-3 text-[14.5px] leading-relaxed text-fg-muted">{pick(r.lead, lang)}</p>
                 </div>
-              </div>
-              <span className="serif text-[18px]">{e.p}</span>
-            </RevealItem>
-          ))}
-        </ul>
-
-        <Link href="/experiences/" className="pill pill-ghost mt-8">{t.common.experiencesPage}</Link>
-      </section>
-
-      {/* ----------------------------------------------------- Орнаменты */}
-      <section className="relative mx-auto max-w-[1280px] overflow-hidden px-5 pb-12 sm:pb-20 sm:px-10">
-        <Medallion id="motif-watermark" size={520} color="#8E2420" className="spin-slow pointer-events-none absolute -right-[160px] top-[60px] opacity-[0.06]" />
-        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-rule pt-10">
-          <div className="max-w-[32rem]">
-            <span className="eyebrow">{t.home.motifsEyebrow}</span>
-            <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.home.motifsTitle}</h2>
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-rule pt-4">
+                  <span>
+                    <strong className="block text-[18px] text-ink-2">≈ ${r.usd}</strong>
+                    <span className="text-[13px] text-fg-muted">{t.home.perPerson}</span>
+                  </span>
+                  <Link href="/trip/" className="pill pill-solid h-10 px-5 text-[14px]">{t.common.open}<Icon name="arrow" size={14} strokeWidth={2} /></Link>
+                </div>
+              </RevealItem>
+            ))}
           </div>
-          <p className="m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.home.motifsSub}</p>
-        </div>
 
-        <ul className="relative m-0 mt-12 grid list-none grid-cols-2 gap-5 p-0 sm:grid-cols-3 lg:grid-cols-6">
-          {MOTIF_ORDER.map((name, i) => (
-            <RevealItem key={name} delay={i * 80} className="felt border border-rule-strong bg-paper p-5 text-center">
-              <DrawIn duration={1600}><Motif name={name} size={132} className="mx-auto h-auto w-[86px] text-accent sm:w-[132px]" /></DrawIn>
-              <h3 className="serif m-0 mt-4 text-[17px]">{MOTIFS[name].label}</h3>
-              <p className="m-0 mt-2 text-[13px] leading-relaxed text-fg-muted">{pick(MOTIFS[name].meaning, lang)}</p>
-            </RevealItem>
-          ))}
-        </ul>
+          <h3 className="display m-0 mb-6 mt-14 text-[32px] text-ink-2">{t.home.expTitle}</h3>
+          <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+            {t.home.experiences.map((e, i) => (
+              <div key={e.t} className="rounded-2xl border border-rule bg-cream-2 p-[22px]">
+                <span className="mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-rule bg-paper text-ink">
+                  <Icon name={EXP_ICONS[i % EXP_ICONS.length]} size={20} strokeWidth={1.7} />
+                </span>
+                <h4 className="m-0 text-[17px] font-bold">{e.t}</h4>
+                <p className="m-0 mt-2 text-[14px] leading-relaxed text-fg-muted">{e.d}</p>
+                <span className="mt-3 block text-[13.5px] font-bold text-teal">{e.p}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* -------------------------------------------------------- Обещания */}
-      <section className="border-y border-rule bg-cream-2">
-        <div className="mx-auto max-w-[1280px] px-5 py-9 sm:py-14 sm:px-10">
-          <span className="eyebrow">{t.home.promisesTitle}</span>
-          <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-x-10 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {t.home.promises.map((p, i) => (
-              <RevealItem key={p.t} delay={i * 90} className="border-t border-rule-strong pt-5">
-                <DrawIn><Motif name={PROMISE_MOTIFS[i]} size={44} className="text-ochre" /></DrawIn>
-                <h3 className="serif m-0 mt-4 text-[20px]">{p.t}</h3>
-                <p className="m-0 mt-2.5 text-[14px] leading-relaxed text-fg-muted">{p.d}</p>
+      {/* -------------------------------------------------------- Памятка */}
+      <section id="guide" className={`${SECTION} scroll-mt-20 bg-cream-2`}>
+        <div className={WRAP}>
+          <SectionHead eyebrow={t.nav.guide} title={t.home.guideTitle} lead={t.home.guideSub} />
+          <div className="grid grid-cols-1 gap-[22px] md:grid-cols-2">
+            {[
+              MEALS.slice(0, 4).map((m) => ({ k: pick(m.title, lang), v: pick(m.text, lang) })),
+              TRANSPORT.slice(0, 4).map((m) => ({ k: pick(m.title, lang), v: pick(m.price, lang) })),
+              CONDITIONS.slice(0, 4).map((m) => ({ k: pick(m.title, lang), v: pick(m.text, lang) })),
+              EMERGENCY.slice(0, 4).map((m) => ({ k: m.phone, v: pick(m.title, lang) })),
+            ].map((items, i) => (
+              <div key={i} className="surface p-6 sm:p-[26px]">
+                <div className="mb-[18px] flex items-center gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-ink">
+                    <Icon name={GUIDE_ICONS[i]} size={20} strokeWidth={1.7} />
+                  </span>
+                  <h3 className="display m-0 text-[27px]">{t.home.guideLinks[i]?.t}</h3>
+                </div>
+                <ul className="m-0 grid list-none gap-3 p-0">
+                  {items.map((it) => (
+                    <li key={it.k} className="border-b border-cream-2 pb-3 text-[14.5px] leading-relaxed last:border-b-0 last:pb-0">
+                      <strong className="text-ink">{it.k}</strong> — <span className="text-fg-muted">{it.v.length > 140 ? `${it.v.slice(0, 138)}…` : it.v}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={GUIDE_HREFS[i]} className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-teal no-underline">
+                  {t.common.open} <Icon name="arrow" size={14} strokeWidth={2} />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- Рассказы */}
+      <section className={SECTION}>
+        <div className={WRAP}>
+          <SectionHead eyebrow={t.common.stories} title={t.common.storiesTitle} lead={t.common.storiesSub} />
+          <ul className="-mx-5 m-0 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+            {STORIES.filter((st) => st.kind === "dish").slice(0, 4).map((st, i) => (
+              <RevealItem key={st.slug} delay={i * 80} className="w-[76vw] flex-none snap-start sm:w-auto">
+                <Link href={`/stories/${st.slug}/`} className="card surface surface-hover flex h-full flex-col overflow-hidden text-fg no-underline">
+                  <PhotoSlot name={STORY_PHOTO[st.slug]} alt={pick(st.title, lang)} sizes="(max-width: 640px) 76vw, 300px" className="aspect-[16/10]" />
+                  <span className="flex flex-1 flex-col p-5">
+                    <h3 className="display m-0 text-[24px]">{pick(st.title, lang)}</h3>
+                    <p className="m-0 mt-2 line-clamp-3 text-[14px] leading-relaxed text-fg-muted">{pick(st.lead, lang)}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-semibold text-teal">
+                      {t.common.readMore} <Icon name="arrow" size={14} strokeWidth={2} />
+                    </span>
+                  </span>
+                </Link>
               </RevealItem>
             ))}
           </ul>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/stories/" className="pill pill-solid">{t.common.allStories}</Link>
+            <Link href="/history/" className="pill pill-ghost">{t.common.history}</Link>
+          </div>
         </div>
       </section>
 
-      {/* ---------------------------------------------------------- Вопросы */}
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
-        <div className="max-w-[30rem]">
-          <span className="eyebrow">FAQ</span>
-          <h2 className="display m-0 mt-4 text-[clamp(26px,3.6vw,38px)]">{t.home.faqTitle}</h2>
-        </div>
-        <div className="mt-8">
-          {t.home.faq.map((f) => (
-            <details key={f.q} className="group border-t border-rule last:border-b">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium">
-                {f.q}
-                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-rule-strong text-[18px] leading-none transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="m-0 max-w-[70ch] pb-6 text-[15px] leading-relaxed text-fg-muted">{f.a}</p>
-            </details>
-          ))}
+      {/* ------------------------------------------------------------ Вопросы */}
+      <section className={`${SECTION} bg-cream-2`}>
+        <div className={`${WRAP} grid gap-8 lg:grid-cols-[0.8fr_1.2fr]`}>
+          <div>
+            <span className="eyebrow">FAQ</span>
+            <h2 className="display m-0 mt-2.5 text-[clamp(32px,3.6vw,48px)] text-ink-2">{t.home.faqTitle}</h2>
+          </div>
+          <div className="surface px-5 sm:px-6">
+            {t.home.faq.map((f) => (
+              <details key={f.q} className="group border-b border-cream-2 last:border-b-0">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[16px] font-semibold text-ink-2">
+                  {f.q}
+                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-teal-soft text-[18px] leading-none text-ink transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="m-0 max-w-[70ch] pb-5 text-[15px] leading-relaxed text-fg-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* --------------------------------------------------------- Хозяева */}
-      <section id="hosts" className="felt scroll-mt-24 bg-ink text-on-dark">
-        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-hosts" height={36} color="#6b5a3a" /></div></div>
-        <div className="mx-auto flex max-w-[1280px] flex-wrap gap-14 px-5 py-8 sm:py-12 sm:py-20 sm:px-10">
-          <div className="flex-1 basis-[380px]">
-            <span className="eyebrow text-gold">{t.home.hostsEyebrow}</span>
-            <h2 className="display m-0 mt-4 max-w-[14ch] text-[clamp(25px,3.4vw,36px)] text-cream">{t.home.hostsTitle}</h2>
-            <p className="m-0 mt-6 max-w-[50ch] text-[16px] leading-relaxed text-on-dark-muted">{t.home.hostsText}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/hosts/" className="pill pill-light">{t.home.hostsBtn1}</Link>
-              <Link href="/hosts/#join" className="pill pill-ghost border-rule-dark text-on-dark hover:border-cream">{t.home.hostsBtn2}</Link>
+      {/* -------------------------------------------------- Заявка: единое окно */}
+      <section id="contact" className={`${SECTION} scroll-mt-20`}>
+        <div className={WRAP}>
+          <div className="pine-card grid gap-9 p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr]">
+            <div>
+              <span className="eyebrow eyebrow-light">{t.home.contact.eyebrow}</span>
+              <h2 className="display m-0 mt-2.5 max-w-[16ch] text-[clamp(32px,3.3vw,45px)] leading-[1.08] text-white">{t.home.contact.title}</h2>
+              <p className="m-0 mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-white/[.84]">{t.home.contact.text}</p>
+              <div className="mt-6 grid gap-2.5 rounded-[10px] border border-white/[.14] bg-white/[.06] px-[18px] py-4">
+                {t.home.promises.map((h) => (
+                  <div key={h.t} className="flex items-center gap-2.5 text-[14.5px]">
+                    <span className="h-[7px] w-[7px] flex-none rounded-full bg-mint" />
+                    {h.t}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 grid gap-2.5 text-[14.5px] text-white/[.86]">
+                <span className="flex items-center gap-2.5"><Icon name="chat" size={17} strokeWidth={1.7} className="text-mint" />Telegram · WhatsApp</span>
+                <span className="flex items-center gap-2.5"><Icon name="pin" size={17} strokeWidth={1.7} className="text-mint" />Бишкек, Кыргызстан</span>
+              </div>
+              <Link href="/hosts/" className="pill pill-light mt-6">{t.home.hostsBtn1}</Link>
+            </div>
+
+            <div className="rounded-2xl bg-paper p-6 text-fg sm:p-7">
+              {sent ? (
+                <div role="status" className="flex h-full flex-col items-start justify-center gap-4">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-soft text-teal"><Icon name="check" size={22} strokeWidth={2.2} /></span>
+                  <p className="display m-0 text-[28px] leading-[1.15]">{t.home.contact.sent}</p>
+                  <button type="button" onClick={() => setSent(false)} className="pill pill-ghost h-10 cursor-pointer px-5 text-[14px]">{t.home.contact.send}</button>
+                </div>
+              ) : (
+                <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="grid gap-1.5 text-[13.5px] font-bold">{t.hosts.yourName}<input required className="field font-normal" autoComplete="name" /></label>
+                    <label className="grid gap-1.5 text-[13.5px] font-bold">{t.hosts.yourPhone}<input required type="tel" className="field font-normal" placeholder="+996 …" autoComplete="tel" /></label>
+                  </div>
+                  <label className="grid gap-1.5 text-[13.5px] font-bold">{t.home.contact.role}
+                    <select className="field cursor-pointer font-normal">{t.home.contact.roles.map((r) => <option key={r}>{r}</option>)}</select>
+                  </label>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="grid gap-1.5 text-[13.5px] font-bold">{t.home.contact.period}
+                      <select className="field cursor-pointer font-normal">{t.home.contact.periods.map((r) => <option key={r}>{r}</option>)}</select>
+                    </label>
+                    <label className="grid gap-1.5 text-[13.5px] font-bold">{t.home.contact.people}
+                      <select className="field cursor-pointer font-normal" defaultValue={t.home.contact.peopleOpts[1]}>{t.home.contact.peopleOpts.map((r) => <option key={r}>{r}</option>)}</select>
+                    </label>
+                  </div>
+                  <label className="grid gap-1.5 text-[13.5px] font-bold">{t.home.contact.message}
+                    <textarea rows={3} className="field h-auto py-3 font-normal" />
+                  </label>
+                  <button type="submit" className="pill pill-accent w-full cursor-pointer">{t.home.contact.send}<Icon name="arrow" size={15} strokeWidth={2} /></button>
+                </form>
+              )}
             </div>
           </div>
-
-          <ul className="m-0 grid flex-1 basis-[420px] list-none grid-cols-1 gap-x-10 gap-y-8 p-0 sm:grid-cols-2">
-            {t.home.hostPerks.map((h, i) => (
-              <li key={h.t} className="border-t border-rule-dark pt-5">
-                <Icon name={PERK_ICONS[i]} size={22} strokeWidth={1.3} className="text-gold" />
-                <h3 className="serif m-0 mt-4 text-[19px] text-cream">{h.t}</h3>
-                <p className="m-0 mt-2 text-[14px] leading-relaxed text-on-dark-muted">{h.d}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </>

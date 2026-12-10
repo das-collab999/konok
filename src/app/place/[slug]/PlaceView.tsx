@@ -7,10 +7,11 @@ import { useFavourites } from "@/lib/favourites";
 import { EMERGENCY, MEALS, PACKING, TRANSPORT } from "@/data/guide";
 import { pick, useLang } from "@/lib/i18n";
 import { Cover, hasPlacePhoto, Icon, type IconName } from "@/components/ui";
-import { Motif, OrnamentBand, ZigzagBand } from "@/components/ethno";
-import { Art } from "@/components/art";
+
+import { PhotoSlot } from "@/components/PhotoSlot";
+import { MEAL_PHOTO, STORY_PHOTO } from "@/data/photos";
 import { getStory } from "@/data/stories";
-import { DrawIn, Reveal } from "@/components/motion";
+import { Reveal } from "@/components/motion";
 import { BookingCard } from "./BookingCard";
 
 export function PlaceView({ place }: { place: Place }) {
@@ -68,7 +69,7 @@ export function PlaceView({ place }: { place: Place }) {
   );
 
   return (
-    <div className="mx-auto max-w-[1280px] px-5 pb-10 pt-6 sm:px-10">
+    <div className="mx-auto max-w-[1220px] px-5 pb-10 pt-6 sm:px-10">
       <nav aria-label="breadcrumbs" className="flex items-center gap-2 text-[13px] text-fg-subtle">
         <Link href="/" className="inline-flex h-11 items-center text-fg-muted no-underline hover:text-fg">{t.nav.home}</Link>
         <span>·</span>
@@ -77,30 +78,50 @@ export function PlaceView({ place }: { place: Place }) {
         <span className="truncate">{pick(place.place, lang)}</span>
       </nav>
 
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-rule pb-8">
-        <h1 className="display m-0 max-w-[16ch] text-[clamp(27px,4.4vw,46px)]">{pick(place.title, lang)}</h1>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-fg-muted">
-          <span className="inline-flex items-center gap-2"><Icon name="pin" size={15} strokeWidth={1.4} />{pick(place.place, lang)}</span>
-          <span className="inline-flex items-center gap-2"><Icon name="mount" size={15} strokeWidth={1.4} />{place.altitudeM} {t.common.altitude}</span>
-          <span className="inline-flex items-center gap-2"><Icon name="coin" size={15} strokeWidth={1.4} />${place.pricePerPersonUsd} ≈ {toSom(place.pricePerPersonUsd)} {t.common.som}</span>
-          <span className="inline-flex items-center gap-2 text-success"><Icon name="check" size={14} strokeWidth={2.4} />{t.common.verifiedFull}</span>
-          <span className="inline-flex items-center gap-2"><Icon name="car" size={15} strokeWidth={1.4} />{t.common.fromBishkek} {place.hoursFromBishkek} {t.common.hours}</span>
+      {/* обложка места: фото во всю ширину, заголовок поверх, как главный экран NOMAD */}
+      <div className="relative mt-2 overflow-hidden rounded-[24px] bg-ink-2 shadow-[0_24px_60px_rgba(8,33,30,.24)]">
+        <Cover place={place} wide priority className="block aspect-[4/5] w-full object-cover sm:aspect-[21/9]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,24,.15)_0%,rgba(7,26,24,.35)_45%,rgba(7,26,24,.9)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-9">
+          <span className="eyebrow eyebrow-line m-0 !text-[#8ee3d9]">{pick(place.place, lang)}</span>
+          <h1 className="display m-0 mt-2.5 max-w-[18ch] text-[clamp(34px,4.6vw,60px)] leading-[1.04] text-white">{pick(place.title, lang)}</h1>
+          <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/[.94] px-3 py-1.5 text-[12.5px] font-semibold text-ink-2">
+            <Icon name="check" size={13} strokeWidth={2.6} className="text-teal" />{t.common.verifiedFull}
+          </span>
         </div>
+        {!hasPlacePhoto(place, true) && (
+          <span className="absolute right-4 top-4 rounded-full bg-[rgba(7,26,24,.74)] px-4 py-2 text-[12px] font-semibold text-white">{t.place.photoSoon}</span>
+        )}
       </div>
+
+      {/* главные цифры */}
+      <dl className="m-0 mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[
+          { icon: "pin" as const, k: t.home.where, v: pick(place.place, lang) },
+          { icon: "mount" as const, k: t.place.fact.altitude, v: `${place.altitudeM} ${t.common.altitude}` },
+          { icon: "coin" as const, k: t.common.perNight, v: `$${place.pricePerPersonUsd} ≈ ${toSom(place.pricePerPersonUsd)} ${t.common.som}` },
+          { icon: "car" as const, k: t.common.fromBishkek, v: `${place.hoursFromBishkek} ${t.common.hours}` },
+        ].map((x) => (
+          <div key={x.k} className="rounded-[10px] surface p-3.5">
+            <dt className="flex items-center gap-1.5 text-[12px] text-fg-muted"><Icon name={x.icon} size={13} strokeWidth={1.7} className="text-teal" />{x.k}</dt>
+            <dd className="m-0 mt-1 text-[14.5px] font-semibold text-ink-2">{x.v}</dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="button" onClick={() => fav.toggle(place.slug)} aria-pressed={fav.has(place.slug)}
-          className="chip h-12 px-5 text-[14px] text-fg"
+          className="chip h-11 bg-paper px-5 text-[14px]"
         >
-          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill={fav.has(place.slug) ? "#8E2420" : "none"} stroke="#8E2420" strokeWidth="1.8">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill={fav.has(place.slug) ? "#D97724" : "none"} stroke="#D97724" strokeWidth="1.8">
             <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
           </svg>
           {t.common.favourite}
         </button>
         <button
           type="button" onClick={share}
-          className="chip h-12 px-5 text-[14px] text-fg"
+          className="chip h-11 bg-paper px-5 text-[14px]"
         >
           <Icon name="arrow" size={15} strokeWidth={1.8} />
           {copied ? t.common.copied : t.common.share}
@@ -117,7 +138,7 @@ export function PlaceView({ place }: { place: Place }) {
               ? n >= place.seasonFrom && n <= place.seasonTo
               : n >= place.seasonFrom || n <= place.seasonTo;
             return (
-              <li key={mo} className={`rounded-xl py-2.5 text-center text-[12.5px] font-medium ${on ? "bg-accent text-cream shadow-[inset_0_1px_0_rgba(255,255,255,.2)]" : "bg-cream-2 text-fg-subtle"}`}>
+              <li key={mo} className={`rounded-[10px] py-2.5 text-center text-[12.5px] font-semibold ${on ? "bg-ink text-white" : "bg-cream-2 text-fg-subtle"}`}>
                 {mo}
               </li>
             );
@@ -125,98 +146,87 @@ export function PlaceView({ place }: { place: Place }) {
         </ul>
       </div>
 
-      <div className="relative mt-8 overflow-hidden bg-cream-2">
-        <Cover place={place} wide priority className="block aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
-        {!hasPlacePhoto(place, true) && (
-          <span className="absolute bottom-4 left-4 rounded-full bg-ink/75 px-4 py-2 text-[12px] text-cream">{t.place.photoSoon}</span>
-        )}
-      </div>
-
-      <div className="mt-12 flex flex-col gap-14 lg:flex-row lg:items-start lg:gap-16">
-        <div className="flex min-w-0 flex-1 flex-col gap-14">
-          <section className="border-t border-rule pt-8">
-            <span className="eyebrow flex items-center gap-2.5">
-              <DrawIn duration={1200}><Motif name="gul" size={30} className="text-ochre" /></DrawIn>
-              {t.place.story}
-            </span>
-            <h2 className="serif m-0 mt-4 text-[28px]">{pick(place.host, lang)}</h2>
-            <p className="m-0 mt-4 max-w-[62ch] text-[17px] leading-relaxed text-fg-muted">{pick(place.story, lang)}</p>
+      <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
+        <div className="flex min-w-0 flex-1 flex-col gap-6">
+          <section className="surface p-6 sm:p-8">
+            <span className="eyebrow">{t.place.story}</span>
+            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{pick(place.host, lang)}</h2>
+            <p className="m-0 mt-3 max-w-[62ch] text-[16px] leading-relaxed text-fg-muted">{pick(place.story, lang)}</p>
           </section>
 
-          <section className="border-t border-rule pt-8">
-            <div className="flex flex-wrap items-center gap-6">
-              <Art name={place.type === "yurt" ? "yurt" : "house"} label={pick(place.title, lang)} width={280} className="h-auto w-[200px] flex-none sm:w-[280px]" />
-              <div>
-                <span className="eyebrow">{t.place.facts}</span>
-                <h2 className="serif m-0 mt-3 text-[28px]">{t.place.factsTitle}</h2>
-              </div>
-            </div>
-            <ul className="m-0 mt-7 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2">
+          <section className="surface p-6 sm:p-8">
+            <span className="eyebrow">{t.place.facts}</span>
+            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.factsTitle}</h2>
+            <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
               {facts.map((f) => (
-                <li key={f.k} className="flex items-center gap-4 border-b border-rule py-4">
-                  <Icon name={f.icon} size={20} strokeWidth={1.3} className="flex-none text-fg-subtle" />
+                <li key={f.k} className="flex items-center gap-3.5 rounded-[10px] border-l-[3px] border-teal bg-cream px-4 py-3">
+                  <Icon name={f.icon} size={20} strokeWidth={1.6} className="flex-none text-ink" />
                   <span className="min-w-0">
-                    <span className="block text-[13px] text-fg-subtle">{f.k}</span>
-                    <span className="block text-[16px]">{f.v}</span>
+                    <span className="block text-[12px] font-bold uppercase tracking-[0.05em] text-teal">{f.k}</span>
+                    <span className="block text-[15px] text-fg">{f.v}</span>
                   </span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="border-t border-rule pt-8">
+          <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.table}</span>
-            <h2 className="serif m-0 mt-4 text-[28px]">{t.place.tableTitle}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.tableTitle}</h2>
             <p className="m-0 mt-3 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{t.place.tableSub}</p>
-            <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2">
+            <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
               {table.map((m) => (
-                <li key={m.title.ru} className="flex flex-col gap-3 border-t border-rule py-5 min-[420px]:flex-row min-[420px]:gap-4">
-                  <Art name={m.art} label={pick(m.title, lang)} width={168} className="h-auto w-[168px] max-w-full flex-none min-[420px]:w-[120px] sm:w-[168px]" />
+                <li key={m.title.ru} className="flex flex-col gap-3 rounded-2xl border border-rule bg-cream p-4 min-[420px]:flex-row min-[420px]:gap-4">
+                  {MEAL_PHOTO[m.title.ru] ? (
+                    <PhotoSlot name={MEAL_PHOTO[m.title.ru]} alt={pick(m.title, lang)} sizes="120px" className="aspect-[3/2] w-[120px] flex-none overflow-hidden rounded-xl" />
+                  ) : (
+                    <span className="flex h-[80px] w-[120px] flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name="food" size={28} strokeWidth={1.5} /></span>
+                  )}
                   <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <h3 className="serif m-0 text-[20px]">{pick(m.title, lang)}</h3>
+                    <h3 className="display m-0 text-[22px]">{pick(m.title, lang)}</h3>
                     {m.vegetarian && (
                       <span className="rounded-full border border-moss px-2.5 py-0.5 text-[12px] text-moss">
                         {m.note ? pick(m.note, lang) : t.guide.noMeat}
                       </span>
                     )}
                   </div>
-                  <p className="m-0 mt-2 text-[15px] leading-relaxed text-fg-muted">{pick(m.text, lang)}</p>
+                  <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-fg-muted">{pick(m.text, lang)}</p>
                   </div>
                 </li>
               ))}
             </ul>
-            <Link href="/guide/#food" className="mt-6 inline-flex h-11 items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent no-underline">
+            <Link href="/guide/#food" className="mt-5 inline-flex h-11 items-center gap-2 text-[14px] font-semibold text-teal no-underline">
               {t.place.allFood} <Icon name="arrow" size={14} strokeWidth={1.8} />
             </Link>
           </section>
 
-          <section className="border-t border-rule pt-8">
+          <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.road}</span>
-            <h2 className="serif m-0 mt-4 text-[28px]">{t.place.roadTitle}</h2>
-            <p className="m-0 mt-4 max-w-[62ch] text-[17px] leading-relaxed text-fg-muted">{pick(place.road, lang)}</p>
+            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.roadTitle}</h2>
+            <p className="m-0 mt-3 max-w-[62ch] text-[16px] leading-relaxed text-fg-muted">{pick(place.road, lang)}</p>
 
-            <ul className="m-0 mt-7 flex list-none flex-col p-0">
+            <ul className="m-0 mt-6 grid list-none gap-3 p-0">
               {ways.map((w) => (
-                <li key={w.title.ru} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-rule py-4">
-                  <Art name={w.art} label={pick(w.title, lang)} width={140} className="h-auto w-[108px] flex-none sm:w-[140px]" />
+                <li key={w.title.ru} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-2xl border border-rule bg-cream p-4">
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name={w.title.ru === "Верхом" ? "horse" : w.title.ru === "Маршрутка" ? "jeep" : "car"} size={22} strokeWidth={1.6} /></span>
                   <div className="min-w-0 flex-1 basis-[220px]">
-                    <div className="text-[16px]">{pick(w.title, lang)}</div>
+                    <div className="text-[16px] font-bold text-ink-2">{pick(w.title, lang)}</div>
                     <div className="mt-1 max-w-[52ch] text-[14px] leading-relaxed text-fg-muted">{pick(w.text, lang)}</div>
                   </div>
-                  <div className="serif whitespace-nowrap text-[17px]">{pick(w.price, lang)}</div>
+                  <div className="whitespace-nowrap text-[15px] font-bold text-accent">{pick(w.price, lang)}</div>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="border-t border-rule pt-8">
+          <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.packing}</span>
-            <h2 className="serif m-0 mt-4 text-[28px]">{t.place.packingTitle}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.packingTitle}</h2>
             <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2">
               {PACKING.slice(0, 6).map((item) => (
-                <li key={item.ru} className="flex items-start gap-3 border-t border-rule py-3 text-[15px]">
-                  <Icon name="check" size={16} strokeWidth={2} className="mt-1 flex-none text-moss" />
+                <li key={item.ru} className="flex items-start gap-3 border-b border-cream-2 py-3 text-[15px]">
+                  <Icon name="check" size={16} strokeWidth={2} className="mt-1 flex-none text-teal" />
                   {pick(item, lang)}
                 </li>
               ))}
@@ -225,13 +235,13 @@ export function PlaceView({ place }: { place: Place }) {
 
           {story && (
             <Reveal>
-              <Link href={`/stories/${story.slug}/`} className="flex flex-wrap items-center gap-6 border border-rule bg-paper p-5 text-fg no-underline transition-colors hover:bg-cream-2">
-                <Art name={story.art} label={pick(story.title, lang)} width={200} className="h-auto w-[140px] flex-none sm:w-[200px]" />
+              <Link href={`/stories/${story.slug}/`} className="surface surface-hover flex flex-wrap items-center gap-6 p-5 text-fg no-underline">
+                <PhotoSlot name={STORY_PHOTO[story.slug]} alt={pick(story.title, lang)} sizes="200px" className="aspect-[3/2] w-[140px] flex-none overflow-hidden rounded-2xl sm:w-[200px]" />
                 <span className="min-w-0 flex-1 basis-[240px]">
                   <span className="eyebrow block">{t.common.aboutPlace}</span>
-                  <span className="serif mt-2 block text-[24px]">{pick(story.title, lang)}</span>
+                  <span className="display mt-1.5 block text-[28px] text-ink-2">{pick(story.title, lang)}</span>
                   <span className="mt-2 block max-w-[52ch] text-[15px] leading-relaxed text-fg-muted">{pick(story.lead, lang)}</span>
-                  <span className="mt-3 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">
+                  <span className="mt-3 inline-flex items-center gap-2 text-[14px] font-semibold text-teal">
                     {t.common.readMore} →
                   </span>
                 </span>
@@ -240,17 +250,17 @@ export function PlaceView({ place }: { place: Place }) {
           )}
 
           <Reveal>
-            <section className="felt border border-rule bg-paper p-7">
-              <span className="eyebrow">{t.place.safety}</span>
-              <h2 className="serif m-0 mt-3 text-[24px]">{t.place.safetyTitle}</h2>
-              <p className="m-0 mt-3 max-w-[58ch] text-[15px] leading-relaxed text-fg-muted">
+            <section className="pine-card p-6 sm:p-8">
+              <span className="eyebrow eyebrow-light">{t.place.safety}</span>
+              <h2 className="display m-0 mt-2.5 text-[32px] text-white">{t.place.safetyTitle}</h2>
+              <p className="m-0 mt-3 max-w-[58ch] text-[15px] leading-relaxed text-white/80">
                 {t.place.safetyText} {place.hasSignal ? "" : t.place.noSignal}
               </p>
-              <ul className="m-0 mt-5 flex list-none flex-wrap gap-x-10 gap-y-3 p-0">
+              <ul className="m-0 mt-5 grid list-none grid-cols-2 gap-3 p-0">
                 {EMERGENCY.slice(0, 4).map((c) => (
-                  <li key={c.phone} className="flex items-baseline gap-3">
-                    <a href={`tel:${c.phone}`} className="serif inline-flex h-11 items-center text-[24px] text-accent no-underline">{c.phone}</a>
-                    <span className="text-[13px] text-fg-muted">{pick(c.title, lang)}</span>
+                  <li key={c.phone} className="rounded-[10px] border border-white/10 bg-[rgba(7,26,24,.55)] px-4 py-3">
+                    <a href={`tel:${c.phone}`} className="display block text-[30px] leading-none text-mint no-underline">{c.phone}</a>
+                    <span className="mt-1 block text-[12.5px] text-white/70">{pick(c.title, lang)}</span>
                   </li>
                 ))}
               </ul>
@@ -261,12 +271,6 @@ export function PlaceView({ place }: { place: Place }) {
         <Suspense fallback={<div className="h-[560px] w-full bg-paper lg:w-[380px] lg:flex-none" />}>
           <BookingCard place={place} />
         </Suspense>
-      </div>
-
-      <div className="mt-16 bg-accent">
-        <ZigzagBand id={`zig-top-${place.slug}`} height={14} />
-        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id={`band-${place.slug}`} height={38} color="#EDE2C8" /></div></div>
-        <ZigzagBand id={`zig-bot-${place.slug}`} height={14} flip />
       </div>
     </div>
   );
