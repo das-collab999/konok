@@ -30,13 +30,15 @@ export function PlaceCard({ place, query = "" }: { place: Place; query?: string 
 
   return (
     <article className="card surface surface-hover group relative flex h-full flex-col overflow-hidden">
-      <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-cream-2 no-underline">
+      <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-cream-2 no-underline">
         <Cover place={place} className="zoom block h-full w-full object-cover" />
-        <span className="tag absolute left-4 top-4 bg-paper/95 text-ink shadow-[0_2px_10px_rgba(7,26,24,.16)]">
-          <Icon name="check" size={12} strokeWidth={2.6} className="text-success" />
-          {t.common.verified}
+        <span className="pointer-events-none absolute left-3 right-14 top-3 flex justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[.94] px-[11px] py-[5px] text-[12px] font-semibold text-ink-2">
+            <Icon name="check" size={12} strokeWidth={2.6} className="text-teal" />
+            {t.common.verified}
+          </span>
         </span>
-        <span className="tag absolute bottom-4 left-4 bg-ink/85 text-cream backdrop-blur-sm">
+        <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(7,26,24,.74)] px-[11px] py-[5px] text-[12px] font-semibold text-white backdrop-blur-[8px]">
           {place.altitudeM} {t.common.altitude}
         </span>
       </Link>
@@ -47,47 +49,47 @@ export function PlaceCard({ place, query = "" }: { place: Place; query?: string 
         aria-pressed={fav.has(place.slug)}
         aria-label={t.common.favourite}
         title={t.common.favourite}
-        className="absolute right-4 top-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-paper/95 shadow-[0_2px_8px_rgba(7,26,24,.18)] transition-transform hover:scale-105"
+        className="absolute right-3 top-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/[.94] shadow-[0_4px_16px_rgba(15,53,48,.12)] transition-transform hover:scale-105"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
-          fill={fav.has(place.slug) ? "#D97724" : "none"} stroke="#D97724" strokeWidth="1.8">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"
+          fill={fav.has(place.slug) ? "#D97724" : "none"} stroke="#D97724" strokeWidth="1.9">
           <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
         </svg>
       </button>
 
-      <div className="flex flex-1 flex-col p-6">
-        <span className="text-[13px] text-fg-subtle">{pick(place.place, lang)}</span>
+      <div className="flex flex-1 flex-col p-5">
+        <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-teal">{pick(place.place, lang)}</span>
 
-        <h3 className="m-0 mt-2 text-[20px] font-semibold leading-snug tracking-[-0.015em]">
-          <Link href={href} className="text-fg no-underline hover:text-accent">
+        <h3 className="display m-0 mt-1 text-[25px] leading-[1.15]">
+          <Link href={href} className="text-fg no-underline transition-colors hover:text-teal">
             {pick(place.title, lang)}
           </Link>
         </h3>
 
-        <p className="m-0 mt-2.5 line-clamp-2 text-[14.5px] leading-relaxed text-fg-muted">{pick(place.short, lang)}</p>
+        <p className="m-0 mt-2 line-clamp-2 text-[14.5px] leading-relaxed text-fg-muted">{pick(place.short, lang)}</p>
 
-        <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0">
+        <ul className="m-0 mt-4 flex list-none flex-wrap gap-x-4 gap-y-2 border-y border-rule p-0 py-3 text-[13px]">
           {placeChips(place).map((c) => (
-            <li key={c.key} className="flex items-center gap-1.5 rounded-full border border-rule bg-cream/60 px-3 py-1.5 text-[12.5px] text-fg-muted">
-              <Icon name={c.icon} size={13} strokeWidth={1.6} />
+            <li key={c.key} className="flex items-center gap-1.5 text-fg-muted">
+              <Icon name={c.icon} size={14} strokeWidth={1.7} className="text-ink" />
               {pick(c.label, lang)}
             </li>
           ))}
-          <li className="flex items-center gap-1.5 rounded-full border border-rule bg-cream/60 px-3 py-1.5 text-[12.5px] text-fg-muted">
-            <Icon name="car" size={13} strokeWidth={1.6} />
-            {place.hoursFromBishkek} {t.common.hours}
+          <li className="flex items-center gap-1.5 text-fg-muted">
+            <Icon name="car" size={14} strokeWidth={1.7} className="text-ink" />
+            <strong className="text-ink">{place.hoursFromBishkek}</strong> {t.common.hours}
           </li>
         </ul>
 
-        <div className="mt-5 flex items-end justify-between gap-4 border-t border-rule pt-4" style={{ marginTop: "auto", paddingTop: "1.35rem" }}>
+        <div className="mt-auto flex items-end justify-between gap-4 pt-4">
           <div className="leading-none">
-            <span className="text-[22px] font-semibold tracking-[-0.02em]">${place.pricePerPersonUsd}</span>
-            <span className="ml-1.5 text-[13px] text-fg-subtle">{t.common.perNight}</span>
+            <span className="text-[20px] font-bold text-ink-2">${place.pricePerPersonUsd}</span>
+            <span className="ml-1.5 text-[13px] text-fg-muted">{t.common.perNight}</span>
             <span className="mt-1.5 block text-[12px] text-fg-subtle">≈ {toSom(place.pricePerPersonUsd)} {t.common.som}</span>
           </div>
-          <Link href={href} className="pill pill-solid h-10 px-5 text-[12px]">
+          <Link href={href} className="pill pill-solid h-10 px-5 text-[14px]">
             {t.common.view}
-            <Icon name="arrow" size={14} strokeWidth={1.8} />
+            <Icon name="arrow" size={14} strokeWidth={2} />
           </Link>
         </div>
       </div>

@@ -9,13 +9,13 @@ import { Icon } from "@/components/ui";
 
 function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
   const btn =
-    "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-rule-strong text-[17px] leading-none text-fg transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-35";
+    "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-rule bg-cream text-[17px] leading-none text-fg transition-colors hover:border-teal disabled:cursor-not-allowed disabled:opacity-35";
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-rule py-3.5">
+    <div className="flex items-center justify-between gap-3 border-b border-cream-2 py-3.5">
       <span className="text-[14px] text-fg-muted">{label}</span>
       <div className="flex items-center gap-3">
         <button type="button" aria-label={`${label} −`} className={btn} disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>
-        <span className="serif min-w-7 text-center text-[20px]" aria-live="polite">{value}</span>
+        <span className="min-w-7 text-center text-[18px] font-bold text-ink-2" aria-live="polite">{value}</span>
         <button type="button" aria-label={`${label} +`} className={btn} disabled={value >= max} onClick={() => onChange(value + 1)}>+</button>
       </div>
     </div>
@@ -63,15 +63,15 @@ export function BookingCard({ place }: { place: Place }) {
   };
 
   return (
-    <aside id="book" className="w-full scroll-mt-20 lg:sticky lg:top-28 lg:w-[380px] lg:flex-none">
-      <div className="bg-paper p-7">
+    <aside id="book" className="w-full scroll-mt-20 lg:sticky lg:top-24 lg:w-[380px] lg:flex-none">
+      <div className="panel p-6 sm:p-7">
         <div className="flex items-baseline gap-2 border-b border-rule pb-5">
-          <span className="serif text-[34px]">${place.pricePerPersonUsd}</span>
+          <span className="display text-[40px] leading-none text-ink-2">${place.pricePerPersonUsd}</span>
           <span className="text-[13px] text-fg-subtle">{t.place.withMeals}</span>
         </div>
 
         <div className="flex flex-col">
-          <div className="flex items-center justify-between gap-3 border-b border-rule py-3.5">
+          <div className="flex items-center justify-between gap-3 border-b border-cream-2 py-3.5">
             <label htmlFor="b-date" className="text-[14px] text-fg-muted">{t.place.checkIn}</label>
             <input
               id="b-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)}
@@ -86,8 +86,8 @@ export function BookingCard({ place }: { place: Place }) {
           <legend className="eyebrow mb-3">{t.place.extras}</legend>
           <div className="flex flex-col">
             {EXTRAS.map((x) => (
-              <label key={x.id} className="flex cursor-pointer items-center gap-3 border-b border-rule py-3">
-                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggle(x.id)} className="h-5 w-5 accent-[#D97724]" />
+              <label key={x.id} className="flex cursor-pointer items-center gap-3 border-b border-cream-2 py-3">
+                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggle(x.id)} className="h-5 w-5 accent-[#147D73]" />
                 <span className="flex-1 text-[14px]">{pick(x.label, lang)}</span>
                 <span className="text-[13px] text-fg-muted">{x.per === "trip" ? `$${x.priceUsd}` : `$${x.priceUsd}/${t.common.guests}`}</span>
               </label>
@@ -100,9 +100,9 @@ export function BookingCard({ place }: { place: Place }) {
             <div key={l.id} className="flex justify-between gap-3"><span>{lineLabel(l.id)}</span><span>${l.usd}</span></div>
           ))}
           <div className="mt-3 flex items-baseline justify-between border-t border-rule-strong pt-4 text-fg">
-            <span className="text-[13px] uppercase tracking-[0.14em]">{t.common.total}</span>
+            <span className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-teal">{t.common.total}</span>
             <span className="text-right">
-              <span className="serif block text-[28px]">${total}</span>
+              <span className="display block text-[34px] leading-none text-ink-2">${total}</span>
               <span className="block text-[12px] text-fg-subtle">≈ {toSom(total)} {t.common.som}</span>
             </span>
           </div>
@@ -122,7 +122,7 @@ export function BookingCard({ place }: { place: Place }) {
           и искать карточку внизу неудобно. */}
       <div className="fixed inset-x-0 bottom-16 z-40 flex items-center justify-between gap-4 border-t border-rule bg-cream/97 px-5 py-2.5 backdrop-blur lg:hidden">
         <span className="min-w-0">
-          <span className="serif block text-[22px] leading-tight">${total}</span>
+          <span className="block text-[20px] font-bold leading-tight text-ink-2">${total}</span>
           <span className="block text-[12px] text-fg-subtle">
             {nights} {t.common.nights} · {guests} {t.common.guests}
           </span>

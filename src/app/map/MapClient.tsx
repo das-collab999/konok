@@ -4,27 +4,16 @@ import Link from "next/link";
 import type { Place } from "@/data/places";
 import { useLang } from "@/lib/i18n";
 import { RegionMap } from "@/components/RegionMap";
-import { Motif, TermeBand } from "@/components/ethno";
+import { PageHead } from "@/components/PageHead";
 
 export function MapClient({ places }: { places: Place[] }) {
   const { t } = useLang();
   return (
     <>
-      <section className="border-b border-rule">
-        <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-10">
-          <span className="eyebrow flex items-center gap-2.5">
-            <Motif name="bugu" size={30} className="text-accent" />
-            {t.common.mapPage}
-          </span>
-          <h1 className="display m-0 mt-4 max-w-[16ch] text-[clamp(28px,4.4vw,46px)]">{t.common.mapTitle}</h1>
-          <p className="m-0 mt-5 max-w-[58ch] text-[16px] leading-relaxed text-fg-muted">{t.common.mapSub}</p>
-        </div>
-      </section>
-
-      <TermeBand id="terme-map" height={24} />
+      <PageHead eyebrow={t.common.mapPage} title={t.common.mapTitle} sub={t.common.mapSub} />
 
       {/* карта по областям */}
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:px-10">
+      <section className="mx-auto max-w-[1220px] px-5 py-10 sm:px-10">
         <div className="max-w-[40rem]">
           <span className="eyebrow">{t.common.regions}</span>
           <h2 className="display m-0 mt-3 text-[clamp(25px,3.6vw,38px)]">{t.common.regionsTitle}</h2>

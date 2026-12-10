@@ -6,39 +6,19 @@ import { pick, useLang } from "@/lib/i18n";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Photo, hasPhoto } from "@/components/Photo";
 import { CUSTOM_PHOTO, ERA_PHOTO } from "@/data/photos";
-import { Medallion, Motif, OrnamentBand, TermeBand, ZigzagBand } from "@/components/ethno";
-import { DrawIn, Reveal, RevealItem } from "@/components/motion";
+
+import { Reveal, RevealItem } from "@/components/motion";
+import { PageHead } from "@/components/PageHead";
 
 export function HistoryClient() {
   const { lang, t } = useLang();
 
   return (
     <>
-      {/* ───────────────────────────── шапка */}
-      <section className="border-b border-rule">
-        <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-5 py-8 sm:py-12 sm:px-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <span className="eyebrow flex items-center gap-2.5">
-              <DrawIn duration={1200}><Motif name="tumar" size={30} className="text-accent" /></DrawIn>
-              {t.common.history}
-            </span>
-            <h1 className="display m-0 mt-5 max-w-[15ch] text-[clamp(30px,5vw,52px)]">{t.common.historyTitle}</h1>
-            <p className="m-0 mt-6 max-w-[56ch] text-[17px] leading-relaxed text-fg-muted">{t.common.historySub}</p>
-          </div>
-          <DrawIn duration={2000} className="hidden justify-self-center lg:block">
-            <Medallion id="history-med" size={300} color="#D97724" className="opacity-80" />
-          </DrawIn>
-        </div>
-      </section>
-
-      <div className="bg-accent">
-        <ZigzagBand id="zig-history" height={16} />
-        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-history" height={38} color="#EDE2C8" /></div></div>
-        <ZigzagBand id="zig-history-b" height={16} flip />
-      </div>
+      <PageHead eyebrow={t.common.history} title={t.common.historyTitle} sub={t.common.historySub} />
 
       {/* ───────────────────────────── лента времени */}
-      <section className="mx-auto max-w-[1280px] px-5 py-9 sm:py-14 sm:px-10">
+      <section className="mx-auto max-w-[1220px] px-5 py-9 sm:py-14 sm:px-10">
         <ol className="m-0 flex list-none flex-col p-0">
           {ERAS.map((e, i) => (
             <RevealItem key={e.id} delay={i * 60} className="grid grid-cols-1 gap-x-10 gap-y-3 border-t border-rule py-8 last:border-b sm:grid-cols-[180px_1fr]">
@@ -75,8 +55,7 @@ export function HistoryClient() {
 
       {/* ───────────────────────────── живая культура */}
       <section id="culture" className="scroll-mt-24 border-y border-rule bg-cream-2">
-        <TermeBand id="terme-culture" height={24} />
-        <div className="mx-auto max-w-[1280px] px-5 py-9 sm:py-14 sm:px-10">
+        <div className="mx-auto max-w-[1220px] px-5 py-9 sm:py-14 sm:px-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[30rem]">
               <span className="eyebrow">{t.common.culture}</span>
@@ -87,13 +66,13 @@ export function HistoryClient() {
 
           <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {CUSTOMS.map((c, i) => (
-              <RevealItem key={c.id} delay={i * 70} className="overflow-hidden border border-rule bg-paper">
+              <RevealItem key={c.id} delay={i * 70} className="overflow-hidden surface">
                 <PhotoSlot name={CUSTOM_PHOTO[c.id]} alt={pick(c.title, lang)} sizes="(max-width: 640px) 90vw, 380px" className="aspect-[3/2]" />
                 <div className="p-5">
                   <h3 className="serif m-0 text-[21px]">{pick(c.title, lang)}</h3>
                   <p className="m-0 mt-2.5 text-[15px] leading-relaxed text-fg-muted">{pick(c.text, lang)}</p>
                   {c.story && (
-                    <Link href={`/stories/${c.story}/`} className="mt-4 inline-flex h-11 items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent no-underline">
+                    <Link href={`/stories/${c.story}/`} className="mt-4 inline-flex h-11 items-center gap-2 text-[14px] font-semibold text-teal no-underline">
                       {t.common.readMore} →
                     </Link>
                   )}
@@ -105,7 +84,7 @@ export function HistoryClient() {
       </section>
 
       <Reveal>
-        <section className="mx-auto max-w-[1280px] px-5 py-9 sm:py-14 sm:px-10">
+        <section className="mx-auto max-w-[1220px] px-5 py-9 sm:py-14 sm:px-10">
           <div className="flex flex-wrap gap-3">
             <Link href="/stories/" className="pill pill-solid">{t.common.allStories}</Link>
             <Link href="/map/" className="pill pill-ghost">{t.common.mapPage}</Link>

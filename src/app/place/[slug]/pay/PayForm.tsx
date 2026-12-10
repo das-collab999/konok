@@ -8,9 +8,8 @@ import { formatDate, useBooking } from "@/lib/useBooking";
 import { saveBooking } from "@/lib/bookings";
 import { pick, useLang } from "@/lib/i18n";
 import { Icon } from "@/components/ui";
-import { Motif } from "@/components/ethno";
 
-const field = "h-12 w-full border-0 border-b border-rule-strong bg-transparent px-0 text-[16px] text-fg outline-none focus:border-ink";
+const field = "field";
 
 export function PayForm({ place }: { place: Place }) {
   const router = useRouter();
@@ -54,7 +53,6 @@ export function PayForm({ place }: { place: Place }) {
         <Icon name="back" size={15} strokeWidth={1.6} /> {t.pay.back}
       </Link>
 
-      <Motif name="kochkor" size={44} className="mt-6 text-ochre" />
       <h1 className="display m-0 mt-4 text-[clamp(27px,4.2vw,44px)]">{t.pay.title}</h1>
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-y border-rule py-6">

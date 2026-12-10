@@ -10,6 +10,7 @@ import { Motif } from "@/components/ethno";
 import { PLACES } from "@/data/places";
 import { useFavourites } from "@/lib/favourites";
 import { PlaceCard } from "@/components/PlaceCard";
+import { PageHead } from "@/components/PageHead";
 
 export default function BookingsPage() {
   const { lang, t } = useLang();
@@ -30,16 +31,15 @@ export default function BookingsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1100px] px-5 pb-10 pt-10 sm:px-10">
-      <span className="eyebrow">{t.bookings.eyebrow}</span>
-      <h1 className="display m-0 mt-4 text-[clamp(28px,4.4vw,46px)]">{t.bookings.title}</h1>
-      <p className="m-0 mt-6 max-w-[58ch] text-[16px] leading-relaxed text-fg-muted">{t.bookings.text}</p>
+    <>
+    <PageHead eyebrow={t.bookings.eyebrow} title={t.bookings.title} sub={t.bookings.text} />
+    <div className="mx-auto max-w-[1100px] px-5 pb-10 pt-4 sm:px-10">
 
       {list === null && <p className="mt-12 text-[15px] text-fg-subtle">{t.common.loading}</p>}
 
       {list !== null && list.length === 0 && (
-        <div className="mt-12 border border-dashed border-rule-strong px-8 py-8 sm:py-12 sm:py-20 text-center">
-          <Motif name="gul" size={72} className="mx-auto text-rule-strong" />
+        <div className="mt-12 rounded-2xl border border-dashed border-rule bg-paper px-8 py-8 sm:py-12 sm:py-20 text-center">
+          <Motif name="gul" size={72} className="mx-auto text-teal/40" />
           <p className="serif m-0 mt-5 text-[24px]">{t.bookings.emptyTitle}</p>
           <p className="m-0 mt-3 text-[15px] text-fg-muted">{t.bookings.emptySub}</p>
           <Link href="/stays/" className="pill pill-solid mt-8">{t.bookings.emptyBtn}</Link>
@@ -49,7 +49,7 @@ export default function BookingsPage() {
       {list !== null && list.length > 0 && (
         <ul className="m-0 mt-12 flex list-none flex-col p-0">
           {list.map((b) => (
-            <li key={b.code} className="border-t border-rule py-8 last:border-b">
+            <li key={b.code} className="surface mb-4 p-5 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-5">
                 <div className="min-w-0 flex-1 basis-[320px]">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -99,5 +99,6 @@ export default function BookingsPage() {
         )}
       </section>
     </div>
+    </>
   );
 }

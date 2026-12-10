@@ -13,7 +13,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-rule/70 bg-cream/90 backdrop-blur-[14px]">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-5 px-5 sm:h-[76px] sm:px-10">
+      <div className="mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-5 px-5 sm:h-[76px] sm:px-10">
         <Link href="/" className="flex h-11 items-center gap-2.5 text-fg no-underline">
           <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[11px] bg-[linear-gradient(135deg,var(--color-ink),var(--color-teal))] text-white sm:h-[38px] sm:w-[38px]">
             <Tunduk size={20} strokeWidth={1.6} />
@@ -102,7 +102,7 @@ export function Footer() {
 
   return (
     <footer className="mt-24 bg-ink-2 text-on-dark-muted">
-      <div className="mx-auto max-w-[1280px] px-5 py-9 sm:py-14 sm:px-10">
+      <div className="mx-auto max-w-[1220px] px-5 py-9 sm:py-14 sm:px-10">
         <div className="flex flex-wrap items-start justify-between gap-12">
           <div className="max-w-[340px]">
             <div className="flex items-center gap-3 text-on-dark">

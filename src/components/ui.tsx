@@ -231,8 +231,8 @@ export function Cover({ place, wide = false, className = "", priority = false }:
   // Фотографии пока нет: спокойная войлочная плашка с узором вместо
   // рисунка — так честнее и не выглядит дешёвой картинкой.
   return (
-    <span className={`felt flex items-center justify-center bg-cream-2 ${className.replace("object-cover", "")}`} aria-hidden="true">
-      <Medallion id={`cover-${place.slug}${wide ? "-w" : ""}`} size={wide ? 260 : 180} color="#D97724" className="h-auto w-[46%] max-w-[260px] opacity-[0.14]" />
+    <span className={`flex items-center justify-center bg-[linear-gradient(135deg,#e4eeeb,#f1ede4)] ${className.replace("object-cover", "")}`} aria-hidden="true">
+      <Medallion id={`cover-${place.slug}${wide ? "-w" : ""}`} size={wide ? 260 : 180} color="#147D73" className="h-auto w-[40%] max-w-[220px] opacity-[0.16]" />
     </span>
   );
 }

@@ -6,7 +6,7 @@ import { pick, useLang } from "@/lib/i18n";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { STORY_PHOTO } from "@/data/photos";
 import { Icon } from "@/components/ui";
-import { Motif, OrnamentBand, ZigzagBand } from "@/components/ethno";
+
 import { Reveal } from "@/components/motion";
 
 export function StoryView({ story }: { story: Story }) {
@@ -14,7 +14,7 @@ export function StoryView({ story }: { story: Story }) {
   const others = STORIES.filter((s) => s.slug !== story.slug && s.kind === story.kind).slice(0, 3);
 
   return (
-    <article className="mx-auto max-w-[1280px] px-5 pb-10 pt-6 sm:px-10">
+    <article className="mx-auto max-w-[1220px] px-5 pb-10 pt-6 sm:px-10">
       <nav aria-label="breadcrumbs" className="flex items-center gap-2 text-[13px] text-fg-subtle">
         <Link href="/" className="inline-flex h-11 items-center text-fg-muted no-underline hover:text-fg">{t.nav.home}</Link>
         <span>·</span>
@@ -52,7 +52,6 @@ export function StoryView({ story }: { story: Story }) {
             <Reveal key={b.h.ru} delay={i * 60}>
               <section className="border-t border-rule py-8 first:border-t-0 first:pt-0">
                 <span className="eyebrow flex items-center gap-2.5">
-                  <Motif name={i % 2 ? "bugu" : "kochkor"} size={26} className="text-ochre" />
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h2 className="serif m-0 mt-3 text-[26px]">{pick(b.h, lang)}</h2>
@@ -90,12 +89,6 @@ export function StoryView({ story }: { story: Story }) {
             ))}
           </ul>
         </aside>
-      </div>
-
-      <div className="mt-16 bg-accent">
-        <ZigzagBand id={`zig-story-${story.slug}`} height={14} />
-        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id={`band-story-${story.slug}`} height={36} color="#EDE2C8" /></div></div>
-        <ZigzagBand id={`zig-story-b-${story.slug}`} height={14} flip />
       </div>
     </article>
   );

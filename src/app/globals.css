@@ -455,3 +455,12 @@ body.is-pitch { overflow: hidden; }
   .pitch-page { page-break-after: always; height: 185mm; padding: 10mm; }
   body { background: #fff; }
 }
+
+/* Медленный наезд фото на главном экране (NOMAD) */
+.hero-zoom { animation: heroSlowZoom 22s ease-in-out infinite alternate; }
+@keyframes heroSlowZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+/* NOMAD — чистые поверхности: войлочная фактура выключена */
+.felt::before { display: none; }
+.tile-mark { display: none; }
+.tile { background: var(--color-paper); }

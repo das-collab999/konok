@@ -109,6 +109,7 @@ const ru = {
   home: {
     eyebrow: "Юрты и гостевые дома · Кыргызстан",
     heroTitle: "Ночь в юрте под звёздами Тянь-Шаня",
+    stats: { places: "проверенных мест", regions: "области Кыргызстана", poi: "точек на карте", langs: "языка сайта" },
     heroSub: "Юрты на жайлоо и гостевые дома в сёлах Кыргызстана. Честно о быте, живые хозяева, оплата картой.",
     where: "Куда",
     when: "Заезд",
@@ -410,6 +411,7 @@ const en: Dict = {
   home: {
     eyebrow: "Yurts and guesthouses · Kyrgyzstan",
     heroTitle: "A night in a yurt under the Tian Shan stars",
+    stats: { places: "verified places", regions: "regions of Kyrgyzstan", poi: "points on the map", langs: "site languages" },
     heroSub: "Yurt camps on summer pastures and village guesthouses across Kyrgyzstan. Honest about the basics, real hosts, card payment.",
     where: "Where", when: "Check-in", guests: "Guests", find: "Find a place", allRegions: "All regions",
     hubTitle: "Where to start",
@@ -673,6 +675,7 @@ const zh: Dict = {
   home: {
     eyebrow: "毡房与民宿 · 吉尔吉斯斯坦",
     heroTitle: "在天山星空下的毡房过夜",
+    stats: { places: "实地核实的住处", regions: "个州", poi: "地图上的地点", langs: "种语言" },
     heroSub: "吉尔吉斯斯坦高山牧场的毡房营地与乡村民宿。条件如实相告，房东是真实的家庭，支持刷卡。",
     where: "目的地", when: "入住", guests: "人数", find: "查找住宿", allRegions: "全部地区",
     hubTitle: "从哪里开始",
@@ -872,7 +875,6 @@ const zh: Dict = {
   offline: "没有网络。已打开过的页面和你的预订仍可查看。",
 };
 
-
 /**
  * Кыргызча.
  *
@@ -909,6 +911,7 @@ const kyPart = {
   home: {
     eyebrow: "Юрталар жана конок үйлөрү · Кыргызстан",
     heroTitle: "Тянь-Шандын жылдыздары астында юртада түнөө",
+    stats: { places: "текшерилген жай", regions: "Кыргызстандын облусу", poi: "картадагы чекит", langs: "сайттын тили" },
     heroSub: "Жайлоодогу юрталар жана кыргыз айылдарындагы конок үйлөрү. Турмуш жөнүндө чынын айтабыз, үй ээлери тирүү, карта менен төлөм.",
     where: "Кайда", when: "Келүү", guests: "Конок", find: "Жай табуу", allRegions: "Бардык аймактар",
     hubTitle: "Эмнеден баштаса болот", hubSub: "Бүт сайт бөлүмдөргө бөлүнгөн — азыр эмне керек, ошону тандаңыз.",

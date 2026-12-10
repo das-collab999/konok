@@ -4,10 +4,10 @@ import Link from "next/link";
 import { STORIES } from "@/data/stories";
 import { pick, useLang } from "@/lib/i18n";
 import { Art } from "@/components/art";
-import { Motif, TermeBand } from "@/components/ethno";
-import { DrawIn } from "@/components/motion";
+
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { STORY_PHOTO } from "@/data/photos";
+import { PageHead } from "@/components/PageHead";
 
 export function StoriesIndex() {
   const { lang, t } = useLang();
@@ -15,13 +15,13 @@ export function StoriesIndex() {
   const places = STORIES.filter((s) => s.kind === "place");
 
   const card = (slug: string, art: Parameters<typeof Art>[0]["name"], title: string, lead: string) => (
-    <li key={slug} className="overflow-hidden border border-rule bg-paper">
+    <li key={slug} className="overflow-hidden surface">
       <Link href={`/stories/${slug}/`} className="block text-fg no-underline">
         <PhotoSlot name={STORY_PHOTO[slug]} alt={title} sizes="(max-width: 640px) 90vw, 380px" className="aspect-[3/2]" />
         <div className="p-5">
           <h3 className="serif m-0 text-[22px]">{title}</h3>
           <p className="m-0 mt-2.5 text-[15px] leading-relaxed text-fg-muted">{lead}</p>
-          <span className="mt-4 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">
+          <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-teal">
             {t.common.readMore} →
           </span>
         </div>
@@ -31,20 +31,9 @@ export function StoriesIndex() {
 
   return (
     <>
-      <section className="border-b border-rule">
-        <div className="mx-auto max-w-[1280px] px-5 py-8 sm:py-12 sm:px-10">
-          <span className="eyebrow flex items-center gap-2.5">
-            <DrawIn duration={1200}><Motif name="kyial" size={34} className="text-accent" /></DrawIn>
-            {t.common.stories}
-          </span>
-          <h1 className="display m-0 mt-5 max-w-[16ch] text-[clamp(30px,5vw,52px)]">{t.common.storiesTitle}</h1>
-          <p className="m-0 mt-6 max-w-[58ch] text-[17px] leading-relaxed text-fg-muted">{t.common.storiesSub}</p>
-        </div>
-      </section>
+      <PageHead eyebrow={t.common.stories} title={t.common.storiesTitle} sub={t.common.storiesSub} />
 
-      <TermeBand id="terme-stories" height={26} />
-
-      <section className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
+      <section className="mx-auto max-w-[1220px] px-5 py-10 sm:py-16 sm:px-10">
         <span className="eyebrow">{t.guide.sections.food}</span>
         <h2 className="display m-0 mt-4 text-[clamp(25px,3.4vw,36px)]">{t.guide.foodTitle}</h2>
         <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
@@ -53,7 +42,7 @@ export function StoriesIndex() {
       </section>
 
       <section className="border-t border-rule bg-cream-2">
-        <div className="mx-auto max-w-[1280px] px-5 py-10 sm:py-16 sm:px-10">
+        <div className="mx-auto max-w-[1220px] px-5 py-10 sm:py-16 sm:px-10">
           <span className="eyebrow">{t.common.aboutPlace}</span>
           <h2 className="display m-0 mt-4 text-[clamp(25px,3.4vw,36px)]">{t.common.mapTitle}</h2>
           <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">

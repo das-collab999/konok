@@ -325,7 +325,7 @@ function Card({ href, top, title, note, cta }: { href?: string; top?: string; ti
       {top && <span className="text-[13px] text-fg-subtle">{top}</span>}
       <span className="text-[15px] font-semibold leading-snug">{title}</span>
       {note && <span className="mt-1 text-[13px] leading-snug text-fg-muted">{note}</span>}
-      {cta && <span className="mt-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-accent">{cta} →</span>}
+      {cta && <span className="mt-2 text-[14px] font-semibold text-teal">{cta} →</span>}
     </>
   );
   return (

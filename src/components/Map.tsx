@@ -279,7 +279,7 @@ export function KyrgyzMap({
                 {sel.sub && <p className="m-0 mt-1 max-w-[60ch] text-[14px] text-fg-muted">{sel.sub}</p>}
               </div>
               {sel.poi.story && (
-                <Link href={`/stories/${sel.poi.story}/`} className="inline-flex h-11 items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent no-underline">
+                <Link href={`/stories/${sel.poi.story}/`} className="inline-flex h-11 items-center gap-2 text-[14px] font-semibold text-teal no-underline">
                   {t.common.readMore} →
                 </Link>
               )}
