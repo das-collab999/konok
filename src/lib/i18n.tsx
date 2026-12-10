@@ -2,17 +2,26 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "ru" | "en" | "zh";
+export type Lang = "ky" | "ru" | "en" | "zh";
 
-/** Строка на трёх языках. Данные мест и путеводителя хранятся так же. */
-export type L = { ru: string; en: string; zh: string };
+/**
+ * Строка на нескольких языках. Кыргызский необязателен: где его ещё
+ * нет, показываем русский — это честнее пустого места.
+ */
+export type L = { ru: string; en: string; zh: string; ky?: string };
 
-export const pick = (v: L | string, lang: Lang): string => (typeof v === "string" ? v : v[lang]);
+export const pick = (v: L | string, lang: Lang): string => {
+  if (typeof v === "string") return v;
+  if (lang === "ky") return v.ky ?? v.ru;
+  return v[lang];
+};
 
-export const LANGS: { code: Lang; label: string; name: string }[] = [
-  { code: "ru", label: "RU", name: "Русский" },
-  { code: "en", label: "EN", name: "English" },
-  { code: "zh", label: "中文", name: "中文" },
+/** Языки, переведённые полностью. */
+export const LANGS: { code: Lang; label: string; name: string; native: string }[] = [
+  { code: "ky", label: "KG", name: "Кыргызча", native: "Кыргызча" },
+  { code: "ru", label: "RU", name: "Русский", native: "Русский" },
+  { code: "en", label: "EN", name: "English", native: "English" },
+  { code: "zh", label: "中文", name: "Chinese", native: "中文" },
 ];
 
 const ru = {
@@ -88,6 +97,10 @@ const ru = {
     region: "Область",
     wholeCountry: "Вся страна",
     regionTap: "Нажмите на область",
+    langSearch: "Найти язык",
+    langFull: "Переведено полностью",
+    langMore: "Другие языки",
+    langHint: "Откроется перевод браузера — текст машинный, но понятный.",
     photos: "Фотографии",
     photosTitle: "Фотографии и их авторы",
     photosSub: "Снимки на сайте — с Викисклада, под свободными лицензиями. Ниже автор и лицензия каждого; нажмите, чтобы открыть исходную страницу.",
@@ -354,6 +367,10 @@ const en: Dict = {
     region: "Region",
     wholeCountry: "Whole country",
     regionTap: "Tap a region",
+    langSearch: "Find a language",
+    langFull: "Fully translated",
+    langMore: "Other languages",
+    langHint: "Opens a browser translation — machine-made, but readable.",
     photos: "Photographs",
     photosTitle: "Photographs and their authors",
     photosSub: "The photographs on this site come from Wikimedia Commons under free licences. Below is the author and licence of each; tap to open the original page.",
@@ -582,6 +599,10 @@ const zh: Dict = {
     region: "州",
     wholeCountry: "全国",
     regionTap: "点击一个州",
+    langSearch: "查找语言",
+    langFull: "完整翻译",
+    langMore: "其他语言",
+    langHint: "将打开浏览器翻译：机器翻译，但可读。",
     photos: "照片",
     photosTitle: "照片与作者",
     photosSub: "本站照片来自维基共享资源，采用自由许可协议。下面列出每张照片的作者与许可；点击可打开原始页面。",
@@ -757,7 +778,75 @@ const zh: Dict = {
   offline: "没有网络。已打开过的页面和你的预订仍可查看。",
 };
 
-const DICT: Record<Lang, Dict> = { ru, en, zh };
+
+/**
+ * Кыргызча.
+ *
+ * Переведены все надписи, которые видит гость: навигация, главная,
+ * страница места, бронирование, карта, путеводитель. Там, где перевода
+ * ещё нет, показывается русский — лучше понятный текст, чем пустота.
+ */
+const kyPart = {
+  nav: {
+    home: "Башкы бет", stays: "Жашоо жай", guide: "Жол көрсөткүч", experiences: "Таасирлер",
+    bookings: "Менин брондорум", hosts: "Үй ээлерине", search: "Издөө",
+  },
+  common: {
+    perNight: "адам/түн", from: "баштап", nights: "түн", guests: "конок", total: "Баары",
+    open: "Ачуу", view: "Кароо", back: "Артка", verified: "Текшерилген",
+    verifiedFull: "Конок текшерген", altitude: "м деңиз деңгээлинен", found: "Табылды",
+    reset: "Тазалоо", loading: "Жүктөлүүдө…", som: "сом", hours: "саат",
+    fromBishkek: "Бишкектен", season: "Мезгил", favourite: "Тандалгандарга",
+    favourites: "Тандалгандар", onlyFavourites: "Тандалгандар гана",
+    noFavourites: "Азырынча тандалган жок", share: "Бөлүшүү", copied: "Көчүрүлдү",
+    language: "Тил", demo: "Демо версия", footerNote: "Кыргызстандын үй-бүлөлөрүнүн юрталары жана конок үйлөрү.",
+    forGuests: "Конокторго", forHosts: "Үй ээлерине",
+    mapTitle: "Картада кайда жайгашкан", mapList: "Бардык чекиттер", mapSearch: "Картадан издөө",
+    mapNothing: "Эч нерсе табылган жок", showOnMap: "Картадан көрсөтүү", mapPage: "Карта",
+    sections: "Бөлүмдөр", allStays: "Бардык жайлар", experiencesPage: "Таасирлер",
+    stories: "Аңгемелер", allStories: "Бардык аңгемелер", readMore: "Толугураак",
+    history: "Тарых", culture: "Тирүү маданият", whatToSee: "Кайдан көрүүгө болот",
+    regions: "Облустар", regionsTitle: "Кыргызстандын жети облусу", region: "Облус",
+    wholeCountry: "Бүт өлкө", regionTap: "Облусту басыңыз",
+    langSearch: "Тил издөө", langFull: "Толук которулган", langMore: "Башка тилдер",
+    langHint: "Браузердин котормосу ачылат — машина которот, бирок түшүнүктүү.",
+    photos: "Сүрөттөр", mapListHint: "Жерди басыңыз — карта ошол жакка жылат.",
+  },
+  home: {
+    eyebrow: "Юрталар жана конок үйлөрү · Кыргызстан",
+    heroTitle: "Тянь-Шандын жылдыздары астында юртада түнөө",
+    heroSub: "Жайлоодогу юрталар жана кыргыз айылдарындагы конок үйлөрү. Турмуш жөнүндө чынын айтабыз, үй ээлери тирүү, карта менен төлөм.",
+    where: "Кайда", when: "Келүү", guests: "Конок", find: "Жай табуу", allRegions: "Бардык аймактар",
+    hubTitle: "Эмнеден баштаса болот", hubSub: "Бүт сайт бөлүмдөргө бөлүнгөн — азыр эмне керек, ошону тандаңыз.",
+    howTitle: "Бул кантип иштейт", howSub: "Тандоодон очоктун жанындагы түнгө чейин үч кадам.",
+    staysTitle: "Кайда токтоого болот",
+    staysSub: "Ар бир жай жөнүндө чынын жазганбыз: даараткана кайда, кантип жуунуу керек, байланыш барбы, жөнөкөй унаа жетеби.",
+    importantForMe: "Мен үчүн маанилүү",
+    emptyTitle: "Бул шарттарга ылайык жай азырынча жок",
+    emptySub: "Бир чыпканы алып салып көрүңүз — мисалы «Байланыш бар».",
+    find2: "Табуу",
+  },
+  place: {
+    book: "Брондоо", checkIn: "Келүү", nightsLabel: "Түн", guestsLabel: "Конок",
+    extras: "Кошумчалар", withMeals: "тамак менен", arrival: "Келүү",
+    photoSoon: "Сүрөт жакында",
+  },
+};
+
+/** Жооп жок жерде орусча көрсөтөбүз. */
+function mergeDeep<T>(base: T, over: unknown): T {
+  if (over === null || typeof over !== "object" || Array.isArray(over)) return base;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(over as Record<string, unknown>)) {
+    const b = out[k];
+    out[k] = b && typeof b === "object" && !Array.isArray(b) ? mergeDeep(b, v) : v;
+  }
+  return out as T;
+}
+
+const ky: Dict = mergeDeep(ru, kyPart);
+
+const DICT: Record<Lang, Dict> = { ky, ru, en, zh };
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: Dict }>({
   lang: "ru",
@@ -775,7 +864,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     } catch {}
     // Если язык не выбирали — подскажем по языку телефона.
     const nav = navigator.language?.slice(0, 2);
-    const guess: Lang = nav === "zh" ? "zh" : nav === "ru" || nav === "ky" || nav === "kk" || nav === "uz" ? "ru" : "en";
+    const guess: Lang = nav === "ky" ? "ky" : nav === "zh" ? "zh" : nav === "ru" || nav === "kk" || nav === "uz" ? "ru" : "en";
     setLangState(guess);
     document.documentElement.lang = guess;
   }, []);

@@ -39,11 +39,11 @@ export type Place = {
 };
 
 export const REGIONS: { key: Region | "all"; label: L }[] = [
-  { key: "all", label: { ru: "Все регионы", en: "All regions", zh: "全部地区" } },
-  { key: "issyk", label: { ru: "Иссык-Куль", en: "Issyk-Kul", zh: "伊塞克湖" } },
-  { key: "naryn", label: { ru: "Нарын", en: "Naryn", zh: "纳伦" } },
-  { key: "chui", label: { ru: "Чуй", en: "Chui", zh: "楚河" } },
-  { key: "jalal", label: { ru: "Джалал-Абад", en: "Jalal-Abad", zh: "贾拉拉巴德" } },
+  { key: "all", label: { ru: "Все регионы", en: "All regions", zh: "全部地区", ky: "Бардык аймактар" } },
+  { key: "issyk", label: { ru: "Иссык-Куль", en: "Issyk-Kul", zh: "伊塞克湖", ky: "Ысык-Көл" } },
+  { key: "naryn", label: { ru: "Нарын", en: "Naryn", zh: "纳伦", ky: "Нарын" } },
+  { key: "chui", label: { ru: "Чуй", en: "Chui", zh: "楚河", ky: "Чүй" } },
+  { key: "jalal", label: { ru: "Джалал-Абад", en: "Jalal-Abad", zh: "贾拉拉巴德", ky: "Жалал-Абад" } },
 ];
 
 export const PLACES: Place[] = [

@@ -91,7 +91,7 @@ export function PlaceView({ place }: { place: Place }) {
       <div className="mt-5 flex flex-wrap gap-3">
         <button
           type="button" onClick={() => fav.toggle(place.slug)} aria-pressed={fav.has(place.slug)}
-          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-rule-strong px-5 text-[13px] text-fg transition-colors hover:border-ink"
+          className="chip h-12 px-5 text-[14px] text-fg"
         >
           <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill={fav.has(place.slug) ? "#8E2420" : "none"} stroke="#8E2420" strokeWidth="1.8">
             <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
@@ -100,7 +100,7 @@ export function PlaceView({ place }: { place: Place }) {
         </button>
         <button
           type="button" onClick={share}
-          className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-rule-strong px-5 text-[13px] text-fg transition-colors hover:border-ink"
+          className="chip h-12 px-5 text-[14px] text-fg"
         >
           <Icon name="arrow" size={15} strokeWidth={1.8} />
           {copied ? t.common.copied : t.common.share}
@@ -108,16 +108,16 @@ export function PlaceView({ place }: { place: Place }) {
       </div>
 
       {/* сезон: когда здесь принимают */}
-      <div className="mt-6 border-t border-rule pt-5">
+      <div className="surface mt-7 p-5 sm:p-6">
         <span className="eyebrow">{t.common.season}</span>
-        <ul className="m-0 mt-3 grid list-none grid-cols-6 gap-1.5 p-0 sm:grid-cols-12">
+        <ul className="m-0 mt-4 grid list-none grid-cols-6 gap-2 p-0 sm:grid-cols-12">
           {months.map((mo, i) => {
             const n = i + 1;
             const on = place.seasonFrom <= place.seasonTo
               ? n >= place.seasonFrom && n <= place.seasonTo
               : n >= place.seasonFrom || n <= place.seasonTo;
             return (
-              <li key={mo} className={`rounded-full py-1.5 text-center text-[12px] ${on ? "bg-accent text-cream" : "bg-cream-2 text-fg-subtle"}`}>
+              <li key={mo} className={`rounded-xl py-2.5 text-center text-[12.5px] font-medium ${on ? "bg-accent text-cream shadow-[inset_0_1px_0_rgba(255,255,255,.2)]" : "bg-cream-2 text-fg-subtle"}`}>
                 {mo}
               </li>
             );
