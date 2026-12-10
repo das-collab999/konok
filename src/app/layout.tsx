@@ -43,6 +43,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Анимации включаются только когда скрипт работает: без него текст виден сразу. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('has-js')" }} />
+        {/*
+          Самолечение. Если телефон достал из офлайн-кэша старую страницу, её файл
+          стилей на сервере уже не существует — сайт открывается голым текстом.
+          Этот кусок проверяет, доехали ли стили, и если нет — один раз стирает
+          кэш, снимает офлайн-обработчик и перезагружает страницу начисто.
+          Он намеренно встроен в HTML: работает, даже когда ни один скрипт сайта
+          не загрузился.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){function h(){try{" +
+              "var ok=getComputedStyle(document.documentElement).getPropertyValue('--color-cream').trim()!=='';" +
+              "if(ok){try{sessionStorage.removeItem('konok:heal')}catch(e){}return}" +
+              "try{if(sessionStorage.getItem('konok:heal'))return;sessionStorage.setItem('konok:heal','1')}catch(e){}" +
+              "var p=[];" +
+              "if(window.caches&&caches.keys)p.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}));" +
+              "if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}));" +
+              "var done=false;var go=function(){if(done)return;done=true;location.reload()};" +
+              "Promise.all(p).then(go,go);setTimeout(go,2500)" +
+              "}catch(e){}}" +
+              "if(document.readyState==='complete')h();else addEventListener('load',h)})()",
+          }}
+        />
         <link rel="apple-touch-icon" href={`${base}/icon-180.png`} />
         <link
           rel="icon"
