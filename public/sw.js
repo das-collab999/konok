@@ -1,34 +1,69 @@
 // Офлайн-режим: страницы, которые гость уже открывал, работают без интернета.
 // Это важно в горах — на Сон-Куле и в Таш-Рабате связи нет совсем.
-const CACHE = "konok-v1";
+//
+// Но страницы сайта берём сначала из сети, а кэш держим как запасной вариант.
+// Иначе после обновления сайта телефон упрямо показывает вчерашнюю версию:
+// именно из-за этого обновления «не доезжали» до гостя.
+const CACHE = "konok-v2";
+
+/** Сколько ждём сеть, прежде чем показать сохранённую страницу. */
+const NET_TIMEOUT = 3500;
 
 self.addEventListener("install", () => self.skipWaiting());
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+      await self.clients.claim();
+    })()
   );
-  self.clients.claim();
 });
+
+/** Страница сайта: сеть вперёд, кэш — подстраховка. */
+async function pageFirstNetwork(req) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await Promise.race([
+      fetch(req),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("slow")), NET_TIMEOUT)),
+    ]);
+    if (res && res.ok) cache.put(req, res.clone());
+    return res;
+  } catch {
+    const hit = await cache.match(req);
+    if (hit) return hit;
+    // Ничего не сохранено — отдаём любую страницу сайта, что есть под рукой.
+    const any = await cache.match(new URL("./", self.location).pathname);
+    if (any) return any;
+    throw new Error("offline");
+  }
+}
+
+/** Файлы с хэшем в имени не меняются — их можно отдавать из кэша сразу. */
+async function assetStaleWhileRevalidate(req) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(req);
+  const net = fetch(req)
+    .then((res) => {
+      if (res && res.ok) cache.put(req, res.clone());
+      return res;
+    })
+    .catch(() => hit);
+  return hit || net;
+}
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
+
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  event.respondWith(
-    caches.match(req).then((hit) => {
-      const fromNetwork = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => hit);
-      return hit || fromNetwork;
-    })
-  );
+  const isPage =
+    req.mode === "navigate" ||
+    (req.headers.get("accept") || "").includes("text/html");
+
+  event.respondWith(isPage ? pageFirstNetwork(req) : assetStaleWhileRevalidate(req));
 });
