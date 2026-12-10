@@ -208,7 +208,7 @@ export function Medallion({ id, size = 320, color = "currentColor", className = 
 /* ────────────────────────────── каймы и ковёр */
 
 /** Полоса «зубчики» — внешняя кайма ковра. */
-export function ZigzagBand({ id, height = 22, color = "#EDE2C8", bg = "#8E2420", flip = false, className = "" }: { id: string; height?: number; color?: string; bg?: string; flip?: boolean; className?: string }) {
+export function ZigzagBand({ id, height = 22, color = "#EDE2C8", bg = "#D97724", flip = false, className = "" }: { id: string; height?: number; color?: string; bg?: string; flip?: boolean; className?: string }) {
   const w = height * 1.15;
   return (
     <svg width="100%" height={height} className={className} aria-hidden="true" style={{ display: "block", transform: flip ? "scaleY(-1)" : undefined }}>
@@ -279,7 +279,7 @@ const SHYRDAK_QUADRANT: Part[] = [
 export function Shyrdak({
   id,
   className = "",
-  base = "#8E2420",
+  base = "#D97724",
   field = "#2B4664",
   motif = "#EDE2C8",
   frame = "#C08A2E",
@@ -341,7 +341,7 @@ export function Shyrdak({
 export function TermeBand({
   id,
   height = 30,
-  bg = "#8E2420",
+  bg = "#D97724",
   a = "#EDE2C8",
   b = "#C08A2E",
   className = "",
@@ -377,7 +377,7 @@ export function TermeBand({
 export function AlaKiyiz({
   id,
   className = "",
-  bg = "#8E2420",
+  bg = "#D97724",
   cream = "#EDE2C8",
   dark = "#2B4664",
 }: { id: string; className?: string; bg?: string; cream?: string; dark?: string }) {

@@ -87,7 +87,7 @@ export function BookingCard({ place }: { place: Place }) {
           <div className="flex flex-col">
             {EXTRAS.map((x) => (
               <label key={x.id} className="flex cursor-pointer items-center gap-3 border-b border-rule py-3">
-                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggle(x.id)} className="h-5 w-5 accent-[#8e2420]" />
+                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggle(x.id)} className="h-5 w-5 accent-[#D97724]" />
                 <span className="flex-1 text-[14px]">{pick(x.label, lang)}</span>
                 <span className="text-[13px] text-fg-muted">{x.per === "trip" ? `$${x.priceUsd}` : `$${x.priceUsd}/${t.common.guests}`}</span>
               </label>
@@ -108,7 +108,7 @@ export function BookingCard({ place }: { place: Place }) {
           </div>
         </div>
 
-        <button type="button" onClick={book} className="pill pill-solid mt-6 w-full">
+        <button type="button" onClick={book} className="pill pill-accent mt-6 w-full">
           {t.place.book}
           <Icon name="arrow" size={15} strokeWidth={1.8} />
         </button>
@@ -127,7 +127,7 @@ export function BookingCard({ place }: { place: Place }) {
             {nights} {t.common.nights} · {guests} {t.common.guests}
           </span>
         </span>
-        <button type="button" onClick={book} className="pill pill-solid h-11 flex-none px-6">
+        <button type="button" onClick={book} className="pill pill-accent h-11 flex-none px-6">
           {t.place.book}
           <Icon name="arrow" size={15} strokeWidth={1.8} />
         </button>

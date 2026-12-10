@@ -32,7 +32,7 @@ export function PlaceCard({ place, query = "" }: { place: Place; query?: string 
     <article className="card surface surface-hover group relative flex h-full flex-col overflow-hidden">
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-cream-2 no-underline">
         <Cover place={place} className="zoom block h-full w-full object-cover" />
-        <span className="tag absolute left-4 top-4 bg-paper/95 text-ink shadow-[0_2px_10px_rgba(22,19,15,.16)]">
+        <span className="tag absolute left-4 top-4 bg-paper/95 text-ink shadow-[0_2px_10px_rgba(7,26,24,.16)]">
           <Icon name="check" size={12} strokeWidth={2.6} className="text-success" />
           {t.common.verified}
         </span>
@@ -47,10 +47,10 @@ export function PlaceCard({ place, query = "" }: { place: Place; query?: string 
         aria-pressed={fav.has(place.slug)}
         aria-label={t.common.favourite}
         title={t.common.favourite}
-        className="absolute right-4 top-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-paper/95 shadow-[0_2px_8px_rgba(22,19,15,.18)] transition-transform hover:scale-105"
+        className="absolute right-4 top-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-paper/95 shadow-[0_2px_8px_rgba(7,26,24,.18)] transition-transform hover:scale-105"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"
-          fill={fav.has(place.slug) ? "#8E2420" : "none"} stroke="#8E2420" strokeWidth="1.8">
+          fill={fav.has(place.slug) ? "#D97724" : "none"} stroke="#D97724" strokeWidth="1.8">
           <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
         </svg>
       </button>

@@ -49,7 +49,7 @@ export function PhotoSlot({
       style={{ aspectRatio: ratio }}
       aria-hidden="true"
     >
-      <Medallion id={`slot-${name ?? alt}`} size={220} color="#8E2420" className="h-auto max-h-[68%] w-[62%] max-w-[180px] opacity-[0.13]" />
+      <Medallion id={`slot-${name ?? alt}`} size={220} color="#D97724" className="h-auto max-h-[68%] w-[62%] max-w-[180px] opacity-[0.13]" />
     </div>
   );
 }

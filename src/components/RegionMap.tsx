@@ -133,7 +133,7 @@ export function RegionMap({ places }: { places: Place[] }) {
               fontSize={15}
               fontWeight={600}
               fill="#FFFDF8"
-              stroke="rgba(22,19,15,.4)"
+              stroke="rgba(7,26,24,.4)"
               strokeWidth={2.6}
               style={{ pointerEvents: "none", paintOrder: "stroke" }}
             >
@@ -169,7 +169,7 @@ export function RegionMap({ places }: { places: Place[] }) {
           {region && inRegion.stays.map((p) => (
             <g key={p.slug} transform={`translate(${mapX(p.lng)} ${mapY(p.lat)})`} style={{ pointerEvents: "none" }}>
               <g transform={`scale(${1 / k})`}>
-                <path d="M0 6 C-9 -6 -13 -12 -13 -17 A13 13 0 0 1 13 -17 C13 -12 9 -6 0 6 Z" fill="#8E2420" stroke="#FFFDF8" strokeWidth="1.6" />
+                <path d="M0 6 C-9 -6 -13 -12 -13 -17 A13 13 0 0 1 13 -17 C13 -12 9 -6 0 6 Z" fill="#D97724" stroke="#FFFDF8" strokeWidth="1.6" />
                 <circle cx="0" cy="-17" r="4.5" fill="#FFFDF8" />
               </g>
             </g>
@@ -180,7 +180,7 @@ export function RegionMap({ places }: { places: Place[] }) {
           <button
             type="button"
             onClick={() => open_(null)}
-            className="absolute left-3 top-3 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-rule-strong bg-paper/95 px-4 text-[13px] font-semibold shadow-[0_2px_10px_rgba(22,19,15,.2)] sm:left-4 sm:top-4"
+            className="absolute left-3 top-3 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-rule-strong bg-paper/95 px-4 text-[13px] font-semibold shadow-[0_2px_10px_rgba(7,26,24,.2)] sm:left-4 sm:top-4"
           >
             <Icon name="back" size={15} strokeWidth={1.9} />
             {t.common.wholeCountry}
@@ -234,7 +234,7 @@ export function RegionMap({ places }: { places: Place[] }) {
           </div>
 
           {inRegion.stays.length > 0 && (
-            <Group title={t.nav.stays} color="#8E2420">
+            <Group title={t.nav.stays} color="#D97724">
               {inRegion.stays.map((p) => (
                 <Card
                   key={p.slug}

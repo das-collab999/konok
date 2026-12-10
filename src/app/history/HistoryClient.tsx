@@ -26,7 +26,7 @@ export function HistoryClient() {
             <p className="m-0 mt-6 max-w-[56ch] text-[17px] leading-relaxed text-fg-muted">{t.common.historySub}</p>
           </div>
           <DrawIn duration={2000} className="hidden justify-self-center lg:block">
-            <Medallion id="history-med" size={300} color="#8E2420" className="opacity-80" />
+            <Medallion id="history-med" size={300} color="#D97724" className="opacity-80" />
           </DrawIn>
         </div>
       </section>

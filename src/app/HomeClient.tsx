@@ -24,7 +24,7 @@ const PROMISE_MOTIFS: MotifName[] = ["kochkor", "itkuyruk", "gul", "tumar"];
 
 /** Вкладки сайта: порядок совпадает с t.home.hub. */
 const HUB: { href: string; icon: IconName; motif: MotifName; tint: string }[] = [
-  { href: "/stays/", icon: "bed", motif: "kochkor", tint: "rgba(142,36,32,.09)" },
+  { href: "/stays/", icon: "bed", motif: "kochkor", tint: "rgba(217,119,36,.09)" },
   { href: "/map/", icon: "pin", motif: "bugu", tint: "rgba(43,95,126,.10)" },
   { href: "/guide/", icon: "book", motif: "itkuyruk", tint: "rgba(176,122,40,.11)" },
   { href: "/trip/", icon: "calendar", motif: "gul", tint: "rgba(47,107,107,.11)" },
@@ -32,7 +32,7 @@ const HUB: { href: string; icon: IconName; motif: MotifName; tint: string }[] = 
   { href: "/stories/", icon: "chat", motif: "kyial", tint: "rgba(79,107,58,.10)" },
   { href: "/experiences/", icon: "horse", motif: "gul", tint: "rgba(168,91,43,.10)" },
   { href: "/bookings/", icon: "check", motif: "kochkor", tint: "rgba(47,107,107,.10)" },
-  { href: "/hosts/", icon: "user", motif: "bugu", tint: "rgba(142,36,32,.08)" },
+  { href: "/hosts/", icon: "user", motif: "bugu", tint: "rgba(217,119,36,.08)" },
 ];
 
 export function HomeClient({ places }: { places: Place[] }) {
@@ -58,28 +58,28 @@ export function HomeClient({ places }: { places: Place[] }) {
     <>
       <Intro>
         <div className="flex flex-col items-center gap-6">
-          <Medallion id="intro-med" size={240} color="#DDAE52" />
+          <Medallion id="intro-med" size={240} color="#F8C98A" />
           <span className="display text-[28px] tracking-[0.2em] text-cream">Конок</span>
         </div>
       </Intro>
 
       {/* ---------------------------------------------------------- Шапка */}
-      <section className="relative overflow-hidden">
+      <section className="pine-band relative overflow-hidden">
         <Medallion
           id="hero-watermark"
           size={760}
-          color="#8E2420"
-          className="spin-slow pointer-events-none absolute -left-[300px] top-[40px] opacity-[0.05]"
+          color="#5EEAD4"
+          className="spin-slow pointer-events-none absolute -left-[300px] top-[40px] opacity-[0.06]"
         />
 
         <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-5 pb-12 pt-10 sm:px-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:pb-10 sm:pb-16 lg:pt-10 sm:pt-16">
           <div>
-            <span className="eyebrow flex items-center gap-2.5">
-              <DrawIn duration={1200}><Motif name="kochkor" size={34} className="text-accent" /></DrawIn>
+            <span className="eyebrow flex items-center gap-2.5 !text-[#8ee3d9]">
+              <DrawIn duration={1200}><Motif name="kochkor" size={34} className="text-mint" /></DrawIn>
               {t.home.eyebrow}
             </span>
-            <h1 className="display m-0 mt-5 max-w-[13ch] text-[clamp(34px,6.4vw,64px)]">{t.home.heroTitle}</h1>
-            <p className="m-0 mt-6 max-w-[46ch] text-[17px] leading-relaxed text-fg-muted">{t.home.heroSub}</p>
+            <h1 className="display m-0 mt-5 max-w-[14ch] text-[clamp(40px,6.2vw,74px)] text-white">{t.home.heroTitle}</h1>
+            <p className="m-0 mt-6 max-w-[46ch] text-[17px] leading-relaxed text-white/85">{t.home.heroSub}</p>
 
             {/* окно поиска: узорная лента сверху и снизу, внутри — тёплая бумага */}
             <div className="panel mt-9 overflow-hidden">
@@ -105,7 +105,7 @@ export function HomeClient({ places }: { places: Place[] }) {
                     />
                   </div>
                 </div>
-                <Link href={staysHref} className="pill pill-solid mt-6 w-full justify-center">
+                <Link href={staysHref} className="pill pill-accent mt-6 w-full justify-center">
                   <Icon name="search" size={16} strokeWidth={1.9} />
                   {t.home.find}
                 </Link>
@@ -116,7 +116,7 @@ export function HomeClient({ places }: { places: Place[] }) {
 
           <div className="relative flex">
             <Shyrdak id="hero-shyrdak" rows={4} className="hidden w-[92px] flex-none sm:block" />
-            <div className="relative flex-1 overflow-hidden">
+            <div className="relative flex-1 overflow-hidden rounded-[24px] shadow-[0_24px_60px_rgba(8,33,30,.24)]">
               <Parallax strength={0.06}>
                 {hasPhoto("hero") ? (
                   <Photo
@@ -291,7 +291,7 @@ export function HomeClient({ places }: { places: Place[] }) {
             </div>
           </div>
           <DrawIn duration={2000} className="hidden justify-self-center lg:block">
-            <Medallion id="home-history-med" size={280} color="#8E2420" className="opacity-80" />
+            <Medallion id="home-history-med" size={280} color="#D97724" className="opacity-80" />
           </DrawIn>
         </div>
       </section>
@@ -328,10 +328,10 @@ export function HomeClient({ places }: { places: Place[] }) {
 
       {/* -------------------------------------------------- Пословица */}
       <section className="felt relative overflow-hidden bg-ink text-cream">
-        <ZigzagBand id="zig-saying-top" height={18} color="#8E2420" bg="#16130F" />
+        <ZigzagBand id="zig-saying-top" height={18} color="#D97724" bg="#071A18" />
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-14 px-5 py-8 sm:py-12 sm:py-20 sm:px-10">
           <DrawIn duration={2000}>
-            <Medallion id="saying-med" size={280} color="#DDAE52" className="flex-none" />
+            <Medallion id="saying-med" size={280} color="#F8C98A" className="flex-none" />
           </DrawIn>
           <Reveal className="max-w-[34rem]">
             <span className="eyebrow text-gold">{t.home.sayingEyebrow}</span>
@@ -339,7 +339,7 @@ export function HomeClient({ places }: { places: Place[] }) {
             <p className="m-0 mt-6 text-[17px] leading-relaxed text-on-dark-muted">{t.home.sayingText}</p>
           </Reveal>
         </div>
-        <ZigzagBand id="zig-saying-bot" height={18} color="#8E2420" bg="#16130F" flip />
+        <ZigzagBand id="zig-saying-bot" height={18} color="#D97724" bg="#071A18" flip />
       </section>
 
       {/* ------------------------------------------------- Впечатления */}
@@ -372,7 +372,7 @@ export function HomeClient({ places }: { places: Place[] }) {
 
       {/* ----------------------------------------------------- Орнаменты */}
       <section className="relative mx-auto max-w-[1280px] overflow-hidden px-5 pb-12 sm:pb-20 sm:px-10">
-        <Medallion id="motif-watermark" size={520} color="#8E2420" className="spin-slow pointer-events-none absolute -right-[160px] top-[60px] opacity-[0.06]" />
+        <Medallion id="motif-watermark" size={520} color="#D97724" className="spin-slow pointer-events-none absolute -right-[160px] top-[60px] opacity-[0.06]" />
         <div className="flex flex-wrap items-end justify-between gap-6 border-t border-rule pt-10">
           <div className="max-w-[32rem]">
             <span className="eyebrow">{t.home.motifsEyebrow}</span>
@@ -429,7 +429,7 @@ export function HomeClient({ places }: { places: Place[] }) {
 
       {/* --------------------------------------------------------- Хозяева */}
       <section id="hosts" className="felt scroll-mt-24 bg-ink text-on-dark">
-        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-hosts" height={36} color="#6b5a3a" /></div></div>
+        <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-hosts" height={36} color="#1F4A44" /></div></div>
         <div className="mx-auto flex max-w-[1280px] flex-wrap gap-14 px-5 py-8 sm:py-12 sm:py-20 sm:px-10">
           <div className="flex-1 basis-[380px]">
             <span className="eyebrow text-gold">{t.home.hostsEyebrow}</span>

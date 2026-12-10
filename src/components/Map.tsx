@@ -19,7 +19,7 @@ type Item =
   | { type: "place"; id: string; lat: number; lng: number; name: string; sub: string; color: string; place: Place }
   | { type: "poi"; id: string; lat: number; lng: number; name: string; sub: string; color: string; poi: Poi };
 
-const STAY_COLOR = "#8E2420";
+const STAY_COLOR = "#D97724";
 const MIN_Z = 1;
 const MAX_Z = 8;
 

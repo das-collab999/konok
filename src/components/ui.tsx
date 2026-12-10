@@ -232,7 +232,7 @@ export function Cover({ place, wide = false, className = "", priority = false }:
   // рисунка — так честнее и не выглядит дешёвой картинкой.
   return (
     <span className={`felt flex items-center justify-center bg-cream-2 ${className.replace("object-cover", "")}`} aria-hidden="true">
-      <Medallion id={`cover-${place.slug}${wide ? "-w" : ""}`} size={wide ? 260 : 180} color="#8E2420" className="h-auto w-[46%] max-w-[260px] opacity-[0.14]" />
+      <Medallion id={`cover-${place.slug}${wide ? "-w" : ""}`} size={wide ? 260 : 180} color="#D97724" className="h-auto w-[46%] max-w-[260px] opacity-[0.14]" />
     </span>
   );
 }
@@ -250,28 +250,28 @@ export function HeroArt({ className = "" }: { className?: string }) {
   const w = 1920;
   const h = 900;
   const rand = seeded("konok-hero-ridge-02");
-  const ridges = ["#d7cfc0", "#c0b7a5", "#a2998a", "#7f776a", "#5d564c"];
+  const ridges = ["#d3e0dc", "#adc3be", "#84a39c", "#557a72", "#2c4e47"];
 
   return (
     <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="hero-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#a99d88" />
-          <stop offset="55%" stopColor="#cdc4b2" />
-          <stop offset="100%" stopColor="#ece6d9" />
+          <stop offset="0%" stopColor="#8fb0a9" />
+          <stop offset="55%" stopColor="#c4d6d1" />
+          <stop offset="100%" stopColor="#f1ede4" />
         </linearGradient>
         <radialGradient id="hero-glow" cx="74%" cy="62%" r="50%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hero-haze" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#ece6d9" stopOpacity="0.72" />
-          <stop offset="100%" stopColor="#ece6d9" stopOpacity="0" />
+          <stop offset="0%" stopColor="#f1ede4" stopOpacity="0.72" />
+          <stop offset="100%" stopColor="#f1ede4" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="hero-shade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#1c1f23" stopOpacity="0.14" />
-          <stop offset="60%" stopColor="#1c1f23" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#1c1f23" stopOpacity="0.12" />
+          <stop offset="0%" stopColor="#071a18" stopOpacity="0.14" />
+          <stop offset="60%" stopColor="#071a18" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#071a18" stopOpacity="0.12" />
         </linearGradient>
         <filter id="hero-grain">
           <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />

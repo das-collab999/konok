@@ -241,7 +241,7 @@ export function GuideClient() {
       {/* ------------------------------------------------------ Помощь */}
       {show("help") && (
         <section id="help" className="felt scroll-mt-24 bg-ink text-on-dark">
-          <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-help" height={32} color="#6b5a3a" /></div></div>
+          <div className="overflow-hidden"><div className="band-drift"><OrnamentBand id="band-help" height={32} color="#1F4A44" /></div></div>
           <div className="mx-auto flex max-w-[1280px] flex-wrap gap-14 px-5 py-10 sm:py-16 sm:px-10">
             <div className="flex-1 basis-[320px]">
               <span className="eyebrow text-gold">{t.guide.sections.help}</span>
@@ -250,7 +250,7 @@ export function GuideClient() {
               <p className="m-0 mt-5 max-w-[48ch] text-[15px] leading-relaxed text-on-dark-muted">{t.guide.helpText2}</p>
               <Link href="/bookings/" className="pill pill-light mt-8">{t.nav.bookings}</Link>
               <DrawIn duration={2000} className="mt-10 hidden sm:block">
-                <Medallion id="help-med" size={180} color="#DDAE52" className="opacity-70" />
+                <Medallion id="help-med" size={180} color="#F8C98A" className="opacity-70" />
               </DrawIn>
             </div>
 

@@ -135,7 +135,7 @@ export function TripClient() {
                     className={`tile relative overflow-hidden p-5 text-left transition-transform ${
                       on ? "!border-accent shadow-[inset_0_0_0_1.5px_var(--color-accent),var(--sh-lift)]" : "hover:-translate-y-0.5"
                     }`}
-                    style={{ ["--tile-tint" as string]: on ? "rgba(142,36,32,.14)" : "rgba(181,127,42,.07)" }}
+                    style={{ ["--tile-tint" as string]: on ? "rgba(217,119,36,.14)" : "rgba(181,127,42,.07)" }}
                   >
                     <Motif name={r.id === "short" ? "bugu" : r.id === "classic" ? "kochkor" : "tumar"} className="tile-mark" />
                     <span className="relative block text-[11px] font-bold uppercase tracking-[.14em] text-accent">
