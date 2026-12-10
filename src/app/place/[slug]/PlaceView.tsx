@@ -6,7 +6,7 @@ import { toSom, type Place } from "@/data/places";
 import { useFavourites } from "@/lib/favourites";
 import { EMERGENCY, MEALS, PACKING, TRANSPORT } from "@/data/guide";
 import { pick, useLang } from "@/lib/i18n";
-import { Cover, Icon, type IconName } from "@/components/ui";
+import { Cover, hasPlacePhoto, Icon, type IconName } from "@/components/ui";
 import { Motif, OrnamentBand, ZigzagBand } from "@/components/ethno";
 import { Art } from "@/components/art";
 import { getStory } from "@/data/stories";
@@ -78,7 +78,7 @@ export function PlaceView({ place }: { place: Place }) {
       </nav>
 
       <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-rule pb-8">
-        <h1 className="display m-0 max-w-[16ch] text-[clamp(28px,5.4vw,64px)]">{pick(place.title, lang)}</h1>
+        <h1 className="display m-0 max-w-[16ch] text-[clamp(27px,4.4vw,46px)]">{pick(place.title, lang)}</h1>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-fg-muted">
           <span className="inline-flex items-center gap-2"><Icon name="pin" size={15} strokeWidth={1.4} />{pick(place.place, lang)}</span>
           <span className="inline-flex items-center gap-2"><Icon name="mount" size={15} strokeWidth={1.4} />{place.altitudeM} {t.common.altitude}</span>
@@ -126,8 +126,8 @@ export function PlaceView({ place }: { place: Place }) {
       </div>
 
       <div className="relative mt-8 overflow-hidden bg-cream-2">
-        <Cover place={place} wide className="block aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
-        {!place.photo && (
+        <Cover place={place} wide priority className="block aspect-[16/10] w-full object-cover sm:aspect-[21/9]" />
+        {!hasPlacePhoto(place, true) && (
           <span className="absolute bottom-4 left-4 rounded-full bg-ink/75 px-4 py-2 text-[12px] text-cream">{t.place.photoSoon}</span>
         )}
       </div>
