@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { POI, POI_KINDS, type Poi } from "@/data/poi";
 import { POI_REGION, REGION_LAKES, REGION_SHAPES } from "@/data/regions";
@@ -19,7 +19,21 @@ import { Icon } from "./ui";
  * исчезает, остаётся только эта область во весь кадр, с названиями
  * мест прямо на карте, а ниже — что там посмотреть.
  */
-export function RegionMap({ places }: { places: Place[] }) {
+/** Почему область такого цвета — подсказка для туриста. */
+const WHY: Record<string, { ru: string; en: string; zh: string; ky?: string }> = {
+  chui: { ru: "зелёные поля Чуйской долины", en: "the green fields of the Chui valley", zh: "楚河谷的绿色田野" },
+  issyk: { ru: "синий, как озеро Иссык-Куль", en: "blue like Lake Issyk-Kul", zh: "像伊塞克湖一样的蓝色" },
+  naryn: { ru: "снежные сырты и высокие горы", en: "snowy highlands and high mountains", zh: "雪原与高山" },
+  talas: { ru: "золото эпоса «Манас»", en: "the gold of the Manas epic", zh: "《玛纳斯》史诗的金色" },
+  jalal: { ru: "ореховые леса Арсланбоба", en: "the walnut forests of Arslanbob", zh: "阿尔斯兰鲍布的核桃林" },
+  osh: { ru: "красный камень Сулайман-Тоо", en: "the red stone of Sulaiman-Too", zh: "苏莱曼山的红色岩石" },
+  batken: { ru: "баткенский абрикос", en: "Batken apricots", zh: "巴特肯杏" },
+};
+
+type Frame = { x: number; y: number; w: number; h: number };
+const FULL: Frame = { x: 0, y: 0, w: MAP_VIEW.w, h: MAP_VIEW.h };
+
+export function RegionMap({ places, full = true }: { places: Place[]; full?: boolean }) {
   const { lang, t } = useLang();
   const [open, setOpen] = useState<string | null>(null);
   const [hover, setHover] = useState<string | null>(null);
@@ -37,8 +51,8 @@ export function RegionMap({ places }: { places: Place[] }) {
   );
 
   /** Кадр: вся страна или одна область во весь размер. */
-  const frame = useMemo(() => {
-    if (!region) return { x: 0, y: 0, w: MAP_VIEW.w, h: MAP_VIEW.h };
+  const target = useMemo<Frame>(() => {
+    if (!region) return FULL;
     const [l, tp, r, b] = region.bbox;
     const pad = Math.max((r - l), (b - tp)) * 0.08 + 10;
     const w = r - l + pad * 2;
@@ -50,7 +64,36 @@ export function RegionMap({ places }: { places: Place[] }) {
     return { x: (l + r) / 2 - fw / 2, y: (tp + b) / 2 - fh / 2, w: fw, h: fh };
   }, [region]);
 
-  const k = MAP_VIEW.w / frame.w;      // во сколько раз всё увеличено
+  // Плавный наезд: кадр едет к выбранной области за ~0,7 с.
+  const [frame, setFrame] = useState<Frame>(FULL);
+  const cur = useRef<Frame>(FULL);
+  useEffect(() => {
+    const from = { ...cur.current };
+    const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { cur.current = target; setFrame(target); return; }
+    const t0 = performance.now();
+    const dur = 720;
+    let raf = 0;
+    const ease = (x: number) => 1 - Math.pow(1 - x, 3);
+    const step = (now: number) => {
+      const e = ease(Math.min(1, (now - t0) / dur));
+      const f = {
+        x: from.x + (target.x - from.x) * e,
+        y: from.y + (target.y - from.y) * e,
+        w: from.w + (target.w - from.w) * e,
+        h: from.h + (target.h - from.h) * e,
+      };
+      if (e >= 1) { cur.current = target; setFrame(target); return; }
+      cur.current = f;
+      setFrame(f);
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+
+  const k = MAP_VIEW.w / target.w;     // во сколько раз всё увеличено (итоговый кадр)
+  const kNow = MAP_VIEW.w / frame.w;  // текущий, во время наезда
   const open_ = (id: string | null) => {
     setOpen(id);
     if (id) box.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -87,137 +130,206 @@ export function RegionMap({ places }: { places: Place[] }) {
     ...POI.filter((p) => !q || pick(p.name, lang).toLowerCase().includes(q.toLowerCase())),
   ].slice(0, 40);
 
+  const statsOf = (id: string) => ({ stays: staysOf(id).length, poi: poiOf(id).length });
+
   return (
     <section>
-      <div ref={box} className="relative overflow-hidden rounded-2xl border border-rule bg-[#EDE6D8]">
-        <svg
-          viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
-          className="block w-full select-none"
-          style={{ transition: "none" }}
-          role="img"
-          aria-label={t.common.regionsTitle}
-        >
-          {/* сама страна — только когда область не выбрана */}
-          {REGION_SHAPES.map((r) => {
-            const hidden = open !== null && open !== r.id;
-            if (hidden) return null;
-            const lit = hover === r.id || open === r.id;
-            return (
-              <path
-                key={r.id}
-                d={r.d}
-                fill={r.color}
-                stroke="#F6F1E7"
-                strokeWidth={1.8 / k}
-                className={open ? "" : "cursor-pointer"}
-                style={{ opacity: lit ? 1 : 0.9, transition: "opacity .35s ease" }}
-                onMouseEnter={() => setHover(r.id)}
-                onMouseLeave={() => setHover(null)}
-                onClick={() => !open && open_(r.id)}
-              />
-            );
-          })}
-
-          {/* озёра: на общем виде все, в раскрытой области — только её */}
-          <g fill="#8FB8D6" opacity={0.85} style={{ pointerEvents: "none" }}>
-            {REGION_LAKES.filter((d) => !region || inBox(d, region.bbox)).map((d, i) => <path key={i} d={d} />)}
-          </g>
-
-          {/* подписи областей на общем виде */}
-          {!open && REGION_SHAPES.map((r) => (
-            <text
-              key={r.id}
-              x={r.label[0]}
-              y={r.label[1]}
-              textAnchor="middle"
-              fontSize={15}
-              fontWeight={600}
-              fill="#FFFDF8"
-              stroke="rgba(7,26,24,.4)"
-              strokeWidth={2.6}
-              style={{ pointerEvents: "none", paintOrder: "stroke" }}
-            >
-              {pick(r.name, lang)}
-            </text>
-          ))}
-
-          {/* точки с названиями: подпись ставим, только если не налезает */}
-          {region && labelled.map(({ p, side, show }) => {
-            const kind = POI_KINDS.find((x) => x.kind === p.kind)!;
-            return (
-              <g key={p.id} transform={`translate(${mapX(p.lng)} ${mapY(p.lat)})`} style={{ pointerEvents: "none" }}>
-                <circle r={5 / k} fill={kind.color} stroke="#FFFDF8" strokeWidth={1.8 / k} />
-                {show && (
-                  <text
-                    x={(side > 0 ? 9 : -9) / k}
-                    y={4 / k}
-                    textAnchor={side > 0 ? "start" : "end"}
-                    fontSize={11 / k}
-                    fontWeight={600}
-                    fill="#22292E"
-                    stroke="#EFE7D7"
-                    strokeWidth={3 / k}
-                    style={{ paintOrder: "stroke" }}
-                  >
-                    {pick(p.name, lang)}
-                  </text>
-                )}
-              </g>
-            );
-          })}
-
-          {region && inRegion.stays.map((p) => (
-            <g key={p.slug} transform={`translate(${mapX(p.lng)} ${mapY(p.lat)})`} style={{ pointerEvents: "none" }}>
-              <g transform={`scale(${1 / k})`}>
-                <path d="M0 6 C-9 -6 -13 -12 -13 -17 A13 13 0 0 1 13 -17 C13 -12 9 -6 0 6 Z" fill="#D97724" stroke="#FFFDF8" strokeWidth="1.6" />
-                <circle cx="0" cy="-17" r="4.5" fill="#FFFDF8" />
-              </g>
-            </g>
-          ))}
-        </svg>
-
-        {open && (
-          <button
-            type="button"
-            onClick={() => open_(null)}
-            className="absolute left-3 top-3 inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-rule-strong bg-paper/95 px-4 text-[13px] font-semibold shadow-[0_2px_10px_rgba(7,26,24,.2)] sm:left-4 sm:top-4"
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr]">
+        {/* сцена: тёмная, как 3D-карта NOMAD */}
+        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(94,234,212,.18)] bg-[radial-gradient(circle_at_50%_45%,rgba(20,125,115,.22),rgba(4,16,15,.9))] shadow-[0_24px_60px_rgba(8,33,30,.24)]">
+          <svg
+            viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
+            className="block h-auto w-full select-none lg:h-full"
+            role="img"
+            aria-label={t.common.regionsTitle}
           >
-            <Icon name="back" size={15} strokeWidth={1.9} />
-            {t.common.wholeCountry}
-          </button>
-        )}
+            {REGION_SHAPES.map((r) => {
+              const other = open !== null && open !== r.id;
+              const lit = hover === r.id || open === r.id;
+              return (
+                <path
+                  key={r.id}
+                  d={r.d}
+                  fill={r.color}
+                  stroke="#071A18"
+                  strokeWidth={1.6 / kNow}
+                  strokeLinejoin="round"
+                  className={open ? "" : "cursor-pointer"}
+                  style={{
+                    opacity: other ? 0 : open ? 1 : hover && !lit ? 0.55 : 0.95,
+                    pointerEvents: other ? "none" : "auto",
+                    filter: lit ? "brightness(1.08) drop-shadow(0 0 6px rgba(94,234,212,.35))" : "none",
+                    transition: "opacity .45s ease, filter .25s ease",
+                  }}
+                  onMouseEnter={() => setHover(r.id)}
+                  onMouseLeave={() => setHover(null)}
+                  onClick={() => !open && open_(r.id)}
+                />
+              );
+            })}
 
-        {!open && (
-          <p className="pointer-events-none absolute bottom-3 left-1/2 m-0 -translate-x-1/2 rounded-full bg-ink/70 px-4 py-2 text-[12px] font-medium text-cream sm:bottom-4">
-            {t.common.regionTap}
-          </p>
-        )}
-      </div>
+            <g fill="#8FD3F0" opacity={0.9} style={{ pointerEvents: "none" }}>
+              {REGION_LAKES.filter((d) => !region || inBox(d, region.bbox)).map((d, i) => <path key={i} d={d} />)}
+            </g>
 
-      {/* полоска областей */}
-      <ul className="-mx-5 m-0 mt-4 flex list-none gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-        {REGION_SHAPES.map((r) => (
-          <li key={r.id} className="flex-none">
+            {!open && REGION_SHAPES.map((r) => (
+              <text
+                key={r.id}
+                x={r.label[0]}
+                y={r.label[1]}
+                textAnchor="middle"
+                fontSize={15}
+                fontWeight={700}
+                fill="#FFFFFF"
+                stroke="rgba(7,26,24,.65)"
+                strokeWidth={3}
+                style={{ pointerEvents: "none", paintOrder: "stroke" }}
+              >
+                {pick(r.name, lang)}
+              </text>
+            ))}
+
+            {region && frame === target && labelled.map(({ p, side, show }) => {
+              const kind = POI_KINDS.find((x) => x.kind === p.kind)!;
+              return (
+                <g key={p.id} transform={`translate(${mapX(p.lng)} ${mapY(p.lat)})`} style={{ pointerEvents: "none" }}>
+                  <circle r={5 / k} fill={kind.color} stroke="#FFFFFF" strokeWidth={1.8 / k} />
+                  {show && (
+                    <text
+                      x={(side > 0 ? 9 : -9) / k}
+                      y={4 / k}
+                      textAnchor={side > 0 ? "start" : "end"}
+                      fontSize={11 / k}
+                      fontWeight={700}
+                      fill="#FFFFFF"
+                      stroke="rgba(7,26,24,.8)"
+                      strokeWidth={3 / k}
+                      style={{ paintOrder: "stroke" }}
+                    >
+                      {pick(p.name, lang)}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+
+            {region && frame === target && inRegion.stays.map((p) => (
+              <g key={p.slug} transform={`translate(${mapX(p.lng)} ${mapY(p.lat)})`} style={{ pointerEvents: "none" }}>
+                <g transform={`scale(${1 / k})`}>
+                  <path d="M0 6 C-9 -6 -13 -12 -13 -17 A13 13 0 0 1 13 -17 C13 -12 9 -6 0 6 Z" fill="#D97724" stroke="#FFFFFF" strokeWidth="1.6" />
+                  <circle cx="0" cy="-17" r="4.5" fill="#FFFFFF" />
+                </g>
+              </g>
+            ))}
+          </svg>
+
+          {open && (
             <button
               type="button"
-              onClick={() => open_(open === r.id ? null : r.id)}
-              aria-pressed={open === r.id}
-              className={`flex h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[13px] transition-colors ${
-                open === r.id ? "border-ink bg-ink text-cream" : "border-rule-strong text-fg-muted hover:border-ink"
-              }`}
+              onClick={() => open_(null)}
+              className="absolute left-3 top-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[rgba(7,26,24,.75)] px-4 text-[13px] font-semibold text-white backdrop-blur sm:left-4 sm:top-4"
             >
-              <span className="h-3 w-3 flex-none rounded-full" style={{ background: r.color }} />
-              {pick(r.name, lang)}
-              <span className={open === r.id ? "text-cream/70" : "text-fg-subtle"}>
-                {poiOf(r.id).length + staysOf(r.id).length}
-              </span>
+              <Icon name="back" size={15} strokeWidth={1.9} />
+              {t.common.wholeCountry}
             </button>
-          </li>
-        ))}
+          )}
+
+          {!open && (
+            <p className="pointer-events-none absolute bottom-3 left-4 m-0 rounded-full border border-white/10 bg-[rgba(7,26,24,.75)] px-3 py-1.5 text-[12px] text-white/75">
+              {t.common.regionTap}
+            </p>
+          )}
+        </div>
+
+        {/* панель области, как «инспектор» NOMAD */}
+        <div className="flex min-w-0 flex-col justify-between rounded-[24px] border border-white/[.14] bg-[linear-gradient(145deg,#0b2522,#0f3530)] p-6 text-white shadow-[0_24px_60px_rgba(8,33,30,.24)] sm:p-[26px]">
+          {region ? (
+            <div>
+              <span className="eyebrow eyebrow-light flex items-center gap-2">
+                <span className="h-3 w-3 rounded-full" style={{ background: region.color }} />
+                {t.common.region}
+              </span>
+              <h3 className="display m-0 mt-2 text-[34px] leading-[1.1] text-white">{pick(region.name, lang)}</h3>
+              <p className="m-0 mt-2.5 text-[14.5px] leading-relaxed text-white/80">{pick(region.lead, lang)}</p>
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <div className="rounded-[10px] border border-white/10 bg-[rgba(7,26,24,.62)] p-3">
+                  <small className="block text-[12px] text-white/65">{t.nav.stays}</small>
+                  <strong className="text-[19px]">{inRegion.stays.length}</strong>
+                </div>
+                <div className="rounded-[10px] border border-white/10 bg-[rgba(7,26,24,.62)] p-3">
+                  <small className="block text-[12px] text-white/65">{t.common.mapPage}</small>
+                  <strong className="text-[19px] text-gold">{inRegion.poi.length}</strong>
+                </div>
+              </div>
+              <p className="m-0 mt-4 border-y border-white/[.12] py-3 text-[13.5px] text-white/75">
+                <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: region.color }} />
+                {pick(WHY[region.id] ?? { ru: "", en: "", zh: "" }, lang)}
+              </p>
+              <ul className="m-0 mt-4 grid list-none gap-2 p-0">
+                {inRegion.stays.slice(0, 3).map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/place/${p.slug}/`} className="flex items-center justify-between gap-3 rounded-[10px] bg-white/[.06] px-3 py-2.5 text-[14px] font-semibold text-white no-underline hover:bg-white/[.12]">
+                      <span className="min-w-0 truncate">{pick(p.title, lang)}</span>
+                      <span className="flex-none text-gold">${p.pricePerPersonUsd}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div>
+              <span className="eyebrow eyebrow-light">{t.common.regions}</span>
+              <h3 className="display m-0 mt-2 text-[34px] leading-[1.1] text-white">{t.common.regionTap}</h3>
+              <ul className="m-0 mt-4 grid list-none gap-1.5 p-0">
+                {REGION_SHAPES.map((r) => (
+                  <li key={r.id} className="flex items-center gap-2.5 text-[13.5px] text-white/80">
+                    <span className="h-3 w-3 flex-none rounded-[4px]" style={{ background: r.color }} />
+                    <strong className="text-white">{pick(r.name, lang)}</strong>
+                    <span className="min-w-0 truncate text-white/60">— {pick(WHY[r.id], lang)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {region ? (
+              <>
+                <Link href="/stays/" className="pill pill-accent h-11 px-5 text-[14px]">{t.common.allStays}</Link>
+                <button type="button" onClick={() => open_(null)} className="pill pill-light h-11 cursor-pointer px-5 text-[14px]">{t.common.wholeCountry}</button>
+              </>
+            ) : (
+              <Link href="/map/" className="pill pill-accent h-11 px-5 text-[14px]">{t.common.mapPage}</Link>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* быстрые кнопки областей */}
+      <ul className="-mx-5 m-0 mt-4 flex list-none gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+        {REGION_SHAPES.map((r) => {
+          const n = statsOf(r.id);
+          const on = open === r.id;
+          return (
+            <li key={r.id} className="flex-none">
+              <button
+                type="button"
+                onClick={() => open_(on ? null : r.id)}
+                aria-pressed={on}
+                className={`flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[13.5px] font-semibold transition-colors ${
+                  on ? "border-accent bg-accent text-white" : "border-[rgba(127,140,137,.35)] bg-[rgba(127,140,137,.08)] hover:border-mint"
+                }`}
+              >
+                <span className="h-3 w-3 flex-none rounded-full" style={{ background: r.color }} />
+                {pick(r.name, lang)}
+                <span className="opacity-60">{n.poi + n.stays}</span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       {/* что внутри области */}
-      {region ? (
+      {!full ? null : region ? (
         <div className="mt-8 border-t border-rule pt-8">
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="max-w-[34rem]">

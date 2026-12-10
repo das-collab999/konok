@@ -8,7 +8,8 @@ import { EMERGENCY, MEALS, PACKING, TRANSPORT } from "@/data/guide";
 import { pick, useLang } from "@/lib/i18n";
 import { Cover, hasPlacePhoto, Icon, type IconName } from "@/components/ui";
 
-import { Art } from "@/components/art";
+import { PhotoSlot } from "@/components/PhotoSlot";
+import { MEAL_PHOTO, STORY_PHOTO } from "@/data/photos";
 import { getStory } from "@/data/stories";
 import { Reveal } from "@/components/motion";
 import { BookingCard } from "./BookingCard";
@@ -154,13 +155,8 @@ export function PlaceView({ place }: { place: Place }) {
           </section>
 
           <section className="surface p-6 sm:p-8">
-            <div className="flex flex-wrap items-center gap-6">
-              <Art name={place.type === "yurt" ? "yurt" : "house"} label={pick(place.title, lang)} width={280} className="h-auto w-[150px] flex-none rounded-2xl sm:w-[200px]" />
-              <div>
-                <span className="eyebrow">{t.place.facts}</span>
-                <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.factsTitle}</h2>
-              </div>
-            </div>
+            <span className="eyebrow">{t.place.facts}</span>
+            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.factsTitle}</h2>
             <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
               {facts.map((f) => (
                 <li key={f.k} className="flex items-center gap-3.5 rounded-[10px] border-l-[3px] border-teal bg-cream px-4 py-3">
@@ -181,7 +177,11 @@ export function PlaceView({ place }: { place: Place }) {
             <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
               {table.map((m) => (
                 <li key={m.title.ru} className="flex flex-col gap-3 rounded-2xl border border-rule bg-cream p-4 min-[420px]:flex-row min-[420px]:gap-4">
-                  <Art name={m.art} label={pick(m.title, lang)} width={168} className="h-auto w-[120px] max-w-full flex-none rounded-xl" />
+                  {MEAL_PHOTO[m.title.ru] ? (
+                    <PhotoSlot name={MEAL_PHOTO[m.title.ru]} alt={pick(m.title, lang)} sizes="120px" className="aspect-[3/2] w-[120px] flex-none overflow-hidden rounded-xl" />
+                  ) : (
+                    <span className="flex h-[80px] w-[120px] flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name="food" size={28} strokeWidth={1.5} /></span>
+                  )}
                   <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <h3 className="display m-0 text-[22px]">{pick(m.title, lang)}</h3>
@@ -209,7 +209,7 @@ export function PlaceView({ place }: { place: Place }) {
             <ul className="m-0 mt-6 grid list-none gap-3 p-0">
               {ways.map((w) => (
                 <li key={w.title.ru} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 rounded-2xl border border-rule bg-cream p-4">
-                  <Art name={w.art} label={pick(w.title, lang)} width={140} className="h-auto w-[96px] flex-none rounded-xl sm:w-[120px]" />
+                  <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name={w.title.ru === "Верхом" ? "horse" : w.title.ru === "Маршрутка" ? "jeep" : "car"} size={22} strokeWidth={1.6} /></span>
                   <div className="min-w-0 flex-1 basis-[220px]">
                     <div className="text-[16px] font-bold text-ink-2">{pick(w.title, lang)}</div>
                     <div className="mt-1 max-w-[52ch] text-[14px] leading-relaxed text-fg-muted">{pick(w.text, lang)}</div>
@@ -236,7 +236,7 @@ export function PlaceView({ place }: { place: Place }) {
           {story && (
             <Reveal>
               <Link href={`/stories/${story.slug}/`} className="surface surface-hover flex flex-wrap items-center gap-6 p-5 text-fg no-underline">
-                <Art name={story.art} label={pick(story.title, lang)} width={200} className="h-auto w-[140px] flex-none rounded-2xl sm:w-[200px]" />
+                <PhotoSlot name={STORY_PHOTO[story.slug]} alt={pick(story.title, lang)} sizes="200px" className="aspect-[3/2] w-[140px] flex-none overflow-hidden rounded-2xl sm:w-[200px]" />
                 <span className="min-w-0 flex-1 basis-[240px]">
                   <span className="eyebrow block">{t.common.aboutPlace}</span>
                   <span className="display mt-1.5 block text-[28px] text-ink-2">{pick(story.title, lang)}</span>

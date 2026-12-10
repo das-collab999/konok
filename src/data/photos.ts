@@ -39,6 +39,8 @@ export const PHOTOS: Record<string, PhotoMeta> = {
   "lagman-w": { w: 600, h: 400, widths: [320, 600], author: "amanderson2", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/49399018@N00/44310736140" },
   "manty-w": { w: 600, h: 400, widths: [320, 600], author: "amanderson2", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/49399018@N00/11364910594" },
   "museum-w": { w: 600, h: 400, widths: [320, 600], author: "alexjbutler", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/126089590@N02/14954786367" },
+  "plov-w": { w: 600, h: 400, widths: [320, 600], author: "Collab Media", license: "Unsplash License", source: "Unsplash", page: "https://unsplash.com/photos/zmm--Wl0mrU" },
+  "tea-w": { w: 600, h: 400, widths: [320, 600], author: "Lisa Hobbs", license: "Unsplash License", source: "Unsplash", page: "https://unsplash.com/photos/mRaNok_Ld6s" },
   "petroglyph-w": { w: 600, h: 400, widths: [320, 600], author: "Mr. Theklan", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/99843959@N00/19746549634" },
   "shyrdak-w": { w: 600, h: 400, widths: [320, 600], author: "surrealpenguin", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/85254122@N00/4427854878" },
   "sonkul": { w: 1200, h: 900, widths: [640, 1200], author: "sayan Nath", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/9cour2VEtdk" },
@@ -69,6 +71,8 @@ export const MEAL_PHOTO: Record<string, string> = {
   "Лагман": "lagman-w",
   "Манты": "manty-w",
   "Кумыс": "kumys-w",
+  "Плов": "plov-w",
+  "Чай с горными травами": "tea-w",
 };
 
 /** Снимок для рассказа (ключ — slug рассказа). */
@@ -77,6 +81,7 @@ export const STORY_PHOTO: Record<string, string> = {
   lagman: "lagman-w",
   manty: "manty-w",
   kumys: "kumys-w",
+  plov: "plov-w",
   burana: "burana-w",
   "tash-rabat": "tashrabat-w",
   "son-kul": "sonkul-night-w",

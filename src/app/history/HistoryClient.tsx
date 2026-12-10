@@ -9,6 +9,7 @@ import { CUSTOM_PHOTO, ERA_PHOTO } from "@/data/photos";
 
 import { Reveal, RevealItem } from "@/components/motion";
 import { PageHead } from "@/components/PageHead";
+import { MOTIFS, Motif, type MotifName } from "@/components/ethno";
 
 export function HistoryClient() {
   const { lang, t } = useLang();
@@ -21,7 +22,7 @@ export function HistoryClient() {
       <section className="mx-auto max-w-[1220px] px-5 py-9 sm:py-14 sm:px-10">
         <ol className="m-0 flex list-none flex-col p-0">
           {ERAS.map((e, i) => (
-            <RevealItem key={e.id} delay={i * 60} className="grid grid-cols-1 gap-x-10 gap-y-3 border-t border-rule py-8 last:border-b sm:grid-cols-[180px_1fr]">
+            <RevealItem key={e.id} delay={i * 60} className="surface mb-4 grid grid-cols-1 gap-x-8 gap-y-3 p-5 sm:grid-cols-[170px_1fr] sm:p-7">
               <div>
                 <span className="serif block text-[17px] text-accent">{pick(e.when, lang)}</span>
                 <span className="mt-1 block text-[12px] uppercase tracking-[0.14em] text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
@@ -92,6 +93,27 @@ export function HistoryClient() {
           </div>
         </section>
       </Reveal>
+      {/* орнаменты: язык, на котором говорит войлок */}
+      <section className="bg-cream-2 py-14 sm:py-[84px]">
+        <div className="mx-auto w-full max-w-[1220px] px-5 sm:px-10">
+          <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <span className="eyebrow">{t.home.motifsEyebrow}</span>
+              <h2 className="display m-0 mt-2.5 text-[clamp(32px,3.6vw,48px)] text-ink-2">{t.home.motifsTitle}</h2>
+            </div>
+            <p className="m-0 max-w-[470px] text-[15.5px] leading-relaxed text-fg-muted">{t.home.motifsSub}</p>
+          </div>
+          <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 sm:gap-[18px] lg:grid-cols-6">
+            {(["kochkor", "bugu", "itkuyruk", "kyial", "gul", "tumar"] as MotifName[]).map((name) => (
+              <li key={name} className="surface p-5 text-center">
+                <Motif name={name} size={96} className="mx-auto h-auto w-[72px] text-ink sm:w-[88px]" />
+                <h3 className="display m-0 mt-3 text-[21px]">{MOTIFS[name].label}</h3>
+                <p className="m-0 mt-1.5 text-[13px] leading-relaxed text-fg-muted">{pick(MOTIFS[name].meaning, lang)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </>
   );
 }

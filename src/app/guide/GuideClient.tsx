@@ -5,7 +5,6 @@ import { CONDITIONS, EMERGENCY, ETIQUETTE, MEALS, PACKING, PHRASES, TRANSPORT, t
 import { pick, useLang } from "@/lib/i18n";
 import { Icon } from "@/components/ui";
 import Link from "next/link";
-import { Art } from "@/components/art";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { MEAL_PHOTO } from "@/data/photos";
 import { storyForMeal } from "@/data/stories";
@@ -113,8 +112,8 @@ export function GuideClient() {
 
             <ul className="m-0 mt-12 flex list-none flex-col p-0">
               {TRANSPORT.map((tr, i) => (
-                <RevealItem key={tr.title.ru} delay={i * 70} className="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-rule py-7 last:border-b sm:grid-cols-[168px_1fr_auto]">
-                  <Art name={tr.art} label={pick(tr.title, lang)} width={168} className="h-auto w-[132px] flex-none sm:w-[168px]" />
+                <RevealItem key={tr.title.ru} delay={i * 70} className="surface mb-3 grid grid-cols-1 gap-x-6 gap-y-3 p-5 sm:grid-cols-[56px_1fr_auto]">
+                  <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name={tr.title.ru === "Верхом" ? "horse" : tr.title.ru === "Маршрутка" ? "jeep" : "car"} size={24} strokeWidth={1.6} /></span>
                   <div>
                     <h3 className="serif m-0 text-[22px]">{pick(tr.title, lang)}</h3>
                     <p className="m-0 mt-2 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{pick(tr.text, lang)}</p>
@@ -138,10 +137,10 @@ export function GuideClient() {
             <span className="eyebrow">{t.guide.sections.conditions}</span>
             <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.guide.conditionsTitle}</h2>
           </div>
-          <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2">
+          <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
             {CONDITIONS.map((c) => (
-              <li key={c.title.ru} className="flex flex-col gap-3 border-t border-rule py-6 min-[420px]:flex-row min-[420px]:gap-4">
-                {c.art && <Art name={c.art} label={pick(c.title, lang)} width={160} className="h-auto w-[160px] max-w-full flex-none min-[420px]:w-[124px] sm:w-[160px]" />}
+              <li key={c.title.ru} className="surface flex flex-col gap-3 p-5 min-[420px]:flex-row min-[420px]:gap-4">
+                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name="mount" size={22} strokeWidth={1.6} /></span>
                 <div className="min-w-0">
                   <h3 className="serif m-0 text-[20px]">{pick(c.title, lang)}</h3>
                   <p className="m-0 mt-2 max-w-[56ch] text-[15px] leading-relaxed text-fg-muted">{pick(c.text, lang)}</p>
@@ -183,9 +182,9 @@ export function GuideClient() {
             </div>
             <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.mannersSub}</p>
           </div>
-          <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {ETIQUETTE.map((e) => (
-              <li key={e.title.ru} className="border-t border-rule py-6">
+              <li key={e.title.ru} className="surface p-5">
                 <h3 className="serif m-0 text-[20px]">{pick(e.title, lang)}</h3>
                 <p className="m-0 mt-2 text-[15px] leading-relaxed text-fg-muted">{pick(e.text, lang)}</p>
               </li>

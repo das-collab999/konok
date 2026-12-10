@@ -22,7 +22,7 @@ export function PhotoCredits() {
             {names.map((name) => {
               const p = PHOTOS[name];
               return (
-                <li key={name} className="flex gap-4 border-t border-rule pt-4">
+                <li key={name} className="surface flex gap-4 p-4">
                   <Photo name={name} alt={name} sizes="96px" className="h-[64px] w-[96px] flex-none object-cover" />
                   <div className="min-w-0 text-[13px] leading-relaxed text-fg-muted">
                     <p className="m-0 text-fg">{p.author || "Wikimedia Commons"}</p>
