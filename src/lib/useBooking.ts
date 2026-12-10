@@ -18,7 +18,7 @@ export function useBooking(place: Place) {
   return { nights, guests, date, extras, lines, total, query };
 }
 
-const LOCALES: Record<Lang, string> = { ru: "ru-RU", en: "en-GB", zh: "zh-CN" };
+const LOCALES: Record<Lang, string> = { ky: "ky-KG", ru: "ru-RU", en: "en-GB", zh: "zh-CN" };
 
 /** Дата словами на языке гостя. */
 export function formatDate(iso: string, lang: Lang = "ru") {

@@ -2,17 +2,26 @@
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "ru" | "en" | "zh";
+export type Lang = "ky" | "ru" | "en" | "zh";
 
-/** Строка на трёх языках. Данные мест и путеводителя хранятся так же. */
-export type L = { ru: string; en: string; zh: string };
+/**
+ * Строка на нескольких языках. Кыргызский необязателен: где его ещё
+ * нет, показываем русский — это честнее пустого места.
+ */
+export type L = { ru: string; en: string; zh: string; ky?: string };
 
-export const pick = (v: L | string, lang: Lang): string => (typeof v === "string" ? v : v[lang]);
+export const pick = (v: L | string, lang: Lang): string => {
+  if (typeof v === "string") return v;
+  if (lang === "ky") return v.ky ?? v.ru;
+  return v[lang];
+};
 
-export const LANGS: { code: Lang; label: string; name: string }[] = [
-  { code: "ru", label: "RU", name: "Русский" },
-  { code: "en", label: "EN", name: "English" },
-  { code: "zh", label: "中文", name: "中文" },
+/** Языки, переведённые полностью. */
+export const LANGS: { code: Lang; label: string; name: string; native: string }[] = [
+  { code: "ky", label: "KG", name: "Кыргызча", native: "Кыргызча" },
+  { code: "ru", label: "RU", name: "Русский", native: "Русский" },
+  { code: "en", label: "EN", name: "English", native: "English" },
+  { code: "zh", label: "中文", name: "Chinese", native: "中文" },
 ];
 
 const ru = {
@@ -24,6 +33,7 @@ const ru = {
     hosts: "Хозяевам",
     search: "Найти",
     home: "Главная",
+    trip: "Поездка",
   },
   common: {
     perNight: "чел./ночь",
@@ -88,6 +98,10 @@ const ru = {
     region: "Область",
     wholeCountry: "Вся страна",
     regionTap: "Нажмите на область",
+    langSearch: "Найти язык",
+    langFull: "Переведено полностью",
+    langMore: "Другие языки",
+    langHint: "Откроется перевод браузера — текст машинный, но понятный.",
     photos: "Фотографии",
     photosTitle: "Фотографии и их авторы",
     photosSub: "Снимки на сайте — с Викисклада, под свободными лицензиями. Ниже автор и лицензия каждого; нажмите, чтобы открыть исходную страницу.",
@@ -107,6 +121,7 @@ const ru = {
       { t: "Жильё", d: "Юрты на жайлоо и гостевые дома: фильтры по региону, печке, бане, связи и дороге." },
       { t: "Карта Кыргызстана", d: "Столица, города, села, музеи, природа и наши места — со списком и поиском." },
       { t: "Путеводитель", d: "Еда, дороги, высота, погода, деньги, слова на кыргызском и экстренные телефоны." },
+      { t: "Поездка", d: "Готовые маршруты на 3, 7 и 10 дней, калькулятор бюджета, список вещей и курс валют." },
       { t: "История", d: "От наскальных рисунков и Шёлкового пути до независимости — и что из этого живо сегодня." },
       { t: "Рассказы", d: "Длинные истории про бешбармак, Бурану, Сон-Куль и остальное: кто, когда и как." },
       { t: "Впечатления", d: "Войлок, бешбармак с семьёй, конный день, кок-бору — добавляются к брони." },
@@ -297,13 +312,43 @@ const ru = {
     sent: "Рахмат! Мы позвоним вам в течение двух дней.",
     sentNote: "Демо: данные никуда не отправлены",
   },
+  trip: {
+    eyebrow: "Подготовка",
+    title: "Спланировать поездку",
+    sub: "Готовые маршруты, честный бюджет, список вещей и всё про деньги и связь. Считается прямо в браузере и работает без интернета.",
+    sections: { routes: "Маршруты", budget: "Бюджет", pack: "Сборы", money: "Деньги и связь" },
+    routesSub: "Три проверенных маршрута. Можно взять целиком или вырезать из них свои дни.",
+    days: "дней",
+    day: "День",
+    drive: "в дороге",
+    hours: "ч",
+    stayHere: "Ночь здесь",
+    perPerson: "на человека, без авиабилетов",
+    budgetSub: "Посчитайте, во сколько обойдётся поездка. Цифры — настоящие, по нашим местам и дорогам 2025 года.",
+    daysLabel: "Сколько дней",
+    peopleLabel: "Сколько человек",
+    comfortLabel: "Как поедете",
+    perDay: "в день на человека",
+    totalTrip: "Вся поездка",
+    forAll: "на всех",
+    budgetNote: "Без авиабилетов. Если едете вдвоём и больше, машина делится на всех — поездка выходит дешевле на человека.",
+    packSub: "Отмечайте то, что уже положили. Галочки сохраняются в этом браузере.",
+    packDone: "собрано",
+    packReset: "Снять все",
+    moneySub: "Пять вещей, из-за которых у гостей чаще всего бывают сложности.",
+    convert: "Перевести в сомы",
+    amount: "Сумма",
+    somOut: "сомов",
+    emergencyTitle: "Если что-то случилось",
+    emergencySub: "Эти номера работают с любой симкарты и без денег на счету.",
+  },
   offline: "Нет интернета. Открываются страницы, которые вы уже смотрели, и ваши брони.",
 };
 
 type Dict = typeof ru;
 
 const en: Dict = {
-  nav: { stays: "Stays", guide: "Travel guide", experiences: "Experiences", bookings: "My bookings", hosts: "For hosts", search: "Search", home: "Home" },
+  nav: { stays: "Stays", guide: "Travel guide", experiences: "Experiences", bookings: "My bookings", hosts: "For hosts", search: "Search", home: "Home", trip: "Plan a trip" },
   common: {
     perNight: "per person / night", from: "from", nights: "nights", guests: "guests", total: "Total",
     open: "Open", view: "View", back: "Back", verified: "Verified", verifiedFull: "Verified by Konok",
@@ -354,6 +399,10 @@ const en: Dict = {
     region: "Region",
     wholeCountry: "Whole country",
     regionTap: "Tap a region",
+    langSearch: "Find a language",
+    langFull: "Fully translated",
+    langMore: "Other languages",
+    langHint: "Opens a browser translation — machine-made, but readable.",
     photos: "Photographs",
     photosTitle: "Photographs and their authors",
     photosSub: "The photographs on this site come from Wikimedia Commons under free licences. Below is the author and licence of each; tap to open the original page.",
@@ -369,6 +418,7 @@ const en: Dict = {
       { t: "Stays", d: "Yurts on the summer pastures and village guesthouses, filtered by region, stove, banya, signal and road." },
       { t: "Map of Kyrgyzstan", d: "The capital, towns, villages, museums, nature and our places — with a list and search." },
       { t: "Travel guide", d: "Food, roads, altitude, weather, money, Kyrgyz words and emergency numbers." },
+      { t: "Plan a trip", d: "Ready routes for 3, 7 and 10 days, a budget calculator, a packing list and exchange rates." },
       { t: "History", d: "From rock carvings and the Silk Road to independence — and what of it is still alive." },
       { t: "Stories", d: "Long reads on beshbarmak, Burana, Son-Kul and the rest: who, when and how." },
       { t: "Experiences", d: "Felt making, beshbarmak with a family, a riding day, kok-boru — added to a booking." },
@@ -527,11 +577,41 @@ const en: Dict = {
     send: "Send the application", sent: "Rahmat! We will call you within two days.",
     sentNote: "Demo: nothing was actually sent",
   },
+  trip: {
+    eyebrow: "Before you go",
+    title: "Plan the trip",
+    sub: "Ready-made routes, an honest budget, a packing list and everything about money and signal. Counted in your browser and works offline.",
+    sections: { routes: "Routes", budget: "Budget", pack: "Packing", money: "Money and signal" },
+    routesSub: "Three routes we have driven ourselves. Take one whole or cut your own days out of it.",
+    days: "days",
+    day: "Day",
+    drive: "on the road",
+    hours: "h",
+    stayHere: "Sleep here",
+    perPerson: "per person, flights not included",
+    budgetSub: "Work out what the trip will cost. The numbers are real, from our places and roads in 2025.",
+    daysLabel: "How many days",
+    peopleLabel: "How many people",
+    comfortLabel: "How you travel",
+    perDay: "a day per person",
+    totalTrip: "The whole trip",
+    forAll: "for everyone",
+    budgetNote: "Flights not included. From two people up the car is shared, so the trip costs less per head.",
+    packSub: "Tick off what is already in the bag. The ticks are kept in this browser.",
+    packDone: "packed",
+    packReset: "Clear all",
+    moneySub: "The five things guests most often get caught out by.",
+    convert: "Convert into som",
+    amount: "Amount",
+    somOut: "som",
+    emergencyTitle: "If something happens",
+    emergencySub: "These numbers work from any SIM card, with no credit on it.",
+  },
   offline: "No internet. Pages you already opened and your bookings still work.",
 };
 
 const zh: Dict = {
-  nav: { stays: "住宿", guide: "旅行指南", experiences: "体验", bookings: "我的预订", hosts: "房东入驻", search: "搜索", home: "首页" },
+  nav: { stays: "住宿", guide: "旅行指南", experiences: "体验", bookings: "我的预订", hosts: "房东入驻", search: "搜索", home: "首页", trip: "行程" },
   common: {
     perNight: "每人每晚", from: "起", nights: "晚", guests: "人", total: "合计",
     open: "打开", view: "查看", back: "返回", verified: "已核实", verifiedFull: "Konok 已核实",
@@ -582,6 +662,10 @@ const zh: Dict = {
     region: "州",
     wholeCountry: "全国",
     regionTap: "点击一个州",
+    langSearch: "查找语言",
+    langFull: "完整翻译",
+    langMore: "其他语言",
+    langHint: "将打开浏览器翻译：机器翻译，但可读。",
     photos: "照片",
     photosTitle: "照片与作者",
     photosSub: "本站照片来自维基共享资源，采用自由许可协议。下面列出每张照片的作者与许可；点击可打开原始页面。",
@@ -597,6 +681,7 @@ const zh: Dict = {
       { t: "住宿", d: "高山牧场的毡房与乡村民宿：可按地区、炉子、浴室、信号和路况筛选。" },
       { t: "吉尔吉斯斯坦地图", d: "首都、城市、村庄、博物馆、自然景观和我们的住处——附列表与搜索。" },
       { t: "旅行指南", d: "饮食、道路、海拔、天气、货币、常用吉尔吉斯语和急救电话。" },
+      { t: "行程", d: "3 天、7 天、10 天现成路线，预算计算器，行李清单和汇率。" },
       { t: "历史", d: "从岩画与丝绸之路到独立——以及其中至今鲜活的部分。" },
       { t: "长文", d: "关于五指面、布拉纳塔、宋湖等的长篇故事：谁、何时、怎么做。" },
       { t: "体验", d: "擀毡、与主人家一起做五指面、骑马一日、马背叼羊——可随预订一起添加。" },
@@ -754,10 +839,138 @@ const zh: Dict = {
     send: "提交申请", sent: "Рахмат！我们会在两天内联系你。",
     sentNote: "演示：数据并未真正发送",
   },
+  trip: {
+    eyebrow: "出发之前",
+    title: "规划行程",
+    sub: "现成路线、真实预算、行李清单，以及钱和信号的全部要点。全部在浏览器里计算，断网也能用。",
+    sections: { routes: "路线", budget: "预算", pack: "行李", money: "钱与信号" },
+    routesSub: "三条我们亲自走过的路线。可以照搬，也可以从中挑几天。",
+    days: "天",
+    day: "第",
+    drive: "在路上",
+    hours: "小时",
+    stayHere: "这晚住这里",
+    perPerson: "每人，不含机票",
+    budgetSub: "算一算这趟要花多少。数字是真实的，来自我们 2025 年走过的住处和道路。",
+    daysLabel: "几天",
+    peopleLabel: "几个人",
+    comfortLabel: "怎么走",
+    perDay: "每人每天",
+    totalTrip: "整趟行程",
+    forAll: "全部人合计",
+    budgetNote: "不含机票。两人以上车费分摊，人均会更便宜。",
+    packSub: "装好的就打勾。勾选记录保存在本浏览器里。",
+    packDone: "已装",
+    packReset: "全部清空",
+    moneySub: "旅客最常遇到麻烦的五件事。",
+    convert: "换算成索姆",
+    amount: "金额",
+    somOut: "索姆",
+    emergencyTitle: "万一出事",
+    emergencySub: "这些号码任何电话卡都能打，欠费也能打。",
+  },
   offline: "没有网络。已打开过的页面和你的预订仍可查看。",
 };
 
-const DICT: Record<Lang, Dict> = { ru, en, zh };
+
+/**
+ * Кыргызча.
+ *
+ * Переведены все надписи, которые видит гость: навигация, главная,
+ * страница места, бронирование, карта, путеводитель. Там, где перевода
+ * ещё нет, показывается русский — лучше понятный текст, чем пустота.
+ */
+const kyPart = {
+  nav: {
+    home: "Башкы бет", stays: "Жашоо жай", guide: "Жол көрсөткүч", experiences: "Таасирлер",
+    bookings: "Менин брондорум", hosts: "Үй ээлерине", search: "Издөө", trip: "Саякат",
+  },
+  common: {
+    perNight: "адам/түн", from: "баштап", nights: "түн", guests: "конок", total: "Баары",
+    open: "Ачуу", view: "Кароо", back: "Артка", verified: "Текшерилген",
+    verifiedFull: "Конок текшерген", altitude: "м деңиз деңгээлинен", found: "Табылды",
+    reset: "Тазалоо", loading: "Жүктөлүүдө…", som: "сом", hours: "саат",
+    fromBishkek: "Бишкектен", season: "Мезгил", favourite: "Тандалгандарга",
+    favourites: "Тандалгандар", onlyFavourites: "Тандалгандар гана",
+    noFavourites: "Азырынча тандалган жок", share: "Бөлүшүү", copied: "Көчүрүлдү",
+    language: "Тил", demo: "Демо версия", footerNote: "Кыргызстандын үй-бүлөлөрүнүн юрталары жана конок үйлөрү.",
+    forGuests: "Конокторго", forHosts: "Үй ээлерине",
+    mapTitle: "Картада кайда жайгашкан", mapList: "Бардык чекиттер", mapSearch: "Картадан издөө",
+    mapNothing: "Эч нерсе табылган жок", showOnMap: "Картадан көрсөтүү", mapPage: "Карта",
+    sections: "Бөлүмдөр", allStays: "Бардык жайлар", experiencesPage: "Таасирлер",
+    stories: "Аңгемелер", allStories: "Бардык аңгемелер", readMore: "Толугураак",
+    history: "Тарых", culture: "Тирүү маданият", whatToSee: "Кайдан көрүүгө болот",
+    regions: "Облустар", regionsTitle: "Кыргызстандын жети облусу", region: "Облус",
+    wholeCountry: "Бүт өлкө", regionTap: "Облусту басыңыз",
+    langSearch: "Тил издөө", langFull: "Толук которулган", langMore: "Башка тилдер",
+    langHint: "Браузердин котормосу ачылат — машина которот, бирок түшүнүктүү.",
+    photos: "Сүрөттөр", mapListHint: "Жерди басыңыз — карта ошол жакка жылат.",
+  },
+  home: {
+    eyebrow: "Юрталар жана конок үйлөрү · Кыргызстан",
+    heroTitle: "Тянь-Шандын жылдыздары астында юртада түнөө",
+    heroSub: "Жайлоодогу юрталар жана кыргыз айылдарындагы конок үйлөрү. Турмуш жөнүндө чынын айтабыз, үй ээлери тирүү, карта менен төлөм.",
+    where: "Кайда", when: "Келүү", guests: "Конок", find: "Жай табуу", allRegions: "Бардык аймактар",
+    hubTitle: "Эмнеден баштаса болот", hubSub: "Бүт сайт бөлүмдөргө бөлүнгөн — азыр эмне керек, ошону тандаңыз.",
+    howTitle: "Бул кантип иштейт", howSub: "Тандоодон очоктун жанындагы түнгө чейин үч кадам.",
+    staysTitle: "Кайда токтоого болот",
+    staysSub: "Ар бир жай жөнүндө чынын жазганбыз: даараткана кайда, кантип жуунуу керек, байланыш барбы, жөнөкөй унаа жетеби.",
+    importantForMe: "Мен үчүн маанилүү",
+    emptyTitle: "Бул шарттарга ылайык жай азырынча жок",
+    emptySub: "Бир чыпканы алып салып көрүңүз — мисалы «Байланыш бар».",
+    find2: "Табуу",
+  },
+  place: {
+    book: "Брондоо", checkIn: "Келүү", nightsLabel: "Түн", guestsLabel: "Конок",
+    extras: "Кошумчалар", withMeals: "тамак менен", arrival: "Келүү",
+    photoSoon: "Сүрөт жакында",
+  },
+  trip: {
+    eyebrow: "Даярдык",
+    title: "Саякатты пландоо",
+    sub: "Даяр жолдор, чынчыл бюджет, буюмдардын тизмеси жана акча менен байланыш жөнүндө баары. Браузерде эсептелет, интернетсиз иштейт.",
+    sections: { routes: "Жолдор", budget: "Бюджет", pack: "Жыйноо", money: "Акча жана байланыш" },
+    routesSub: "Өзүбүз басып өткөн үч жол. Толук алсаңыз да болот, өз күндөрүңүздү кесип алсаңыз да.",
+    days: "күн",
+    day: "Күн",
+    drive: "жолдо",
+    hours: "с",
+    stayHere: "Ушул жерде түнөө",
+    perPerson: "бир адамга, учак билетсиз",
+    budgetSub: "Саякат канчага турарын эсептеңиз. Сандар чыныгы, 2025-жылдагы жерлерибиз жана жолдорубуз боюнча.",
+    daysLabel: "Канча күн",
+    peopleLabel: "Канча адам",
+    comfortLabel: "Кантип барасыз",
+    perDay: "күнүнө бир адамга",
+    totalTrip: "Бүт саякат",
+    forAll: "баарына",
+    budgetNote: "Учак билетсиз. Эки адамдан баштап машина бөлүнөт — бир адамга арзаныраак чыгат.",
+    packSub: "Салынганын белгилеңиз. Белгилер ушул браузерде сакталат.",
+    packDone: "жыйналды",
+    packReset: "Баарын алуу",
+    moneySub: "Конокторго көбүнчө тоскоол болгон беш нерсе.",
+    convert: "Сомго которуу",
+    amount: "Сумма",
+    somOut: "сом",
+    emergencyTitle: "Бир нерсе болуп калса",
+    emergencySub: "Бул номерлер каалаган сим картадан, эсепте акча жок болсо да иштейт.",
+  }
+};
+
+/** Жооп жок жерде орусча көрсөтөбүз. */
+function mergeDeep<T>(base: T, over: unknown): T {
+  if (over === null || typeof over !== "object" || Array.isArray(over)) return base;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(over as Record<string, unknown>)) {
+    const b = out[k];
+    out[k] = b && typeof b === "object" && !Array.isArray(b) ? mergeDeep(b, v) : v;
+  }
+  return out as T;
+}
+
+const ky: Dict = mergeDeep(ru, kyPart);
+
+const DICT: Record<Lang, Dict> = { ky, ru, en, zh };
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: Dict }>({
   lang: "ru",
@@ -775,7 +988,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     } catch {}
     // Если язык не выбирали — подскажем по языку телефона.
     const nav = navigator.language?.slice(0, 2);
-    const guess: Lang = nav === "zh" ? "zh" : nav === "ru" || nav === "ky" || nav === "kk" || nav === "uz" ? "ru" : "en";
+    const guess: Lang = nav === "ky" ? "ky" : nav === "zh" ? "zh" : nav === "ru" || nav === "kk" || nav === "uz" ? "ru" : "en";
     setLangState(guess);
     document.documentElement.lang = guess;
   }, []);

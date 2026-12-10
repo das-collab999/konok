@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LANGS, useLang } from "@/lib/i18n";
+import { useLang } from "@/lib/i18n";
+import { LangPicker } from "./LangPicker";
 import { Icon, Tunduk, type IconName } from "./ui";
 
 export function Header() {
-  const { lang, setLang, t } = useLang();
+  const { t } = useLang();
   const path = usePathname() ?? "/";
   const nav = "inline-flex h-11 items-center text-[13px] font-medium tracking-[0.04em] text-fg-muted no-underline transition-colors hover:text-fg";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-cream/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-rule bg-cream/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-5 px-5 sm:h-20 sm:px-10">
         <Link href="/" className="flex h-11 items-center gap-2.5 text-fg no-underline">
           <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-accent text-cream sm:h-9 sm:w-9">
@@ -25,6 +26,7 @@ export function Header() {
             { href: "/stays/", label: t.nav.stays },
             { href: "/map/", label: t.common.mapPage },
             { href: "/guide/", label: t.nav.guide },
+            { href: "/trip/", label: t.nav.trip },
             { href: "/history/", label: t.common.history },
             { href: "/stories/", label: t.common.stories },
             { href: "/experiences/", label: t.nav.experiences },
@@ -41,22 +43,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div role="group" aria-label={t.common.language} className="flex items-center rounded-full border border-rule-strong">
-            {LANGS.map((l) => (
-              <button
-                key={l.code}
-                type="button"
-                onClick={() => setLang(l.code)}
-                aria-pressed={lang === l.code}
-                title={l.name}
-                className={`h-10 cursor-pointer whitespace-nowrap rounded-full px-2.5 text-[13px] font-medium transition-colors sm:px-3 ${
-                  lang === l.code ? "bg-ink text-cream" : "text-fg-muted hover:text-fg"
-                }`}
-              >
-                {l.label}
-              </button>
-            ))}
-          </div>
+          <LangPicker />
           <span className="hidden sm:block lg:hidden xl:block">
             <Link href="/stays/" className="pill pill-solid h-11 px-6">{t.nav.search}</Link>
           </span>
@@ -75,25 +62,31 @@ export function TabBar() {
     { href: "/stays/", label: t.nav.stays, icon: "bed", active: path.startsWith("/stays") || path.startsWith("/place") },
     { href: "/map/", label: t.common.mapPage, icon: "pin", active: path.startsWith("/map") },
     { href: "/guide/", label: t.nav.guide, icon: "book", active: path.startsWith("/guide") },
-    { href: "/stories/", label: t.common.stories, icon: "chat", active: path.startsWith("/stories") || path.startsWith("/history") },
+    { href: "/trip/", label: t.nav.trip, icon: "calendar", active: path.startsWith("/trip") },
     { href: "/bookings/", label: t.nav.bookings, icon: "check", active: path.startsWith("/bookings") },
   ];
 
   return (
     <nav
       aria-label={t.common.sections}
-      className="sticky bottom-0 z-50 grid grid-cols-5 border-t border-rule bg-cream/97 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="sticky bottom-0 z-50 grid grid-cols-5 border-t border-rule bg-cream/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
     >
       {items.map((i) => (
         <Link
           key={i.href}
           href={i.href}
-          className={`flex h-16 flex-col items-center justify-center gap-1 px-1 text-center text-[11px] no-underline transition-colors sm:text-[12px] ${
-            i.active ? "text-accent" : "text-fg-muted"
-          }`}
+          className="flex h-[66px] flex-col items-center justify-center gap-1.5 px-1 text-center no-underline"
         >
-          <Icon name={i.icon} size={20} strokeWidth={1.5} />
-          <span className="leading-none">{i.label}</span>
+          <span
+            className={`flex h-9 w-12 items-center justify-center rounded-2xl transition-colors ${
+              i.active ? "bg-accent text-cream shadow-[0_8px_18px_-10px_rgba(142,36,32,.9)]" : "text-fg-muted"
+            }`}
+          >
+            <Icon name={i.icon} size={20} strokeWidth={1.7} />
+          </span>
+          <span className={`text-[11px] leading-none ${i.active ? "font-semibold text-accent" : "text-fg-muted"}`}>
+            {i.label}
+          </span>
         </Link>
       ))}
     </nav>
@@ -122,6 +115,7 @@ export function Footer() {
               <Link href="/stays/" className={link}>{t.nav.stays}</Link>
               <Link href="/map/" className={link}>{t.common.mapPage}</Link>
               <Link href="/guide/" className={link}>{t.nav.guide}</Link>
+              <Link href="/trip/" className={link}>{t.nav.trip}</Link>
               <Link href="/history/" className={link}>{t.common.history}</Link>
             </div>
             <div className="flex flex-col gap-2">
