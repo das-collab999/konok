@@ -230,3 +230,144 @@ body {
   .draw svg { clip-path: none; opacity: 1; }
   .parallax { transform: none; }
 }
+
+/* ── питч-дек ───────────────────────────────────────────────── *
+ * Слайд занимает экран целиком. При печати каждый слайд уходит
+ * на свою страницу — получается PDF без дополнительных программ.
+ */
+.pitch-root { background: var(--color-cream); }
+/* на странице дека сайт прячет свою обвязку — остаётся только слайд */
+body.is-pitch > header,
+body.is-pitch > footer,
+body.is-pitch > nav,
+body.is-pitch > div > header,
+body.is-pitch > div > footer,
+body.is-pitch > div > nav { display: none !important; }
+body.is-pitch { overflow: hidden; }
+.pitch-stage {
+  height: calc(100svh - 72px);
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  padding: 20px 20px 0;
+  overflow: hidden;
+}
+.pitch-slide {
+  width: 100%;
+  max-width: 1120px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  animation: pitch-in .45s cubic-bezier(.2,.7,.3,1) both;
+}
+@keyframes pitch-in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+
+.pitch-body { width: 100%; max-width: 980px; padding: 8px 4px; }
+.pitch-eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--color-accent);
+}
+.pitch-h1 { margin: 10px 0 0; font-size: clamp(38px, 7vw, 84px); line-height: .92; }
+.pitch-h2 { margin: 14px 0 0; font-size: clamp(26px, 4.6vw, 52px); line-height: 1.02; }
+.pitch-h3 { margin: 0 0 6px; font-size: clamp(17px, 2vw, 21px); }
+.pitch-lead { margin: 16px 0 0; font-size: clamp(16px, 2.1vw, 22px); line-height: 1.45; color: var(--color-fg-muted); }
+.pitch-p { margin: 22px 0 0; font-size: clamp(15px, 1.7vw, 19px); line-height: 1.5; color: var(--color-fg-muted); max-width: 62ch; }
+.pitch-warn { color: var(--color-fg-subtle); font-size: clamp(13px, 1.4vw, 15px); }
+.pitch-sources { margin: 18px 0 0; font-size: 12px; color: var(--color-fg-subtle); }
+.pitch-src { color: var(--color-fg-subtle); text-decoration: underline; text-underline-offset: 3px; }
+
+.pitch-grid-3 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-top: 28px; }
+.pitch-grid-4 { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-top: 28px; }
+
+.pitch-stat {
+  background: var(--color-paper); border: 1px solid var(--color-rule);
+  border-radius: 16px; padding: 18px 20px;
+}
+.pitch-stat.is-accent { background: var(--color-accent); border-color: var(--color-accent); }
+.pitch-stat.is-accent .pitch-stat-big, .pitch-stat.is-accent .pitch-stat-label { color: var(--color-cream); }
+.pitch-stat-big {
+  display: block; font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(28px, 4vw, 46px); line-height: 1; letter-spacing: -.02em;
+}
+.pitch-stat-label { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--color-fg-muted); }
+
+.pitch-list { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.pitch-list li {
+  font-size: clamp(15px, 1.7vw, 19px); line-height: 1.45; color: var(--color-fg-muted);
+  border-left: 3px solid var(--color-rule-strong); padding-left: 16px;
+}
+.pitch-list li b { color: var(--color-fg); font-weight: 700; }
+.pitch-list-tight { gap: 9px; margin-top: 16px; }
+.pitch-list-tight li { font-size: clamp(14px, 1.5vw, 17px); }
+
+.pitch-card { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 16px; padding: 18px 20px; }
+.pitch-card-n { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--color-accent); }
+.pitch-card h3 { margin-top: 10px; }
+.pitch-card p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--color-fg-muted); }
+
+/* столбики */
+.pitch-chart { display: flex; align-items: flex-end; gap: clamp(6px, 1.4vw, 18px); height: clamp(170px, 30vh, 260px); margin-top: 30px; }
+.pitch-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+.pitch-bar-val { font-size: clamp(10px, 1.2vw, 13px); font-weight: 600; margin-bottom: 5px; }
+.pitch-bar-track { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.pitch-bar-fill { width: 100%; border-radius: 6px 6px 0 0; animation: pitch-grow .7s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes pitch-grow { from { height: 0 !important } }
+.pitch-bar-year { margin-top: 7px; font-size: clamp(10px, 1.1vw, 13px); color: var(--color-fg-subtle); }
+
+/* расчёт */
+.pitch-calc { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 28px; }
+.pitch-calc > div {
+  flex: 1 1 150px; background: var(--color-paper); border: 1px solid var(--color-rule);
+  border-radius: 14px; padding: 14px 16px;
+}
+.pitch-calc > div > span { display: block; font-family: var(--font-display); font-size: clamp(20px, 2.8vw, 30px); line-height: 1; }
+.pitch-calc > div > p { margin: 7px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--color-fg-muted); }
+.pitch-calc-op { flex: 0 0 auto !important; display: grid; place-items: center; border: 0 !important; background: none !important; font-size: 22px; color: var(--color-fg-subtle); padding: 0 2px !important; }
+.pitch-calc-res { background: var(--color-ink) !important; border-color: var(--color-ink) !important; }
+.pitch-calc-res > span, .pitch-calc-res > p { color: var(--color-cream) !important; }
+
+.pitch-two { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 28px; }
+.pitch-col { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 16px; padding: 18px 20px; }
+.pitch-col-on { background: var(--color-accent-soft); border-color: var(--color-accent); }
+
+/* титул */
+.pitch-cover { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: var(--color-ink); }
+.pitch-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; }
+.pitch-cover-text { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; padding: clamp(20px, 3.4vw, 46px); color: var(--color-cream); }
+.pitch-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22,19,15,.82) 0%, rgba(22,19,15,.25) 45%, rgba(22,19,15,.1) 100%); }
+.pitch-cover-text { z-index: 1; }
+.pitch-cover-text .pitch-h1, .pitch-cover-text .pitch-lead { color: var(--color-cream); }
+.pitch-kg { margin: 16px 0 0; font-family: var(--font-display); font-size: clamp(17px, 2.2vw, 24px); color: var(--color-gold); }
+.pitch-kg span { display: block; margin-top: 4px; font-family: var(--font-sans); font-size: 13px; color: var(--color-on-dark-muted); }
+
+.pitch-end { text-align: center; }
+.pitch-end-motif { margin: 0 auto; color: var(--color-accent); }
+.pitch-end .pitch-lead { margin-left: auto; margin-right: auto; max-width: 48ch; }
+.pitch-url { margin: 24px 0 0; font-family: var(--font-display); font-size: clamp(16px, 2.2vw, 24px); }
+.pitch-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+
+/* панель управления */
+.pitch-bar {
+  position: sticky; bottom: 0; display: flex; align-items: center; justify-content: center;
+  gap: 12px; height: 72px; background: var(--color-cream);
+  border-top: 1px solid var(--color-rule);
+}
+.pitch-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
+  border: 1px solid var(--color-rule-strong); background: var(--color-paper);
+  cursor: pointer; color: var(--color-fg);
+}
+.pitch-btn:disabled { opacity: .35; cursor: default; }
+.pitch-print { width: auto; padding: 0 16px; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.pitch-dots { display: flex; gap: 6px; }
+.pitch-dot { width: 9px; height: 9px; border-radius: 999px; border: 0; background: var(--color-rule-strong); cursor: pointer; padding: 0; }
+.pitch-dot.is-on { background: var(--color-accent); width: 22px; }
+.pitch-num { font-size: 13px; color: var(--color-fg-subtle); min-width: 52px; text-align: center; }
+
+.pitch-print-only { display: none; }
+@media print {
+  .pitch-stage, .pitch-bar { display: none !important; }
+  .pitch-print-only { display: block !important; }
+  .pitch-page { page-break-after: always; height: 185mm; padding: 10mm; }
+  body { background: #fff; }
+}
