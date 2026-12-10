@@ -19,19 +19,20 @@ export type PhotoMeta = {
 
 export const PHOTOS: Record<string, PhotoMeta> = {
   "alaarcha-w": { w: 600, h: 400, widths: [320, 600], author: "Gael Varoquaux", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/66885349@N03/15248931769" },
-  "arslanbob": { w: 600, h: 450, widths: [320, 600], author: "surrealpenguin", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/85254122@N00/4427086501" },
+  "arslanbob": { w: 1200, h: 900, widths: [640, 1200], author: "Phopsiri Pianphatikul", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/KCp4W1qvztc" },
   "arslanbob-w": { w: 600, h: 400, widths: [320, 600], author: "surrealpenguin", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/85254122@N00/4427088233" },
   "beshbarmak-w": { w: 600, h: 400, widths: [320, 600], author: "upyernoz", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/48600082269@N01/5605950413" },
   "bishkek-w": { w: 600, h: 400, widths: [320, 600], author: "Francisco Anzola", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/10345599@N03/48892076451" },
   "burana-w": { w: 600, h: 400, widths: [320, 600], author: "Ninara", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/37583176@N00/30791687288" },
-  "chonkemin": { w: 600, h: 450, widths: [320, 600], author: "yenieksen", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/127544265@N05/15172389992" },
+  "chonkemin": { w: 1200, h: 900, widths: [640, 1200], author: "Vladimir Ivanov", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/xT2N4z9VcsQ" },
   "felt-rugs-w": { w: 600, h: 400, widths: [320, 600], author: "kalpaktravel", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/147403441@N04/48215539647" },
-  "hero": { w: 600, h: 750, widths: [320, 600], author: "Ninara", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/37583176@N00/30709627198" },
-  "issykkul-south": { w: 600, h: 450, widths: [320, 600], author: "zhaffsky", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/94636189@N00/495122092" },
-  "issykkul-w": { w: 600, h: 400, widths: [320, 600], author: "Ninara", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/37583176@N00/43713946455" },
+  "hero": { w: 1200, h: 1500, widths: [640, 1200], author: "Nizar F", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/O9idohz-1JE" },
+  "issykkul-south": { w: 1200, h: 900, widths: [640, 1200], author: "Sammy Wong", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/6gxH7PM7-QM" },
+  "issykkul-w": { w: 1200, h: 800, widths: [640, 1200], author: "Mike Dudin", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/2QOzZDO_1oo" },
+  "jailoo-w": { w: 1200, h: 800, widths: [640, 1200], author: "Amir Asake", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/1y6xSXuiVHU" },
   "jetyoguz-horses-w": { w: 600, h: 400, widths: [320, 600], author: "MrHicks46", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/14868775@N07/9281673341" },
   "jetyoguz-w": { w: 600, h: 400, widths: [320, 600], author: "Alex Nesher", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/61460802@N03/6082398395" },
-  "jetyoguz-yurt": { w: 600, h: 450, widths: [320, 600], author: "Prof. Mortel", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/43714545@N06/53182869304" },
+  "jetyoguz-yurt": { w: 1200, h: 900, widths: [640, 1200], author: "Isakov Eldiiar", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/rcKwFrhhkiU" },
   "karakol": { w: 600, h: 450, widths: [320, 600], author: "Dan Lundberg", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/9508280@N07/16070753670" },
   "karakol-cathedral-w": { w: 600, h: 400, widths: [320, 600], author: "Dan Lundberg", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/9508280@N07/15638220853" },
   "kumys-w": { w: 600, h: 400, widths: [320, 600], author: "Ninara", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/37583176@N00/43861331234" },
@@ -40,10 +41,11 @@ export const PHOTOS: Record<string, PhotoMeta> = {
   "museum-w": { w: 600, h: 400, widths: [320, 600], author: "alexjbutler", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/126089590@N02/14954786367" },
   "petroglyph-w": { w: 600, h: 400, widths: [320, 600], author: "Mr. Theklan", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/99843959@N00/19746549634" },
   "shyrdak-w": { w: 600, h: 400, widths: [320, 600], author: "surrealpenguin", license: "CC BY-SA 2.0", source: "Openverse", page: "https://www.flickr.com/photos/85254122@N00/4427854878" },
-  "sonkul": { w: 600, h: 450, widths: [320, 600], author: "Ninara", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/37583176@N00/43670184405" },
+  "sonkul": { w: 1200, h: 900, widths: [640, 1200], author: "sayan Nath", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/9cour2VEtdk" },
   "sonkul-night-w": { w: 1200, h: 800, widths: [640, 1200], author: "Benjamin Goetzinger", license: "CC BY-SA 4.0", source: "Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File%3AMilky_way%2C_Lake_Son_Kol%2C_Kyrgyzstan.jpg" },
-  "sonkul-w": { w: 600, h: 400, widths: [320, 600], author: "Ninara", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/37583176@N00/44580008121" },
+  "sonkul-w": { w: 1200, h: 800, widths: [640, 1200], author: "Thomas Evans", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/8L34p-UbFoc" },
   "sulaiman-w": { w: 600, h: 400, widths: [320, 600], author: "xiquinhosilva", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/7138083@N04/54509639686" },
+  "sunset-w": { w: 1200, h: 800, widths: [640, 1200], author: "Rinat T", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/L8LxYIqoXRA" },
   "tashrabat": { w: 600, h: 450, widths: [320, 600], author: "Gusjer", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/20244534@N00/4356418217" },
   "tashrabat-family-w": { w: 640, h: 427, widths: [640], author: "George6996", license: "CC BY-SA 4.0", source: "Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File%3AKyrgyz_rural_family_at_Tash_Rabat_Caravanserai%2C_TianShan_Mountains.jpg" },
   "tashrabat-w": { w: 600, h: 400, widths: [320, 600], author: "Gusjer", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/20244534@N00/4357166300" },
@@ -90,7 +92,7 @@ export const CUSTOM_PHOTO: Record<string, string> = {
   yurt: "tashrabat-family-w",
   felt: "felt-rugs-w",
   table: "yurt-inside-w",
-  kokboru: "jetyoguz-horses-w",
+  kokboru: "jailoo-w",
 };
 
 /** Снимок для эпохи на ленте времени. */
@@ -98,11 +100,11 @@ export const ERA_PHOTO: Record<string, string> = {
   petro: "petroglyph-w",
   silk: "tashrabat-w",
   karakhanid: "burana-w",
-  nomad: "jetyoguz-horses-w",
+  nomad: "jailoo-w",
   russia: "karakol-cathedral-w",
   soviet: "bishkek-w",
   today: "museum-w",
 };
 
 /** Снимок для впечатления (порядок как в t.home.experiences). */
-export const EXPERIENCE_PHOTO: string[] = ["shyrdak-w", "beshbarmak-w", "jetyoguz-horses-w", ""];
+export const EXPERIENCE_PHOTO: string[] = ["shyrdak-w", "beshbarmak-w", "jetyoguz-horses-w", "sunset-w"];
