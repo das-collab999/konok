@@ -13,20 +13,17 @@ import { useAuth } from "@/lib/auth";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-/** Плитка раздела «Путешествие»: иконка из набора нижней панели и название. */
-function TravelTile({ href, label, icon, on, onClick }: { href: string; label: string; icon: string; on: boolean; onClick?: () => void }) {
+/** Кнопка «Путешествие» в меню: ведёт на отдельный экран с четырьмя разделами. */
+function TravelButton({ label, on, onClick }: { label: string; on: boolean; onClick?: () => void }) {
   return (
     <Link
-      href={href}
+      href="/travel/"
       onClick={onClick}
-      className={`flex items-center gap-3 rounded-[14px] px-3.5 py-3 text-[15px] font-semibold no-underline transition-colors ${on ? "bg-[#C8102E] text-white" : "bg-cream text-fg hover:bg-cream-2"}`}
+      className={`mb-2 flex items-center gap-3 rounded-[16px] px-4 py-3.5 text-[16px] font-bold no-underline ${on ? "bg-[#9B0C24] text-white" : "bg-[#C8102E] text-white"}`}
     >
-      <span
-        aria-hidden="true"
-        className={`block h-[22px] w-[22px] flex-none ${on ? "bg-[#F9C80E]" : "bg-[#C8102E]"}`}
-        style={{ WebkitMask: `url(${BASE}/icons/tab-${icon}.png) center/contain no-repeat`, mask: `url(${BASE}/icons/tab-${icon}.png) center/contain no-repeat` }}
-      />
-      {label}
+      <span aria-hidden="true" className="block h-[24px] w-[24px] flex-none bg-[#F9C80E]" style={{ WebkitMask: `url(${BASE}/icons/tab-trip.png) center/contain no-repeat`, mask: `url(${BASE}/icons/tab-trip.png) center/contain no-repeat` }} />
+      <span className="flex-1">{label}</span>
+      <Icon name="arrow" size={16} strokeWidth={2} className="text-[#F9C80E]" />
     </Link>
   );
 }
@@ -73,7 +70,6 @@ export function Header() {
     { href: "/hosts/", label: t.nav.hosts },
     { href: "/about/", label: aboutLabel },
   ];
-  const [drop, setDrop] = useState(false);
   const saved = PLACES.filter((p) => fav.has(p.slug));
 
   return (
@@ -89,25 +85,7 @@ export function Header() {
         </Link>
 
         <nav aria-label={t.common.sections} className="hidden items-center gap-5 whitespace-nowrap min-[1360px]:flex">
-          <div className="relative" onMouseLeave={() => setDrop(false)}>
-            <button
-              type="button"
-              onClick={() => setDrop((v) => !v)}
-              onMouseEnter={() => setDrop(true)}
-              aria-expanded={drop}
-              className={`${nav} cursor-pointer gap-1.5 border-0 bg-transparent p-0 ${travelOn ? "!text-teal" : ""}`}
-            >
-              {travelLabel}
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true" className={`transition-transform ${drop ? "rotate-180" : ""}`}><path d="M6 9l6 6 6-6" /></svg>
-            </button>
-            {drop && (
-              <div className="absolute left-1/2 top-full z-10 w-[420px] -translate-x-1/2 pt-2">
-                <div className="grid grid-cols-2 gap-2 rounded-[18px] border border-rule bg-paper p-2.5 shadow-[0_18px_44px_rgba(94,10,18,.14)]">
-                  {travel.map((i) => <TravelTile key={i.href} {...i} on={path.startsWith(i.href)} onClick={() => setDrop(false)} />)}
-                </div>
-              </div>
-            )}
-          </div>
+          <Link href="/travel/" className={`${nav} ${travelOn ? "!text-teal" : ""}`} aria-current={travelOn ? "page" : undefined}>{travelLabel}</Link>
           {links.map((i) => {
             const on = path === i.href || (i.href !== "/" && path.startsWith(i.href));
             return (
@@ -154,10 +132,7 @@ export function Header() {
       {/* меню на телефоне, как в NOMAD: выпадает под шапкой */}
       {menu && (
         <nav className="absolute inset-x-0 top-full flex max-h-[calc(100vh-64px)] flex-col gap-1 overflow-y-auto border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(94,10,18,.1)] min-[1360px]:hidden">
-          <Link href="/travel/" className="flex h-10 items-center px-3 text-[13px] font-bold uppercase tracking-[0.1em] text-teal no-underline">{travelLabel}</Link>
-          <div className="mb-2 grid grid-cols-2 gap-2">
-            {travel.map((i) => <TravelTile key={i.href} {...i} on={path.startsWith(i.href)} onClick={() => setMenu(false)} />)}
-          </div>
+          <TravelButton label={travelLabel} on={travelOn} onClick={() => setMenu(false)} />
           {links.map((i) => (
             <Link key={i.href} href={i.href} className="flex h-11 items-center justify-between rounded-[10px] px-3 text-[15.5px] font-semibold text-fg no-underline hover:bg-cream">
               {i.label}
@@ -213,12 +188,13 @@ export function TabBar() {
   const { t } = useLang();
   const path = usePathname() ?? "/";
 
+  const { lang } = useLang();
+  const en = lang === "en" || lang === "zh";
   const items: { href: string; label: string; icon: string; active: boolean }[] = [
-    { href: "/stays/", label: t.nav.stays, icon: "bed", active: path.startsWith("/stays") || path.startsWith("/place") },
-    { href: "/map/", label: t.common.mapPage, icon: "map", active: path.startsWith("/map") },
-    { href: "/guide/", label: t.nav.guide, icon: "guide", active: path.startsWith("/guide") },
-    { href: "/trip/", label: t.nav.trip, icon: "trip", active: path.startsWith("/trip") },
+    { href: "/", label: lang === "zh" ? "首页" : en ? "Home" : "Главная", icon: "home", active: path === "/" },
+    { href: "/travel/", label: lang === "zh" ? "旅行" : en ? "Travel" : "Путешествие", icon: "trip", active: ["/travel", "/stays", "/place", "/map", "/guide", "/trip"].some((x) => path.startsWith(x)) },
     { href: "/bookings/", label: t.nav.bookings, icon: "bookings", active: path.startsWith("/bookings") },
+    { href: "/account/", label: lang === "zh" ? "账户" : en ? "Account" : "Кабинет", icon: "user", active: path.startsWith("/account") || path.startsWith("/login") },
   ];
 
   return (
@@ -226,7 +202,7 @@ export function TabBar() {
       aria-label={t.common.sections}
       className="sticky bottom-0 z-50 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2 lg:hidden"
     >
-      <div className="grid grid-cols-5 rounded-[22px] border border-[rgba(249,200,14,.22)] bg-[#C8102E]/[.96] p-1.5 shadow-[0_12px_32px_rgba(110,8,24,.35)] backdrop-blur-xl">
+      <div className="grid grid-cols-4 rounded-[22px] border border-[rgba(249,200,14,.22)] bg-[#C8102E]/[.96] p-1.5 shadow-[0_12px_32px_rgba(110,8,24,.35)] backdrop-blur-xl">
         {items.map((i) => (
           <Link
             key={i.href}

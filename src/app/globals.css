@@ -492,3 +492,7 @@ body.is-pitch { overflow: hidden; }
 .goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
 body { top: 0 !important; }
 .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+/* iPhone рисует поле даты шире контейнера — держим его в границах */
+input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; display: block; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
