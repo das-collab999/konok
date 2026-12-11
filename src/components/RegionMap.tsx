@@ -136,7 +136,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
     <section>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr]">
         {/* сцена: тёмная, как 3D-карта NOMAD */}
-        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(246,196,83,.18)] bg-[radial-gradient(circle_at_50%_45%,rgba(176,20,31,.22),rgba(4,16,15,.9))] shadow-[0_24px_60px_rgba(46,5,10,.24)]">
+        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(246,196,83,.18)] bg-[radial-gradient(circle_at_50%_45%,#2A201E,#120D0C)] shadow-[0_24px_60px_rgba(20,16,15,.28)]">
           <svg
             viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
             className="block h-auto w-full select-none lg:h-full"
@@ -151,7 +151,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                   key={r.id}
                   d={r.d}
                   fill={r.color}
-                  stroke="#3A060B"
+                  stroke="#14100F"
                   strokeWidth={1.6 / kNow}
                   strokeLinejoin="round"
                   className={open ? "" : "cursor-pointer"}
@@ -181,7 +181,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                 fontSize={15}
                 fontWeight={700}
                 fill="#FFFFFF"
-                stroke="rgba(58,6,11,.65)"
+                stroke="rgba(20,16,15,.7)"
                 strokeWidth={3}
                 style={{ pointerEvents: "none", paintOrder: "stroke" }}
               >
@@ -202,7 +202,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                       fontSize={11 / k}
                       fontWeight={700}
                       fill="#FFFFFF"
-                      stroke="rgba(58,6,11,.8)"
+                      stroke="rgba(20,16,15,.85)"
                       strokeWidth={3 / k}
                       style={{ paintOrder: "stroke" }}
                     >
@@ -227,7 +227,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
             <button
               type="button"
               onClick={() => open_(null)}
-              className="absolute left-3 top-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[rgba(58,6,11,.75)] px-4 text-[13px] font-semibold text-white backdrop-blur sm:left-4 sm:top-4"
+              className="absolute left-3 top-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[rgba(20,16,15,.8)] px-4 text-[13px] font-semibold text-white backdrop-blur sm:left-4 sm:top-4"
             >
               <Icon name="back" size={15} strokeWidth={1.9} />
               {t.common.wholeCountry}
@@ -235,63 +235,75 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
           )}
 
           {!open && (
-            <p className="pointer-events-none absolute bottom-3 left-4 m-0 rounded-full border border-white/10 bg-[rgba(58,6,11,.75)] px-3 py-1.5 text-[12px] text-white/75">
+            <p className="pointer-events-none absolute bottom-3 left-4 m-0 rounded-full border border-white/10 bg-[rgba(20,16,15,.8)] px-3 py-1.5 text-[12px] text-white/75">
               {t.common.regionTap}
             </p>
           )}
         </div>
 
-        {/* панель области, как «инспектор» NOMAD */}
-        <div className="flex min-w-0 flex-col justify-between rounded-[24px] border border-white/[.14] bg-[linear-gradient(145deg,#5E0A12,#7A0D18)] p-6 text-white shadow-[0_24px_60px_rgba(46,5,10,.24)] sm:p-[26px]">
+        {/* панель области: одинаковые отступы между всеми блоками */}
+        <div className="flex min-w-0 flex-col gap-5 rounded-[24px] border border-[rgba(246,196,83,.18)] bg-[linear-gradient(160deg,#241B19,#14100F)] p-6 text-white shadow-[0_24px_60px_rgba(20,16,15,.28)] sm:p-7">
           {region ? (
-            <div>
-              <span className="eyebrow eyebrow-light flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full" style={{ background: region.color }} />
-                {t.common.region}
-              </span>
-              <h3 className="display m-0 mt-2 text-[29px] leading-[1.1] text-white">{pick(region.name, lang)}</h3>
-              <p className="m-0 mt-2.5 text-[14.5px] leading-relaxed text-white/80">{pick(region.lead, lang)}</p>
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
-                <div className="rounded-[10px] border border-white/10 bg-[rgba(58,6,11,.62)] p-3">
-                  <small className="block text-[12px] text-white/65">{t.nav.stays}</small>
-                  <strong className="text-[19px]">{inRegion.stays.length}</strong>
+            <>
+              <div className="flex flex-col gap-2">
+                <span className="eyebrow eyebrow-light flex items-center gap-2">
+                  <span className="h-3 w-3 rounded-full" style={{ background: region.color }} />
+                  {t.common.region}
+                </span>
+                <h3 className="display m-0 text-[28px] leading-[1.1] text-white">{pick(region.name, lang)}</h3>
+                <p className="m-0 text-[15px] leading-relaxed text-white/75">{pick(region.lead, lang)}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-[14px] border border-white/10 bg-white/[.05] px-4 py-3">
+                  <small className="block text-[12.5px] text-white/60">{t.nav.stays}</small>
+                  <strong className="mt-0.5 block text-[22px] leading-tight">{inRegion.stays.length}</strong>
                 </div>
-                <div className="rounded-[10px] border border-white/10 bg-[rgba(58,6,11,.62)] p-3">
-                  <small className="block text-[12px] text-white/65">{t.common.mapPage}</small>
-                  <strong className="text-[19px] text-gold">{inRegion.poi.length}</strong>
+                <div className="rounded-[14px] border border-white/10 bg-white/[.05] px-4 py-3">
+                  <small className="block text-[12.5px] text-white/60">{t.common.mapPage}</small>
+                  <strong className="mt-0.5 block text-[22px] leading-tight text-gold">{inRegion.poi.length}</strong>
                 </div>
               </div>
-              <p className="m-0 mt-4 border-y border-white/[.12] py-3 text-[13.5px] text-white/75">
-                <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: region.color }} />
+              <p className="m-0 flex items-start gap-2.5 rounded-[14px] bg-white/[.04] px-4 py-3 text-[14px] leading-snug text-white/80">
+                <span className="mt-[5px] h-2.5 w-2.5 flex-none rounded-full" style={{ background: region.color }} />
                 {pick(WHY[region.id] ?? { ru: "", en: "", zh: "" }, lang)}
               </p>
-              <ul className="m-0 mt-4 grid list-none gap-2 p-0">
-                {inRegion.stays.slice(0, 3).map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/place/${p.slug}/`} className="flex items-center justify-between gap-3 rounded-[10px] bg-white/[.06] px-3 py-2.5 text-[14px] font-semibold text-white no-underline hover:bg-white/[.12]">
-                      <span className="min-w-0 truncate">{pick(p.title, lang)}</span>
-                      <span className="flex-none text-gold">${p.pricePerPersonUsd}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+              {inRegion.stays.length > 0 && (
+                <ul className="m-0 grid min-w-0 list-none grid-cols-1 gap-2 p-0">
+                  {inRegion.stays.slice(0, 3).map((p) => (
+                    <li key={p.slug} className="min-w-0">
+                      <Link href={`/place/${p.slug}/`} className="flex items-center justify-between gap-3 rounded-[14px] border border-white/[.08] bg-white/[.04] px-4 py-3 text-[14px] font-semibold text-white no-underline hover:border-[rgba(246,196,83,.4)]">
+                        <span className="min-w-0 truncate">{pick(p.title, lang)}</span>
+                        <span className="flex-none text-gold">${p.pricePerPersonUsd}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           ) : (
-            <div>
-              <span className="eyebrow eyebrow-light">{t.common.regions}</span>
-              <h3 className="display m-0 mt-2 text-[29px] leading-[1.1] text-white">{t.common.regionTap}</h3>
-              <ul className="m-0 mt-4 grid list-none gap-1.5 p-0">
+            <>
+              <div className="flex flex-col gap-2">
+                <span className="eyebrow eyebrow-light">{t.common.regions}</span>
+                <h3 className="display m-0 text-[26px] leading-[1.15] text-white">{t.common.regionTap}</h3>
+              </div>
+              <ul className="m-0 grid min-w-0 list-none grid-cols-1 gap-1 p-0">
                 {REGION_SHAPES.map((r) => (
-                  <li key={r.id} className="flex items-center gap-2.5 text-[13.5px] text-white/80">
-                    <span className="h-3 w-3 flex-none rounded-[4px]" style={{ background: r.color }} />
-                    <strong className="text-white">{pick(r.name, lang)}</strong>
-                    <span className="min-w-0 truncate text-white/60">— {pick(WHY[r.id], lang)}</span>
+                  <li key={r.id} className="min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => open_(r.id)}
+                      className="flex w-full cursor-pointer items-center gap-3 rounded-[12px] border-0 bg-transparent px-3 py-2.5 text-left text-[14px] text-white/75 hover:bg-white/[.06]"
+                    >
+                      <span className="h-3 w-3 flex-none rounded-full" style={{ background: r.color }} />
+                      <strong className="w-[104px] flex-none font-semibold text-white">{pick(r.name, lang)}</strong>
+                      <span className="min-w-0 truncate">{pick(WHY[r.id], lang)}</span>
+                    </button>
                   </li>
                 ))}
               </ul>
-            </div>
+            </>
           )}
-          <div className="mt-5 flex flex-wrap gap-2.5">
+          <div className="mt-auto flex flex-wrap gap-3">
             {region ? (
               <>
                 <Link href="/stays/" className="pill pill-accent h-11 px-5 text-[14px]">{t.common.allStays}</Link>
@@ -304,24 +316,28 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
         </div>
       </div>
 
-      {/* быстрые кнопки областей */}
-      <ul className="-mx-5 m-0 mt-4 flex list-none gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+      {/* быстрые кнопки областей: карточки с цветом области и числом мест */}
+      <ul className="-mx-5 m-0 mt-5 flex list-none gap-2.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-7">
         {REGION_SHAPES.map((r) => {
           const n = statsOf(r.id);
           const on = open === r.id;
           return (
-            <li key={r.id} className="flex-none">
+            <li key={r.id} className="flex-none sm:flex-auto">
               <button
                 type="button"
                 onClick={() => open_(on ? null : r.id)}
                 aria-pressed={on}
-                className={`flex h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[13.5px] font-semibold transition-colors ${
-                  on ? "border-accent bg-accent text-white" : "border-[rgba(127,140,137,.35)] bg-[rgba(127,140,137,.08)] hover:border-mint"
+                className={`relative flex h-[60px] w-[150px] cursor-pointer items-center gap-3 overflow-hidden rounded-[16px] border pl-4 pr-3 text-left transition-colors sm:w-full ${
+                  on
+                    ? "border-[#F2B01E] bg-[#F2B01E] text-[#14100F]"
+                    : "border-[rgba(127,110,100,.28)] bg-paper text-fg hover:border-[#F2B01E]"
                 }`}
               >
-                <span className="h-3 w-3 flex-none rounded-full" style={{ background: r.color }} />
-                {pick(r.name, lang)}
-                <span className="opacity-60">{n.poi + n.stays}</span>
+                <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: r.color }} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[14px] font-semibold leading-tight">{pick(r.name, lang)}</span>
+                  <span className={`block text-[12px] leading-tight ${on ? "text-[#14100F]/70" : "text-fg-subtle"}`}>{n.stays + n.poi} {t.common.pointsShort}</span>
+                </span>
               </button>
             </li>
           );

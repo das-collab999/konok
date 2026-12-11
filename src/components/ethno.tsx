@@ -422,3 +422,15 @@ export function EthnoBand({ id, className = "" }: { id: string; className?: stri
     </div>
   );
 }
+
+/** Логотип Конока: золотая розетка ала-кийиза на чёрном. */
+export function KonokLogo({ id, size = 38, spin = false, className = "" }: { id: string; size?: number; spin?: boolean; className?: string }) {
+  return (
+    <span
+      className={`flex flex-none items-center justify-center rounded-[11px] bg-[#14100F] ring-1 ring-[rgba(246,196,83,.35)] ${className}`}
+      style={{ width: size, height: size }}
+    >
+      <Medallion id={id} size={Math.round(size * 0.8)} color="#F6C453" className={spin ? "spin-slow" : ""} />
+    </span>
+  );
+}

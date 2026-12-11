@@ -7,7 +7,8 @@ import { PLACES } from "@/data/places";
 import { useFavourites } from "@/lib/favourites";
 import { pick, useLang } from "@/lib/i18n";
 import { LangPicker } from "./LangPicker";
-import { Icon, Tunduk, type IconName } from "./ui";
+import { Icon, type IconName } from "./ui";
+import { KonokLogo } from "./ethno";
 
 export function Header() {
   const { lang, t } = useLang();
@@ -48,9 +49,7 @@ export function Header() {
     <header className={`sticky top-0 z-50 border-b border-rule/70 backdrop-blur-[14px] transition-shadow ${scrolled ? "bg-cream/[.97] shadow-[0_4px_16px_rgba(94,10,18,.06)]" : "bg-cream/[.88]"}`}>
       <div className="relative mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-5 px-5 sm:h-[76px] sm:px-10">
         <Link href="/" className="flex h-11 flex-none items-center gap-2.5 text-fg no-underline">
-          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[11px] bg-[linear-gradient(135deg,var(--color-ink),var(--color-teal))] text-white sm:h-[38px] sm:w-[38px]">
-            <Tunduk size={20} strokeWidth={1.6} />
-          </span>
+          <KonokLogo id="logo-head" size={40} />
           <span className="flex flex-col leading-[1.05]">
             <strong className="text-[16px] font-bold uppercase tracking-[0.06em] text-ink">Конок</strong>
             <small className="text-[11.5px] font-semibold text-fg-muted">Кыргызстан</small>
@@ -159,26 +158,27 @@ export function TabBar() {
   return (
     <nav
       aria-label={t.common.sections}
-      className="sticky bottom-0 z-50 grid grid-cols-5 border-t border-rule bg-cream/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+      className="sticky bottom-0 z-50 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2 lg:hidden"
     >
-      {items.map((i) => (
-        <Link
-          key={i.href}
-          href={i.href}
-          className="flex h-[66px] flex-col items-center justify-center gap-1.5 px-1 text-center no-underline"
-        >
-          <span
-            className={`flex h-9 w-12 items-center justify-center rounded-2xl transition-colors ${
-              i.active ? "bg-ink text-white" : "text-fg-muted"
+      <div className="grid grid-cols-5 rounded-[22px] border border-[rgba(246,196,83,.22)] bg-[#14100F]/[.96] p-1.5 shadow-[0_12px_32px_rgba(20,16,15,.35)] backdrop-blur-xl">
+        {items.map((i) => (
+          <Link
+            key={i.href}
+            href={i.href}
+            aria-current={i.active ? "page" : undefined}
+            className={`flex h-[58px] flex-col items-center justify-center gap-1 rounded-[16px] px-1 text-center no-underline transition-colors ${
+              i.active ? "bg-[rgba(246,196,83,.14)]" : "hover:bg-white/[.05]"
             }`}
           >
-            <Icon name={i.icon} size={20} strokeWidth={1.7} />
-          </span>
-          <span className={`text-[11px] leading-none ${i.active ? "font-semibold text-ink" : "text-fg-muted"}`}>
-            {i.label}
-          </span>
-        </Link>
-      ))}
+            <span className={i.active ? "text-gold" : "text-white/70"}>
+              <Icon name={i.icon} size={21} strokeWidth={1.7} />
+            </span>
+            <span className={`text-[10px] leading-none tracking-[-0.01em] ${i.active ? "font-semibold text-gold" : "text-white/70"}`}>
+              {i.label}
+            </span>
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }
@@ -193,9 +193,7 @@ export function Footer() {
         <div className="grid gap-8 border-b border-white/[.12] pb-9 md:grid-cols-[1.5fr_2fr]">
           <div className="max-w-[340px]">
             <div className="flex items-center gap-3 text-on-dark">
-              <span className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-[11px] bg-[linear-gradient(135deg,var(--color-ink),var(--color-teal))] text-white">
-                <Tunduk size={20} strokeWidth={1.6} />
-              </span>
+              <KonokLogo id="logo-foot" size={40} />
               <span className="flex flex-col leading-[1.05]">
                 <strong className="text-[16px] font-bold uppercase tracking-[0.06em] text-white">Конок</strong>
                 <small className="text-[11.5px] font-semibold text-on-dark-muted">Кыргызстан</small>

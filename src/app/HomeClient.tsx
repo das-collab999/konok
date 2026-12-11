@@ -6,12 +6,11 @@ import { REGIONS, type Place, type Region } from "@/data/places";
 import { pick, useLang } from "@/lib/i18n";
 import { PlaceCard } from "@/components/PlaceCard";
 import { HeroArt, Icon, type IconName } from "@/components/ui";
-import { Reveal, RevealItem } from "@/components/motion";
+import { DrawIn, Reveal, RevealItem } from "@/components/motion";
 import { RegionMap } from "@/components/RegionMap";
-import { HeroMesh } from "@/components/HeroMesh";
 import { Reviews } from "@/components/Reviews";
 import { REVIEWS } from "@/data/reviews";
-import { EthnoBand, Medallion, Motif, TermeBand } from "@/components/ethno";
+import { EthnoBand, MOTIFS, Medallion, Motif, TermeBand, type MotifName } from "@/components/ethno";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Photo, hasPhoto } from "@/components/Photo";
 import { STORIES } from "@/data/stories";
@@ -32,6 +31,7 @@ const FEATURES: { key: Feature; icon: IconName; test: (p: Place) => boolean; lab
   { key: "car", icon: "car", test: (p) => p.carAccess === "car", label: { ru: "Обычная машина", en: "Ordinary car", zh: "轿车可达" } },
 ];
 
+const MOTIF_ORDER: MotifName[] = ["kochkor", "bugu", "itkuyruk", "kyial", "gul", "tumar"];
 const WRAP = "mx-auto w-full max-w-[1220px] px-5 sm:px-10";
 const SECTION = "py-14 sm:py-[84px]";
 
@@ -100,9 +100,8 @@ export function HomeClient({ places }: { places: Place[] }) {
           ) : (
             <HeroArt className="hero-zoom block h-full w-full object-cover" />
           )}
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(58,6,11,.5)_0%,rgba(58,6,11,.62)_55%,rgba(58,6,11,.92)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.18)_0%,rgba(0,0,0,.22)_45%,rgba(0,0,0,.72)_100%)]" />
         </div>
-        <HeroMesh className="z-[1] opacity-70 mix-blend-screen" />
         <Medallion id="hero-med" size={620} color="#F6C453" className="spin-slow pointer-events-none absolute -right-[200px] -top-[160px] z-[1] opacity-[0.10]" />
 
         <div className={`${WRAP} relative z-[2]`}>
@@ -370,6 +369,23 @@ export function HomeClient({ places }: { places: Place[] }) {
             <Link href="/stories/" className="pill pill-solid">{t.common.allStories}</Link>
             <Link href="/history/" className="pill pill-ghost">{t.common.history}</Link>
           </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ Узоры */}
+      <section className={`${SECTION} relative overflow-hidden border-y border-rule bg-cream-2`}>
+        <Medallion id="motif-watermark" size={520} color="#B0141F" className="spin-slow pointer-events-none absolute -right-[160px] top-[40px] opacity-[0.05]" />
+        <div className={`${WRAP} relative`}>
+          <SectionHead eyebrow={t.home.motifsEyebrow} title={t.home.motifsTitle} lead={t.home.motifsSub} />
+          <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
+            {MOTIF_ORDER.map((name, i) => (
+              <RevealItem key={name} delay={i * 80} className="surface flex flex-col items-center p-5 text-center">
+                <DrawIn duration={1600}><Motif name={name} size={96} className="mx-auto h-auto w-[72px] text-ink sm:w-[96px]" /></DrawIn>
+                <h3 className="display m-0 mt-4 text-[16px] text-ink-2">{MOTIFS[name].label}</h3>
+                <p className="m-0 mt-2 text-[13.5px] leading-relaxed text-fg-muted">{pick(MOTIFS[name].meaning, lang)}</p>
+              </RevealItem>
+            ))}
+          </ul>
         </div>
       </section>
 
