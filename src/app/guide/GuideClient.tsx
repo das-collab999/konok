@@ -6,7 +6,7 @@ import { pick, useLang } from "@/lib/i18n";
 import { Icon } from "@/components/ui";
 import Link from "next/link";
 import { PhotoSlot } from "@/components/PhotoSlot";
-import { MEAL_PHOTO } from "@/data/photos";
+import { MEAL_PHOTO, TRANSPORT_PHOTO } from "@/data/photos";
 import { storyForMeal } from "@/data/stories";
 import { Medallion } from "@/components/ethno";
 import { DrawIn, RevealItem } from "@/components/motion";
@@ -117,8 +117,12 @@ export function GuideClient() {
 
             <ul className="m-0 mt-12 flex list-none flex-col p-0">
               {TRANSPORT.map((tr, i) => (
-                <RevealItem key={tr.title.ru} delay={i * 70} className="surface mb-3 grid grid-cols-1 gap-x-6 gap-y-3 p-5 sm:grid-cols-[56px_1fr_auto]">
-                  <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name={tr.title.ru === "Верхом" ? "horse" : tr.title.ru === "Маршрутка" ? "jeep" : "car"} size={24} strokeWidth={1.6} /></span>
+                <RevealItem key={tr.title.ru} delay={i * 70} className={`surface mb-3 grid grid-cols-1 gap-x-6 gap-y-3 p-5 ${TRANSPORT_PHOTO[tr.title.ru] ? "sm:grid-cols-[180px_1fr_auto]" : "sm:grid-cols-[56px_1fr_auto]"}`}>
+                  {TRANSPORT_PHOTO[tr.title.ru] ? (
+                    <PhotoSlot name={TRANSPORT_PHOTO[tr.title.ru]} alt={pick(tr.title, lang)} sizes="(max-width: 640px) 92vw, 180px" className="aspect-[3/2] w-full overflow-hidden rounded-xl sm:w-[180px]" />
+                  ) : (
+                    <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name={tr.title.ru === "Верхом" ? "horse" : tr.title.ru === "Маршрутка" ? "jeep" : "car"} size={24} strokeWidth={1.6} /></span>
+                  )}
                   <div>
                     <h3 className="serif m-0 text-[18px]">{pick(tr.title, lang)}</h3>
                     <p className="m-0 mt-2 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{pick(tr.text, lang)}</p>

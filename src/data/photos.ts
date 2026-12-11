@@ -18,6 +18,12 @@ export type PhotoMeta = {
 };
 
 export const PHOTOS: Record<string, PhotoMeta> = {
+  // Впечатления: фото прислала команда (номера машин размыты, лицо ребёнка не показано)
+  "kn-exp-transfer-1": { w: 1200, h: 800, widths: [640, 1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-exp-felt-1": { w: 1200, h: 1243, widths: [640, 1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-exp-horse-1": { w: 1200, h: 800, widths: [640, 1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-exp-cooking-1": { w: 1200, h: 2139, widths: [640, 1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-exp-sunset-1": { w: 640, h: 427, widths: [640], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   // Обычаи: фото прислала команда (декабрь 2026), улучшены Real-ESRGAN
   "kn-custom-shyrdak-1": { w: 1600, h: 1600, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-custom-ak-kalpak-1": { w: 1600, h: 1419, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
@@ -225,7 +231,12 @@ export const ERA_PHOTO: Record<string, string> = {
 };
 
 /** Снимок для впечатления (порядок как в t.home.experiences). */
-export const EXPERIENCE_PHOTO: string[] = ["kn-custom-shyrdak-1", "kn-food-beshbarmak-1", "jetyoguz-horses-w", "sunset-w"];
+/** Фото к способам добраться (путеводитель → «Дорога»). */
+export const TRANSPORT_PHOTO: Record<string, string> = {
+  "Трансфер от Конок": "kn-exp-transfer-1",
+  "Верхом": "kn-exp-horse-1",
+};
+export const EXPERIENCE_PHOTO: string[] = ["kn-exp-felt-1", "kn-exp-cooking-1", "kn-exp-horse-1", "sunset-w"];
 
 /** Галереи: все снимки места или рассказа (ключ места — slug, рассказа — "story:slug"). */
 export const GALLERY: Record<string, string[]> = {
@@ -241,7 +252,7 @@ export const GALLERY: Record<string, string[]> = {
   "story:sulaiman": ["kn-sulaiman-1", "kn-sulaiman-2", "kn-sulaiman-3", "kn-sulaiman-4"],
   "story:tash-rabat": ["kn-tash-rabat-story-1", "kn-tash-rabat-story-2", "kn-tash-rabat-story-3", "kn-tash-rabat-story-4"],
   "story:issyk-kul": ["kn-issyk-kul-1", "kn-issyk-kul-2", "kn-issyk-kul-3", "kn-issyk-kul-4", "kn-issyk-kul-5", "kn-issyk-kul-6", "kn-issyk-kul-7"],
-  "story:son-kul": ["kn-son-kul-1", "kn-son-kul-2", "kn-son-kul-3", "kn-son-kul-4"],
+  "story:son-kul": ["kn-son-kul-1", "kn-son-kul-2", "kn-son-kul-3", "kn-son-kul-4", "kn-exp-sunset-1"],
   "story:arslanbob": ["kn-arslanbob-story-1", "kn-arslanbob-story-2", "kn-arslanbob-story-3", "kn-arslanbob-story-4"],
   "story:jety-oguz": ["kn-jety-oguz-story-1", "kn-jety-oguz-story-2", "kn-jety-oguz-story-3", "kn-jety-oguz-story-4", "kn-jety-oguz-story-5"],
   "story:ala-archa": ["kn-ala-archa-1", "kn-ala-archa-2", "kn-ala-archa-3", "kn-ala-archa-4", "kn-ala-archa-5", "kn-ala-archa-6", "kn-ala-archa-7"],
