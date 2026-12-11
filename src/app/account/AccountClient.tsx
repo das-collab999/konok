@@ -1,7 +1,8 @@
 "use client";
 
+import { go, replaceTo } from "@/lib/nav";
+
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { pick } from "@/lib/i18n";
 import { ROLE_LABEL, logout, useAuth } from "@/lib/auth";
 import { KonokLogo } from "@/components/ethno";
@@ -14,11 +15,10 @@ import { useTx } from "./parts";
 export function AccountClient() {
   const { user, ready } = useAuth();
   const { lang, tx } = useTx();
-  const router = useRouter();
 
   useEffect(() => {
-    if (ready && !user) router.replace("/login/");
-  }, [ready, user, router]);
+    if (ready && !user) replaceTo("/login/");
+  }, [ready, user]);
 
   if (!user) return <div className="min-h-[60vh]" />;
 
@@ -38,7 +38,7 @@ export function AccountClient() {
           </div>
           <div className="flex items-center gap-3">
             <KonokLogo id="acc-logo" size={44} />
-            <button type="button" onClick={() => { logout(); router.push("/"); }} className="pill pill-light h-11 cursor-pointer px-5 text-[14px]">
+            <button type="button" onClick={() => { logout(); go("/"); }} className="pill pill-light h-11 cursor-pointer px-5 text-[14px]">
               {tx("Выйти", "Sign out")}
             </button>
           </div>

@@ -1,7 +1,9 @@
 "use client";
 
+import { go } from "@/lib/nav";
+
 import { useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { EXTRAS, calcTotal, toSom, type Place } from "@/data/places";
 import { formatDate } from "@/lib/useBooking";
 import { pick, useLang } from "@/lib/i18n";
@@ -26,7 +28,6 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
 
 export function BookingCard({ place: base }: { place: Place }) {
   const place = useLivePlace(base);
-  const router = useRouter();
   const sp = useSearchParams();
   const { lang, t } = useLang();
 
@@ -76,7 +77,7 @@ export function BookingCard({ place: base }: { place: Place }) {
   const book = () => {
     if (busy) return;
     const q = new URLSearchParams({ n: String(nights), g: String(guests), d: date, x: extras.join(",") });
-    router.push(`/place/${place.slug}/pay/?${q}`);
+    go(`/place/${place.slug}/pay/?${q}`);
   };
 
   return (

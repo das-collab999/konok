@@ -1,7 +1,8 @@
 "use client";
 
+import { go as navGo } from "@/lib/nav";
+
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { PLACES } from "@/data/places";
 import { pick, useLang } from "@/lib/i18n";
 import { DEMO_PASS, ROLE_LABEL, login, loginDemo, register, type Role } from "@/lib/auth";
@@ -18,12 +19,11 @@ const DEMO_ROLES: { role: Role; icon: IconName }[] = [
 export function LoginClient() {
   const { lang } = useLang();
   const tx = (ru: string, en: string) => (lang === "en" || lang === "zh" ? en : ru);
-  const router = useRouter();
   const [tab, setTab] = useState<"in" | "up">("in");
   const [role, setRole] = useState<"guest" | "host">("guest");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
-  const go = () => router.push("/account/");
+  const go = () => navGo("/account/");
 
   const onLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

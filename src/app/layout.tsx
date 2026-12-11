@@ -7,6 +7,7 @@ import { ArtDefs } from "@/components/art";
 import { AutoTranslate } from "@/components/AutoTranslate";
 import { SosButton } from "@/components/Sos";
 import { TravellerPrompt } from "@/components/Traveller";
+import { HardNav } from "@/components/HardNav";
 
 // Шрифты лежат в самом проекте (src/app/fonts) и подключены в globals.css:
 // сборка не зависит от Google Fonts, сайт работает и без интернета.
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AutoTranslate />
           <SosButton />
           <TravellerPrompt />
+          <HardNav />
         </LangProvider>
       </body>
     </html>
