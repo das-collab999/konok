@@ -21,13 +21,15 @@ export type Ticket = {
   status: "open" | "closed";
   createdAt: string;
   messages: { from: "guest" | "curator"; name: string; text: string; at: string }[];
+  /** Сигнал SOS: где был гость в момент нажатия. */
+  sos?: { lat?: number; lng?: number; acc?: number; at: string; phone?: string };
 };
 
 export type PlaceEdit = { price?: number; open?: boolean; blocked?: string[]; note?: string; hidden?: boolean };
 export type Check = Record<string, boolean>;
 
 const K = {
-  bookings: "konok-demo-bookings",
+  bookings: "konok-demo-bookings-v3",
   status: "konok-booking-status",
   tickets: "konok-tickets",
   edits: "konok-place-edits",
@@ -68,6 +70,7 @@ function demoBookings(): Booking[] {
     b("KN-4610", "karakol-archa", "Гостевой дом «Арча» в Караколе", "Семья Эрмека", "Sophie", "+33 6 12 34 56 78", -30, 4, 2, 18, "done"),
     b("KN-4840", "arslanbob", "Гостевой дом в ореховом лесу", "Семья Ибрагима", "Мадина", "+996 555 12 34 56", 15, 2, 4, 15, "new"),
     b("KN-4688", "tamga", "Юрты у воды на южном берегу", "Семья Гульнары", "Олжас", "+7 777 123 45 67", -6, 3, 2, 20, "done", "u-guest"),
+    b("KN-4855", "jety-oguz", "Юрты в ущелье Джети-Огуз", "Семья Бакыта", "Лена", "+7 701 123 45 67", 0, 2, 2, 22, "confirmed", "u-guest"),
   ];
 }
 
@@ -175,4 +178,38 @@ export function hitsBlocked(blocked: string[], date: string, nights: number) {
     if (blocked.includes(d.toISOString().slice(0, 10))) return true;
   }
   return false;
+}
+
+/** Сигнал SOS: создаёт срочное обращение куратору с координатами. */
+export function sendSos(d: { userId: string; userName: string; phone?: string; slug?: string; lat?: number; lng?: number; acc?: number; note?: string }) {
+  const all = tickets();
+  const now = new Date();
+  const at = now.toISOString().slice(0, 16).replace("T", " ");
+  const where = d.lat != null && d.lng != null ? `${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}` : "координаты не получены";
+  const t: Ticket = {
+    id: "SOS-" + now.getTime().toString(36).slice(-4).toUpperCase(),
+    userId: d.userId,
+    userName: d.userName,
+    slug: d.slug,
+    subject: "SOS — нужна помощь",
+    status: "open",
+    createdAt: at.slice(0, 10),
+    messages: [{ from: "guest", name: d.userName, text: `${d.note?.trim() || "Нужна срочная помощь."} Где я: ${where}.${d.phone ? ` Телефон: ${d.phone}.` : ""}`, at }],
+    sos: { lat: d.lat, lng: d.lng, acc: d.acc, at, phone: d.phone },
+  };
+  saveTickets([t, ...all]);
+  return t;
+}
+
+/** Активная или ближайшая подтверждённая поездка гостя (за 1 день до заезда и до выезда). */
+export function activeTrip(userId: string, phone?: string): Booking | null {
+  const today = new Date();
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  return allBookings().find((b) => {
+    if (!(b.userId === userId || (phone && b.phone === phone))) return false;
+    if (b.status !== "confirmed" || !b.date) return false;
+    const start = new Date(`${b.date}T00:00:00`); start.setDate(start.getDate() - 1);
+    const end = new Date(`${b.date}T00:00:00`); end.setDate(end.getDate() + b.nights);
+    return iso(start) <= iso(today) && iso(today) <= iso(end);
+  }) ?? null;
 }

@@ -24,6 +24,7 @@ export function AdminPanel({ me }: { me: User }) {
   const ed = edits();
   const curators = users.filter((u) => u.role === "curator");
   const openTickets = tickets().filter((t) => t.status === "open").length;
+  const alarms = tickets().filter((t) => t.sos && t.status === "open");
 
   const patch = (id: string, fn: (u: User) => User) => {
     const next = users.map((u) => (u.id === id ? fn(u) : u));
@@ -53,6 +54,11 @@ export function AdminPanel({ me }: { me: User }) {
 
   return (
     <div className="grid gap-6">
+      {alarms.length > 0 && (
+        <div className="rounded-[18px] bg-[#D7261E] px-5 py-4 text-[14.5px] text-white">
+          <strong className="text-[16px]">SOS · {alarms.length}</strong> — {alarms.map((a) => `${a.userName}${a.sos?.lat != null ? ` (${a.sos.lat.toFixed(3)}, ${a.sos.lng?.toFixed(3)})` : ""}`).join(", ")}. {tx("Сигнал ушёл куратору; проверьте, что он ответил.", "The curator got the alert; make sure they respond.")}
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={tx("Оборот броней", "Booking volume")} value={usd(gmv)} />
         <Stat label={tx("Доход Конока (12%)", "Konok revenue (12%)")} value={usd(gmv * COMMISSION)} gold />

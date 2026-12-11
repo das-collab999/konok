@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { SosSheet } from "@/components/Sos";
 import { PLACES } from "@/data/places";
 import type { User } from "@/lib/auth";
-import { allBookings, setStatus, tickets, useStore } from "@/lib/demoStore";
+import { activeTrip, allBookings, setStatus, tickets, useStore } from "@/lib/demoStore";
 import { useFavourites } from "@/lib/favourites";
 import { PlaceCard } from "@/components/PlaceCard";
 import { Block, BookingRow, Empty, Stat, btnGhost, useTx } from "./parts";
@@ -18,6 +20,8 @@ export function GuestPanel({ me }: { me: User }) {
   const myTickets = tickets().filter((t) => t.userId === me.id);
   const fav = useFavourites();
   const saved = PLACES.filter((p) => fav.has(p.slug));
+  const trip = activeTrip(me.id, me.phone);
+  const [sos, setSos] = useState(false);
 
   return (
     <div className="grid gap-6">
@@ -27,6 +31,20 @@ export function GuestPanel({ me }: { me: User }) {
         <Stat label={tx("В избранном", "Saved")} value={saved.length} />
         <Stat label={tx("Обращения", "Requests")} value={myTickets.length} />
       </div>
+
+      <section className="flex flex-col gap-4 rounded-[24px] bg-[#14100F] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div className="min-w-0">
+          <span className="eyebrow eyebrow-light">{trip ? tx("Вы в поездке", "You're on a trip") : tx("Безопасность", "Safety")}</span>
+          <h2 className="display m-0 mt-1.5 text-[22px] text-white">{trip ? trip.title : tx("Кнопка SOS всегда под рукой", "SOS is always at hand")}</h2>
+          <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-white/65">
+            {tx("Одно нажатие — куратор получит ваши координаты. Здесь же звонок куратору и номера 112, 103, 102, 101.", "One tap sends your location to the curator. Plus a call to your curator and 112, 103, 102, 101.")}
+          </p>
+        </div>
+        <button type="button" onClick={() => setSos(true)} className="h-14 flex-none cursor-pointer rounded-full border-[3px] border-white bg-[#D7261E] px-7 text-[16px] font-extrabold tracking-[0.04em] text-white shadow-[0_10px_28px_rgba(215,38,30,.45)]">
+          SOS
+        </button>
+      </section>
+      {sos && <SosSheet me={me} trip={trip} onClose={() => setSos(false)} />}
 
       <Block title={tx("Мои поездки", "My trips")} right={<Link href="/stays/" className={btnGhost}>{tx("Найти жильё", "Find a stay")}</Link>}>
         {mine.length ? (
