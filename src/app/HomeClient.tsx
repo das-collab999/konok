@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { REGIONS, type Place, type Region } from "@/data/places";
+import { type Place, type Region } from "@/data/places";
 import { pick, useLang } from "@/lib/i18n";
 import { PlaceCard } from "@/components/PlaceCard";
 import { HeroArt, Icon, type IconName } from "@/components/ui";
@@ -49,7 +49,7 @@ function SectionHead({ eyebrow, title, light = false }: { eyebrow: string; title
 
 export function HomeClient({ places }: { places: Place[] }) {
   const { lang, t } = useLang();
-  const [region, setRegion] = useState<Region | "all">("all");
+  const region = "all";
   const [date, setDate] = useState("");
   const [today, setToday] = useState("");
   const [guests, setGuests] = useState(2);
@@ -68,7 +68,7 @@ export function HomeClient({ places }: { places: Place[] }) {
 
   // каталог: поиск, область, удобства
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<Region | "all">("all");
+  const cat: Region | "all" = "all";
   const [feats, setFeats] = useState<Feature[]>([]);
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -104,7 +104,6 @@ export function HomeClient({ places }: { places: Place[] }) {
 
         <div className={`${WRAP} relative z-[2]`}>
           <h1 className="display m-0 max-w-[720px] text-[clamp(30px,4.4vw,56px)] leading-[1.1] text-white [text-shadow:0_2px_18px_rgba(0,0,0,.35)]">{t.home.heroTitle}</h1>
-          <p className="m-0 mt-3 max-w-[520px] text-[clamp(15px,1.3vw,18px)] leading-relaxed text-white/90 [text-shadow:0_1px_10px_rgba(0,0,0,.4)]">{t.home.heroSub}</p>
         </div>
       </section>
 
@@ -112,13 +111,6 @@ export function HomeClient({ places }: { places: Place[] }) {
       <div className="relative z-[3] -mt-16 bg-[#5E0816] px-5 pb-2 sm:px-10">
           {/* поиск: белая «таблетка», на телефоне — карточка */}
           <div className="mx-auto flex max-w-[860px] flex-col gap-3 rounded-2xl bg-white p-4 text-fg shadow-[0_24px_60px_rgba(46,5,10,.28)] md:flex-row md:items-center md:rounded-full md:py-2.5 md:pl-6 md:pr-3">
-            <div className="flex min-w-0 flex-1 flex-col">
-              <label htmlFor="f-region" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.where}</label>
-              <select id="f-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className="cursor-pointer border-0 bg-transparent py-1 text-[15px] font-semibold outline-none">
-                {REGIONS.map((r) => <option key={r.key} value={r.key}>{pick(r.label, lang)}</option>)}
-              </select>
-            </div>
-            <span className="h-px w-full bg-rule md:h-9 md:w-px" />
             <div className="flex min-w-0 flex-1 flex-col">
               <label htmlFor="f-date" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.when}</label>
               <input id="f-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="border-0 bg-transparent py-1 text-[15px] font-semibold outline-none" />
@@ -203,17 +195,6 @@ export function HomeClient({ places }: { places: Place[] }) {
                 />
               </label>
               <span className="text-[14px] text-fg-muted" aria-live="polite">{t.common.found}: <strong className="text-ink">{shown.length}</strong></span>
-            </div>
-            <div className="mt-3 flex flex-col gap-1.5 md:flex-row md:items-start md:gap-3">
-              <span className="min-w-[90px] pt-2 text-[13.5px] font-bold text-fg-muted">{t.home.where}</span>
-              <div className="flex flex-wrap gap-2">
-                {REGIONS.map((r) => (
-                  <button key={r.key} type="button" onClick={() => setCat(r.key)} aria-pressed={cat === r.key}
-                    className={`h-9 cursor-pointer rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors ${cat === r.key ? "border-ink bg-ink text-white" : "border-rule bg-cream hover:border-teal"}`}>
-                    {pick(r.label, lang)}
-                  </button>
-                ))}
-              </div>
             </div>
             <div className="mt-3 flex flex-col gap-1.5 md:flex-row md:items-start md:gap-3">
               <span className="min-w-[90px] pt-2 text-[13.5px] font-bold text-fg-muted">{t.home.importantForMe}</span>
