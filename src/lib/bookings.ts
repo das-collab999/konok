@@ -15,6 +15,9 @@ export type SavedBooking = {
   name?: string;
   phone?: string;
   status?: string;
+  /** Кто бронировал, если гость вошёл в аккаунт. */
+  userId?: string;
+  createdAt?: string;
 };
 
 const KEY = "konok-bookings";

@@ -11,12 +11,17 @@ import { PLACES } from "@/data/places";
 import { useFavourites } from "@/lib/favourites";
 import { PlaceCard } from "@/components/PlaceCard";
 import { PageHead } from "@/components/PageHead";
+import { allBookings, useStore, type Status } from "@/lib/demoStore";
+import { StatusBadge } from "@/app/account/parts";
 
 export default function BookingsPage() {
   const { lang, t } = useLang();
   const [list, setList] = useState<SavedBooking[] | null>(null);
   const fav = useFavourites();
   const saved = PLACES.filter((p) => fav.has(p.slug));
+  const tick = useStore();
+  const [statusOf, setStatusOf] = useState<Record<string, Status>>({});
+  useEffect(() => { setStatusOf(Object.fromEntries(allBookings().map((x) => [x.code, x.status]))); }, [tick]);
 
   useEffect(() => {
     setList([...readBookings()].reverse());
@@ -53,10 +58,14 @@ export default function BookingsPage() {
               <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-5">
                 <div className="min-w-0 flex-1 basis-[320px]">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                    <span className="inline-flex items-center gap-2 text-[13px] text-success">
-                      <Icon name="check" size={13} strokeWidth={2.2} />
-                      {t.bookings.waiting}
-                    </span>
+                    {statusOf[b.code] && statusOf[b.code] !== "new" ? (
+                      <StatusBadge s={statusOf[b.code]} />
+                    ) : (
+                      <span className="inline-flex items-center gap-2 text-[13px] text-success">
+                        <Icon name="check" size={13} strokeWidth={2.2} />
+                        {t.bookings.waiting}
+                      </span>
+                    )}
                     <span className="text-[13px] tracking-[0.12em] text-fg-subtle">{b.code}</span>
                   </div>
 

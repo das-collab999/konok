@@ -3,11 +3,13 @@
 import { useSearchParams } from "next/navigation";
 import { EXTRAS, calcTotal, type Place } from "@/data/places";
 import type { Lang } from "@/lib/i18n";
+import { useLivePlace } from "@/lib/demoStore";
 
 const clamp = (v: number, lo: number, hi: number, d: number) => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d);
 
 /** Читает параметры брони из адреса страницы (?n=2&g=2&d=2027-07-12&x=transfer,horse). */
-export function useBooking(place: Place) {
+export function useBooking(base: Place) {
+  const place = useLivePlace(base);
   const sp = useSearchParams();
   const nights = clamp(parseInt(sp.get("n") ?? "", 10), 1, 14, 2);
   const guests = clamp(parseInt(sp.get("g") ?? "", 10), 1, 12, 2);

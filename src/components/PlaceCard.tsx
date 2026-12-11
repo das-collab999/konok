@@ -6,6 +6,7 @@ import { useFavourites } from "@/lib/favourites";
 import { pick, useLang, type L } from "@/lib/i18n";
 import { Cover, Icon, type IconName } from "./ui";
 import { ratingFor } from "@/data/reviews";
+import { useLivePlace } from "@/lib/demoStore";
 
 export function placeChips(p: Place): { key: string; label: L; icon: IconName }[] {
   const chips: { key: string; label: L; icon: IconName }[] = [];
@@ -24,10 +25,13 @@ export function placeChips(p: Place): { key: string; label: L; icon: IconName }[
   return chips;
 }
 
-export function PlaceCard({ place, query = "" }: { place: Place; query?: string }) {
+export function PlaceCard({ place: base, query = "" }: { place: Place; query?: string }) {
+  const place = useLivePlace(base);
   const { lang, t } = useLang();
   const fav = useFavourites();
   const href = `/place/${place.slug}/${query ? `?${query}` : ""}`;
+
+  if (place.hidden) return null;
 
   return (
     <article className="card surface surface-hover group relative flex h-full flex-col overflow-hidden">
