@@ -19,6 +19,12 @@ export type PhotoMeta = {
 
 export const PHOTOS: Record<string, PhotoMeta> = {
   // Еда: фото прислала команда (декабрь 2026), улучшены Real-ESRGAN
+  "kn-food-manty-1": { w: 1600, h: 1051, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-kuurdak-1": { w: 1600, h: 1200, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-boorsok-1": { w: 944, h: 1256, widths: [640,  944], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-kaimak-1": { w: 1600, h: 1066, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-kurut-1": { w: 736, h: 1308, widths: [640,  736], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-talkan-1": { w: 1600, h: 1062, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-food-beshbarmak-1": { w: 1600, h: 1147, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-food-lagman-1": { w: 1600, h: 1068, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-food-plov-1": { w: 1600, h: 899, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
@@ -154,7 +160,12 @@ export const PLACE_PHOTO: Record<string, string> = {
 export const MEAL_PHOTO: Record<string, string> = {
   "Бешбармак": "kn-food-beshbarmak-1",
   "Лагман": "kn-food-lagman-1",
-  "Манты": "manty-w",
+  "Манты": "kn-food-manty-1",
+  "Куурдак": "kn-food-kuurdak-1",
+  "Боорсок": "kn-food-boorsok-1",
+  "Каймак с мёдом": "kn-food-kaimak-1",
+  "Курут": "kn-food-kurut-1",
+  "Талкан": "kn-food-talkan-1",
   "Кумыс": "kn-food-kumys-1",
   "Плов": "kn-food-plov-1",
   "Чай с горными травами": "kn-food-tea-1",
@@ -166,7 +177,8 @@ export const STORY_PHOTO: Record<string, string> = {
   "opera": "kn-opera-1",
   beshbarmak: "kn-food-beshbarmak-1",
   lagman: "kn-food-lagman-1",
-  manty: "manty-w",
+  manty: "kn-food-manty-1",
+  boorsok: "kn-food-boorsok-1",
   kumys: "kn-food-kumys-1",
   plov: "kn-food-plov-1",
   burana: "kn-burana-1",
