@@ -98,6 +98,7 @@ export const REGION_LAKES: string[] = [
 /** Какая точка в какой области — посчитано по контурам. */
 export const POI_REGION: Record<string, string> = {
   "bishkek": "chui",
+  "opera": "chui",
   "karakol": "issyk",
   "naryn": "naryn",
   "talas": "talas",

@@ -63,7 +63,7 @@ export function ArtDefs() {
           <stop offset="0%" stopColor="#A93029" /><stop offset="100%" stopColor="#7A1C18" />
         </linearGradient>
         <radialGradient id="knk-sun" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#F6D98A" /><stop offset="100%" stopColor="#F6C453" />
+          <stop offset="0%" stopColor="#F6D98A" /><stop offset="100%" stopColor="#F9C80E" />
         </radialGradient>
       </defs>
     </svg>
@@ -504,7 +504,7 @@ const ART: Record<ArtName, React.ReactNode> = {
       <path d="M86 108 h50 v32 h-56 z" fill="#CFE0EC" />
       <path d="M146 108 h48 l16 32 h-64 z" fill="#CFE0EC" />
       <rect x="40" y="144" width="220" height="22" rx="10" fill="#E0D6C2" />
-      <rect x="126" y="82" width="48" height="16" rx="5" fill="#F6C453" />
+      <rect x="126" y="82" width="48" height="16" rx="5" fill="#F9C80E" />
       <g><circle cx="92" cy="168" r="19" fill="#3A060B" /><circle cx="92" cy="168" r="7" fill="#B9B3A4" /></g>
       <g><circle cx="210" cy="168" r="19" fill="#3A060B" /><circle cx="210" cy="168" r="7" fill="#B9B3A4" /></g>
     </>
@@ -539,7 +539,7 @@ const ART: Record<ArtName, React.ReactNode> = {
     <>
       <rect width="300" height="220" fill="url(#knk-sky)" />
       <circle cx="92" cy="74" r="34" fill="url(#knk-sun)" />
-      <g stroke="#F6C453" strokeWidth="5" strokeLinecap="round" opacity="0.8">
+      <g stroke="#F9C80E" strokeWidth="5" strokeLinecap="round" opacity="0.8">
         <path d="M92 24 v-12 M92 136 v12 M42 74 h-12 M142 74 h12 M56 38 l-9 -9 M128 110 l9 9 M128 38 l9 -9 M56 110 l-9 9" />
       </g>
       <g fill="#FFFFFF">
@@ -612,10 +612,10 @@ const ART: Record<ArtName, React.ReactNode> = {
       {shadow(140, 176, 86, 12, 0.1)}
       <rect x="48" y="76" width="184" height="86" rx="10" fill="#4C6B4E" transform="rotate(-6 140 119)" />
       <rect x="62" y="90" width="156" height="58" rx="6" fill="#5C7D5C" transform="rotate(-6 140 119)" />
-      <circle cx="140" cy="118" r="24" fill="#F6C453" />
+      <circle cx="140" cy="118" r="24" fill="#F9C80E" />
       <circle cx="140" cy="118" r="16" fill="#C08A2E" />
       <circle cx="226" cy="150" r="32" fill="#C08A2E" />
-      <circle cx="226" cy="150" r="22" fill="#F6C453" />
+      <circle cx="226" cy="150" r="22" fill="#F9C80E" />
       <path d="M218 150 h16 M226 142 v16" stroke="#8E6420" strokeWidth="4" strokeLinecap="round" />
     </>
   ),

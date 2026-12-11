@@ -115,7 +115,7 @@ function Title() {
         <Photo name="hero" alt="" priority sizes="100vw" className="pitch-cover-img" />
       )}
       <div className="pitch-cover-text">
-        <Medallion id="pitch-med" size={92} color="#F6C453" />
+        <Medallion id="pitch-med" size={92} color="#F9C80E" />
         <h1 className="display pitch-h1">Конок</h1>
         <p className="pitch-lead">Юрты и гостевые дома Кыргызстана — в одном месте, на языке гостя</p>
         <p className="pitch-kg">«Конок келсе — кут келет»<span>Придёт гость — придёт достаток</span></p>

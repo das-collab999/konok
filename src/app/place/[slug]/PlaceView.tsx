@@ -16,6 +16,7 @@ import { BookingCard } from "./BookingCard";
 import { Reviews, Stars } from "@/components/Reviews";
 import { ratingFor, reviewsFor } from "@/data/reviews";
 import { useLivePlace } from "@/lib/demoStore";
+import { Gallery } from "@/components/Gallery";
 
 export function PlaceView({ place: base }: { place: Place }) {
   const place = useLivePlace(base);
@@ -84,8 +85,8 @@ export function PlaceView({ place: base }: { place: Place }) {
 
       {/* обложка места: фото во всю ширину, заголовок поверх, как главный экран NOMAD */}
       <div className="relative mt-2 overflow-hidden rounded-[24px] bg-ink-2 shadow-[0_24px_60px_rgba(46,5,10,.24)]">
-        <Cover place={place} wide priority className="block aspect-[4/5] w-full object-cover sm:aspect-[21/9]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(58,6,11,.15)_0%,rgba(58,6,11,.35)_45%,rgba(58,6,11,.9)_100%)]" />
+        <Cover place={place} wide priority className="block aspect-[4/5] w-full object-cover object-[center_65%] sm:aspect-[2/1]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,.15)_45%,rgba(0,0,0,.72)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-9">
           <span className="eyebrow eyebrow-line m-0 !text-[#F8D98A]">{pick(place.place, lang)}</span>
           <h1 className="display m-0 mt-2.5 max-w-[18ch] text-[clamp(29px,3.9vw,50px)] leading-[1.04] text-white">{pick(place.title, lang)}</h1>
@@ -152,6 +153,7 @@ export function PlaceView({ place: base }: { place: Place }) {
 
       <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
         <div className="flex min-w-0 flex-1 flex-col gap-6">
+          <Gallery id={place.slug} alt={pick(place.title, lang)} />
           <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.story}</span>
             <h2 className="display m-0 mt-2.5 text-[clamp(24px,2.5vw,30px)] text-ink-2">{pick(place.host, lang)}</h2>

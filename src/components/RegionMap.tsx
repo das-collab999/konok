@@ -136,7 +136,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
     <section>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr]">
         {/* сцена: тёмная, как 3D-карта NOMAD */}
-        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(246,196,83,.18)] bg-[radial-gradient(circle_at_50%_45%,#2A201E,#120D0C)] shadow-[0_24px_60px_rgba(20,16,15,.28)]">
+        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(249,200,14,.18)] bg-[radial-gradient(circle_at_50%_45%,#A50E27,#6E0818)] shadow-[0_24px_60px_rgba(110,8,24,.28)]">
           <svg
             viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
             className="block h-auto w-full select-none lg:h-full"
@@ -151,14 +151,14 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                   key={r.id}
                   d={r.d}
                   fill={r.color}
-                  stroke="#14100F"
+                  stroke="#C8102E"
                   strokeWidth={1.6 / kNow}
                   strokeLinejoin="round"
                   className={open ? "" : "cursor-pointer"}
                   style={{
                     opacity: other ? 0 : open ? 1 : hover && !lit ? 0.55 : 0.95,
                     pointerEvents: other ? "none" : "auto",
-                    filter: lit ? "brightness(1.08) drop-shadow(0 0 6px rgba(246,196,83,.35))" : "none",
+                    filter: lit ? "brightness(1.08) drop-shadow(0 0 6px rgba(249,200,14,.35))" : "none",
                     transition: "opacity .45s ease, filter .25s ease",
                   }}
                   onMouseEnter={() => setHover(r.id)}
@@ -181,7 +181,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                 fontSize={15}
                 fontWeight={700}
                 fill="#FFFFFF"
-                stroke="rgba(20,16,15,.7)"
+                stroke="rgba(110,8,24,.7)"
                 strokeWidth={3}
                 style={{ pointerEvents: "none", paintOrder: "stroke" }}
               >
@@ -202,7 +202,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                       fontSize={11 / k}
                       fontWeight={700}
                       fill="#FFFFFF"
-                      stroke="rgba(20,16,15,.85)"
+                      stroke="rgba(110,8,24,.85)"
                       strokeWidth={3 / k}
                       style={{ paintOrder: "stroke" }}
                     >
@@ -227,7 +227,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
             <button
               type="button"
               onClick={() => open_(null)}
-              className="absolute left-3 top-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[rgba(20,16,15,.8)] px-4 text-[13px] font-semibold text-white backdrop-blur sm:left-4 sm:top-4"
+              className="absolute left-3 top-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[rgba(110,8,24,.75)] px-4 text-[13px] font-semibold text-white backdrop-blur sm:left-4 sm:top-4"
             >
               <Icon name="back" size={15} strokeWidth={1.9} />
               {t.common.wholeCountry}
@@ -235,14 +235,14 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
           )}
 
           {!open && (
-            <p className="pointer-events-none absolute bottom-3 left-4 m-0 rounded-full border border-white/10 bg-[rgba(20,16,15,.8)] px-3 py-1.5 text-[12px] text-white/75">
+            <p className="pointer-events-none absolute bottom-3 left-4 m-0 rounded-full border border-white/10 bg-[rgba(110,8,24,.75)] px-3 py-1.5 text-[12px] text-white/75">
               {t.common.regionTap}
             </p>
           )}
         </div>
 
         {/* панель области: одинаковые отступы между всеми блоками */}
-        <div className="flex min-w-0 flex-col gap-5 rounded-[24px] border border-[rgba(246,196,83,.18)] bg-[linear-gradient(160deg,#241B19,#14100F)] p-6 text-white shadow-[0_24px_60px_rgba(20,16,15,.28)] sm:p-7">
+        <div className="flex min-w-0 flex-col gap-5 rounded-[24px] border border-[rgba(249,200,14,.18)] bg-[linear-gradient(160deg,#C8102E,#9B0C24)] p-6 text-white shadow-[0_24px_60px_rgba(110,8,24,.28)] sm:p-7">
           {region ? (
             <>
               <div className="flex flex-col gap-2">
@@ -271,7 +271,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                 <ul className="m-0 grid min-w-0 list-none grid-cols-1 gap-2 p-0">
                   {inRegion.stays.slice(0, 3).map((p) => (
                     <li key={p.slug} className="min-w-0">
-                      <Link href={`/place/${p.slug}/`} className="flex items-center justify-between gap-3 rounded-[14px] border border-white/[.08] bg-white/[.04] px-4 py-3 text-[14px] font-semibold text-white no-underline hover:border-[rgba(246,196,83,.4)]">
+                      <Link href={`/place/${p.slug}/`} className="flex items-center justify-between gap-3 rounded-[14px] border border-white/[.08] bg-white/[.04] px-4 py-3 text-[14px] font-semibold text-white no-underline hover:border-[rgba(249,200,14,.4)]">
                         <span className="min-w-0 truncate">{pick(p.title, lang)}</span>
                         <span className="flex-none text-gold">${p.pricePerPersonUsd}</span>
                       </Link>
@@ -329,14 +329,14 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                 aria-pressed={on}
                 className={`relative flex h-[60px] w-[150px] cursor-pointer items-center gap-3 overflow-hidden rounded-[16px] border pl-4 pr-3 text-left transition-colors sm:w-full ${
                   on
-                    ? "border-[#F2B01E] bg-[#F2B01E] text-[#14100F]"
+                    ? "border-[#F2B01E] bg-[#F2B01E] text-[#3A0A10]"
                     : "border-[rgba(127,110,100,.28)] bg-paper text-fg hover:border-[#F2B01E]"
                 }`}
               >
                 <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: r.color }} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[14px] font-semibold leading-tight">{pick(r.name, lang)}</span>
-                  <span className={`block text-[12px] leading-tight ${on ? "text-[#14100F]/70" : "text-fg-subtle"}`}>{n.stays + n.poi} {t.common.pointsShort}</span>
+                  <span className={`block text-[12px] leading-tight ${on ? "text-[#3A0A10]/70" : "text-fg-subtle"}`}>{n.stays + n.poi} {t.common.pointsShort}</span>
                 </span>
               </button>
             </li>

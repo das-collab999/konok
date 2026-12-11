@@ -8,6 +8,7 @@ import { STORY_PHOTO } from "@/data/photos";
 import { Icon } from "@/components/ui";
 
 import { Reveal } from "@/components/motion";
+import { Gallery } from "@/components/Gallery";
 
 export function StoryView({ story }: { story: Story }) {
   const { lang, t } = useLang();
@@ -45,6 +46,8 @@ export function StoryView({ story }: { story: Story }) {
           className="aspect-[3/2] border border-rule"
         />
       </header>
+
+      <Gallery id={`story:${story.slug}`} alt={pick(story.title, lang)} className="mt-8" />
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_300px]">
         <div className="max-w-[70ch]">

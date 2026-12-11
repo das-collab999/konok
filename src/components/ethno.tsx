@@ -417,7 +417,7 @@ export function EthnoBand({ id, className = "" }: { id: string; className?: stri
   return (
     <div className={`bg-ink ${className}`} aria-hidden="true">
       <ZigzagBand id={`${id}-t`} height={14} />
-      <div className="overflow-hidden py-1"><div className="band-drift"><OrnamentBand id={`${id}-o`} height={34} color="#F6C453" /></div></div>
+      <div className="overflow-hidden py-1"><div className="band-drift"><OrnamentBand id={`${id}-o`} height={34} color="#F9C80E" /></div></div>
       <ZigzagBand id={`${id}-b`} height={14} flip />
     </div>
   );
@@ -427,10 +427,10 @@ export function EthnoBand({ id, className = "" }: { id: string; className?: stri
 export function KonokLogo({ id, size = 38, spin = false, className = "" }: { id: string; size?: number; spin?: boolean; className?: string }) {
   return (
     <span
-      className={`flex flex-none items-center justify-center rounded-[11px] bg-[#14100F] ring-1 ring-[rgba(246,196,83,.35)] ${className}`}
+      className={`flex flex-none items-center justify-center rounded-[11px] bg-[#C8102E] ring-1 ring-[rgba(249,200,14,.55)] ${className}`}
       style={{ width: size, height: size }}
     >
-      <Medallion id={id} size={Math.round(size * 0.8)} color="#F6C453" className={spin ? "spin-slow" : ""} />
+      <Medallion id={id} size={Math.round(size * 0.8)} color="#F9C80E" className={spin ? "spin-slow" : ""} />
     </span>
   );
 }

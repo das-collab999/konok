@@ -73,5 +73,5 @@ export function BookingRow({ b, actions, showGuest = true }: { b: Booking; actio
 
 export const btn = "inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-4 text-[14px] font-semibold transition-colors";
 export const btnGold = `${btn} border-[#F2B01E] bg-[#F2B01E] text-[#2A0A0C] hover:bg-[#E3A010]`;
-export const btnDark = `${btn} border-[#14100F] bg-[#14100F] text-white hover:bg-[#2A201E]`;
-export const btnGhost = `${btn} border-rule bg-transparent text-fg hover:border-[#14100F]`;
+export const btnDark = `${btn} border-[#C8102E] bg-[#C8102E] text-white hover:bg-[#9B0C24]`;
+export const btnGhost = `${btn} border-rule bg-transparent text-fg hover:border-[#C8102E]`;

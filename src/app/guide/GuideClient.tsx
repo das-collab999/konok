@@ -227,7 +227,7 @@ export function GuideClient() {
               <p className="m-0 mt-5 max-w-[48ch] text-[15px] leading-relaxed text-on-dark-muted">{t.guide.helpText2}</p>
               <Link href="/bookings/" className="pill pill-light mt-8">{t.nav.bookings}</Link>
               <DrawIn duration={2000} className="mt-10 hidden sm:block">
-                <Medallion id="help-med" size={180} color="#F6C453" className="opacity-70" />
+                <Medallion id="help-med" size={180} color="#F9C80E" className="opacity-70" />
               </DrawIn>
             </div>
 

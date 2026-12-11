@@ -27,10 +27,12 @@ export function PhotoCredits() {
                   <div className="min-w-0 text-[13px] leading-relaxed text-fg-muted">
                     <p className="m-0 text-fg">{p.author || "Wikimedia Commons"}</p>
                     <p className="m-0 mt-1">{p.license} · {p.source}</p>
-                    <a href={p.page} target="_blank" rel="noreferrer noopener"
-                      className="mt-1 inline-flex h-11 items-center text-accent no-underline hover:underline">
-                      {p.source} →
-                    </a>
+                    {p.page && (
+                      <a href={p.page} target="_blank" rel="noreferrer noopener"
+                        className="mt-1 inline-flex h-11 items-center text-accent no-underline hover:underline">
+                        {p.source} →
+                      </a>
+                    )}
                   </div>
                 </li>
               );

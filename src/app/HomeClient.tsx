@@ -102,7 +102,7 @@ export function HomeClient({ places }: { places: Place[] }) {
           )}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.18)_0%,rgba(0,0,0,.22)_45%,rgba(0,0,0,.72)_100%)]" />
         </div>
-        <Medallion id="hero-med" size={620} color="#F6C453" className="spin-slow pointer-events-none absolute -right-[200px] -top-[160px] z-[1] opacity-[0.10]" />
+        <Medallion id="hero-med" size={620} color="#F9C80E" className="spin-slow pointer-events-none absolute -right-[200px] -top-[160px] z-[1] opacity-[0.10]" />
 
         <div className={`${WRAP} relative z-[2]`}>
           <span className="eyebrow m-0 flex items-center gap-2.5 !text-[#F8D98A]"><Motif name="kochkor" size={30} className="text-gold" />{t.home.eyebrow}</span>
