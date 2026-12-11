@@ -20,7 +20,7 @@ export function PageHead({ eyebrow, title, sub, children, aside }: {
         <div className="min-w-0">
           <span className="eyebrow eyebrow-line m-0 !text-[#F8D98A]">{eyebrow}</span>
           <h1 className="display m-0 mt-3 max-w-[20ch] text-[clamp(30px,4.2vw,52px)] text-white">{title}</h1>
-          {sub && <p className="m-0 mt-3 line-clamp-2 max-w-[56ch] text-[15.5px] leading-relaxed text-white/80">{sub}</p>}
+          {sub && <p className="m-0 mt-3 max-w-[56ch] text-[15.5px] leading-relaxed text-white/80">{sub}</p>}
           {children}
         </div>
         {aside}
