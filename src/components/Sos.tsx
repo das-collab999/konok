@@ -1,5 +1,7 @@
 "use client";
 
+import { EmbassyCard } from "@/components/Traveller";
+
 import { useEffect, useRef, useState } from "react";
 import { PLACES } from "@/data/places";
 import { pick, useLang } from "@/lib/i18n";
@@ -117,6 +119,7 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
               </a>
             ))}
           </div>
+          <EmbassyCard dark />
           <p className="m-0 mt-1 text-[12.5px] leading-snug text-white/45">{tx("Звонки работают и без интернета. В горах связь бывает только на возвышенности — поднимитесь выше, если звонок не проходит.", "Calls work without internet. In the mountains signal is often only on higher ground — climb up if a call won't go through.")}</p>
         </div>
       </div>

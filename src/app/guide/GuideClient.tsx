@@ -11,6 +11,7 @@ import { storyForMeal } from "@/data/stories";
 import { Medallion } from "@/components/ethno";
 import { DrawIn, RevealItem } from "@/components/motion";
 import { PageHead } from "@/components/PageHead";
+import { EmbassyCard, FirstTimeToggle } from "@/components/Traveller";
 
 const KINDS: MealKind[] = ["dinner", "breakfast", "snack", "drink"];
 const IDS = ["food", "road", "conditions", "packing", "manners", "words", "help"] as const;
@@ -49,6 +50,10 @@ export function GuideClient() {
         </ul>
       </nav>
 
+      <div className="mx-auto max-w-[1220px] px-5 pt-5 sm:px-10">
+        <FirstTimeToggle />
+      </div>
+
       {/* -------------------------------------------------------- Кухня */}
       {show("food") && (
         <section id="food" className="mx-auto max-w-[1220px] scroll-mt-24 px-5 py-10 sm:py-16 sm:px-10">
@@ -57,7 +62,7 @@ export function GuideClient() {
               <span className="eyebrow">{t.guide.sections.food}</span>
               <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.foodTitle}</h2>
             </div>
-            <p className="m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.foodSub}</p>
+            <p className="newbie m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.foodSub}</p>
           </div>
 
           {KINDS.map((kind) => {
@@ -107,7 +112,7 @@ export function GuideClient() {
                 <span className="eyebrow">{t.guide.sections.road}</span>
                 <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.roadTitle}</h2>
               </div>
-              <p className="m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.roadSub}</p>
+              <p className="newbie m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.roadSub}</p>
             </div>
 
             <ul className="m-0 mt-12 flex list-none flex-col p-0">
@@ -158,7 +163,7 @@ export function GuideClient() {
             <div className="flex-1 basis-[300px]">
               <span className="eyebrow">{t.guide.sections.packing}</span>
               <h2 className="display m-0 mt-4 max-w-[12ch] text-[clamp(21px,3.0vw,32px)]">{t.guide.packingTitle}</h2>
-              <p className="m-0 mt-5 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.packingSub}</p>
+              <p className="newbie m-0 mt-5 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.packingSub}</p>
             </div>
             <ul className="m-0 flex flex-1 basis-[380px] list-none flex-col p-0">
               {PACKING.map((item) => (
@@ -180,7 +185,7 @@ export function GuideClient() {
               <span className="eyebrow">{t.guide.sections.manners}</span>
               <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.mannersTitle}</h2>
             </div>
-            <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.mannersSub}</p>
+            <p className="newbie m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.mannersSub}</p>
           </div>
           <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {ETIQUETTE.map((e) => (
@@ -202,7 +207,7 @@ export function GuideClient() {
                 <span className="eyebrow">{t.guide.sections.words}</span>
                 <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.wordsTitle}</h2>
               </div>
-              <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.wordsSub}</p>
+              <p className="newbie m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.wordsSub}</p>
             </div>
             <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {PHRASES.map((p) => (
@@ -224,14 +229,16 @@ export function GuideClient() {
               <span className="eyebrow text-gold">{t.guide.sections.help}</span>
               <h2 className="display m-0 mt-4 max-w-[14ch] text-[clamp(21px,3.0vw,32px)] text-cream">{t.guide.helpTitle}</h2>
               <p className="m-0 mt-6 max-w-[48ch] text-[15px] leading-relaxed text-on-dark-muted">{t.guide.helpText}</p>
-              <p className="m-0 mt-5 max-w-[48ch] text-[15px] leading-relaxed text-on-dark-muted">{t.guide.helpText2}</p>
+              <p className="newbie m-0 mt-5 max-w-[48ch] text-[15px] leading-relaxed text-on-dark-muted">{t.guide.helpText2}</p>
               <Link href="/bookings/" className="pill pill-light mt-8">{t.nav.bookings}</Link>
               <DrawIn duration={2000} className="mt-10 hidden sm:block">
                 <Medallion id="help-med" size={180} color="#F9C80E" className="opacity-70" />
               </DrawIn>
             </div>
 
-            <ul className="m-0 flex flex-1 basis-[380px] list-none flex-col p-0">
+            <div className="flex flex-1 basis-[380px] flex-col gap-6">
+            <EmbassyCard dark />
+            <ul className="m-0 flex list-none flex-col p-0">
               {EMERGENCY.map((c, i) => (
                 <RevealItem key={c.phone} delay={i * 80} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-rule-dark py-4 last:border-b">
                   <div className="min-w-0">
@@ -242,6 +249,7 @@ export function GuideClient() {
                 </RevealItem>
               ))}
             </ul>
+            </div>
           </div>
         </section>
       )}

@@ -296,7 +296,7 @@ export function HomeClient({ places }: { places: Place[] }) {
       <EthnoBand id="band-guide" />
 
       {/* ---------------------------------------------------------- Рассказы */}
-      <section className={SECTION}>
+      <section className={`${SECTION} newbie`}>
         <div className={WRAP}>
           <SectionHead eyebrow={t.common.customs} title={t.common.customsTitle} lead={t.common.customsSub} />
           <ul className="-mx-5 m-0 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
@@ -323,7 +323,7 @@ export function HomeClient({ places }: { places: Place[] }) {
       </section>
 
       {/* ------------------------------------------------------------ Узоры */}
-      <section className={`${SECTION} relative overflow-hidden border-y border-rule bg-cream-2`}>
+      <section className={`${SECTION} newbie relative overflow-hidden border-y border-rule bg-cream-2`}>
         <Medallion id="motif-watermark" size={520} color="#B0141F" className="spin-slow pointer-events-none absolute -right-[160px] top-[40px] opacity-[0.05]" />
         <div className={`${WRAP} relative`}>
           <SectionHead eyebrow={t.home.motifsEyebrow} title={t.home.motifsTitle} lead={t.home.motifsSub} />
@@ -348,7 +348,7 @@ export function HomeClient({ places }: { places: Place[] }) {
       </section>
 
       {/* ------------------------------------------------------------ Вопросы */}
-      <section className={`${SECTION} bg-cream-2`}>
+      <section className={`${SECTION} newbie bg-cream-2`}>
         <div className={`${WRAP} grid gap-8 lg:grid-cols-[0.8fr_1.2fr]`}>
           <div>
             <span className="eyebrow">FAQ</span>

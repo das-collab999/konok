@@ -6,6 +6,7 @@ import { Offline } from "@/components/Offline";
 import { ArtDefs } from "@/components/art";
 import { AutoTranslate } from "@/components/AutoTranslate";
 import { SosButton } from "@/components/Sos";
+import { TravellerPrompt } from "@/components/Traveller";
 
 // Шрифты лежат в самом проекте (src/app/fonts) и подключены в globals.css:
 // сборка не зависит от Google Fonts, сайт работает и без интернета.
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TabBar />
           <AutoTranslate />
           <SosButton />
+          <TravellerPrompt />
         </LangProvider>
       </body>
     </html>
