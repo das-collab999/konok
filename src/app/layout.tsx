@@ -6,6 +6,7 @@ import { Header, Footer, TabBar } from "@/components/Header";
 import { Offline } from "@/components/Offline";
 import { ArtDefs } from "@/components/art";
 import { AutoTranslate } from "@/components/AutoTranslate";
+import { SosButton } from "@/components/Sos";
 
 // Fonts are downloaded at build time and served from our own domain:
 // the site needs no outside request and works offline.
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <TabBar />
           <AutoTranslate />
+          <SosButton />
         </LangProvider>
       </body>
     </html>

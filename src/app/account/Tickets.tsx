@@ -31,7 +31,11 @@ export function TicketList({ list, me, side }: { list: Ticket[]; me: User; side:
         return (
           <li key={t.id} className="overflow-hidden rounded-[16px] border border-rule bg-paper">
             <button type="button" onClick={() => setOpen(isOpen ? null : t.id)} className="flex w-full cursor-pointer items-center gap-3 border-0 bg-transparent p-4 text-left">
-              <span className={`h-2.5 w-2.5 flex-none rounded-full ${t.status === "open" ? (waiting ? "bg-[#F2B01E]" : "bg-[#2F7D4A]") : "bg-[#D9C6AE]"}`} />
+              {t.sos ? (
+                <span className={`inline-flex h-7 flex-none items-center rounded-full px-2.5 text-[12px] font-extrabold text-white ${t.status === "open" ? "bg-[#D7261E]" : "bg-[#8F7C78]"}`}>SOS</span>
+              ) : (
+                <span className={`h-2.5 w-2.5 flex-none rounded-full ${t.status === "open" ? (waiting ? "bg-[#F2B01E]" : "bg-[#2F7D4A]") : "bg-[#D9C6AE]"}`} />
+              )}
               <span className="min-w-0 flex-1">
                 <strong className="block truncate text-[15px] text-ink-2">{t.subject}</strong>
                 <span className="block text-[13px] text-fg-muted">
@@ -44,6 +48,15 @@ export function TicketList({ list, me, side }: { list: Ticket[]; me: User; side:
             </button>
             {isOpen && (
               <div className="border-t border-rule bg-cream px-4 py-4">
+                {t.sos && (
+                  <div className="mb-3 flex flex-wrap items-center gap-2 rounded-[12px] bg-[#FBE3E1] px-3 py-2.5 text-[14px] text-[#8A1A14]">
+                    <strong>{tx("Сигнал SOS", "SOS alert")} · {t.sos.at}</strong>
+                    {t.sos.lat != null && t.sos.lng != null ? (
+                      <a href={`https://maps.google.com/?q=${t.sos.lat},${t.sos.lng}`} target="_blank" rel="noreferrer" className="font-semibold text-[#8A1A14]">{tx("Открыть на карте", "Open on map")} ({t.sos.lat.toFixed(4)}, {t.sos.lng.toFixed(4)}{t.sos.acc ? `, ±${t.sos.acc} м` : ""})</a>
+                    ) : <span>{tx("без координат", "no coordinates")}</span>}
+                    {t.sos.phone && <a href={`tel:${t.sos.phone.replace(/\s/g, "")}`} className="font-semibold text-[#8A1A14]">{tx("Позвонить", "Call")} {t.sos.phone}</a>}
+                  </div>
+                )}
                 <div className="flex flex-col gap-2.5">
                   {t.messages.map((m, i) => (
                     <div key={i} className={`max-w-[85%] rounded-[14px] px-4 py-2.5 text-[14.5px] leading-relaxed ${m.from === side ? "self-end bg-[#14100F] text-white" : "self-start border border-rule bg-paper"}`}>

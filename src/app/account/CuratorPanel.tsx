@@ -17,7 +17,8 @@ export function CuratorPanel({ me }: { me: User }) {
   const ed = edits();
   const bookings = allBookings().filter((b) => fam.includes(b.slug));
   const fresh = bookings.filter((b) => b.status === "new");
-  const myTickets = tickets().filter((t) => !t.slug || fam.includes(t.slug));
+  const myTickets = tickets().filter((t) => !t.slug || fam.includes(t.slug)).sort((a, b) => Number(!!(b.sos && b.status === "open")) - Number(!!(a.sos && a.status === "open")));
+  const alarms = myTickets.filter((t) => t.sos && t.status === "open");
   const waiting = myTickets.filter((t) => t.status === "open" && t.messages[t.messages.length - 1]?.from === "guest");
   const today = new Date().toISOString().slice(0, 10);
   const inTrip = bookings.filter((b) => b.status === "confirmed" && b.date && b.date <= today);
@@ -30,6 +31,13 @@ export function CuratorPanel({ me }: { me: User }) {
         <Stat label={tx("Вопросы гостей", "Guest questions")} value={waiting.length} gold />
         <Stat label={tx("Гости в пути", "Guests on a trip")} value={inTrip.length} />
       </div>
+
+      {alarms.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3 rounded-[18px] bg-[#D7261E] px-5 py-4 text-white">
+          <strong className="text-[16px]">SOS · {alarms.length}</strong>
+          <span className="text-[14.5px]">{tx("Турист просит срочной помощи — откройте сигнал ниже и позвоните ему.", "A traveller needs urgent help — open the alert below and call them.")}</span>
+        </div>
+      )}
 
       <Block title={tx("Вопросы туристов", "Traveller questions")}>
         <TicketList list={myTickets} me={me} side="curator" />
