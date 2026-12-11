@@ -18,6 +18,18 @@ export type PhotoMeta = {
 };
 
 export const PHOTOS: Record<string, PhotoMeta> = {
+  // Еда: фото прислала команда (декабрь 2026), улучшены Real-ESRGAN
+  "kn-food-manty-1": { w: 1600, h: 1051, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-kuurdak-1": { w: 1600, h: 1200, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-boorsok-1": { w: 944, h: 1256, widths: [640,  944], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-kaimak-1": { w: 1600, h: 1066, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-kurut-1": { w: 736, h: 1308, widths: [640,  736], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-talkan-1": { w: 1600, h: 1062, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-beshbarmak-1": { w: 1600, h: 1147, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-lagman-1": { w: 1600, h: 1068, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-plov-1": { w: 1600, h: 899, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-kumys-1": { w: 1600, h: 1200, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-tea-1": { w: 1600, h: 1067, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   // Фото, присланные командой (декабрь 2026); улучшены нейросетью Real-ESRGAN
   "kn-arslanbob-place-1": { w: 1600, h: 1200, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-arslanbob-place-2": { w: 1548, h: 1896, widths: [640, 1200, 1548], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
@@ -146,23 +158,29 @@ export const PLACE_PHOTO: Record<string, string> = {
 
 /** Снимок для блюда или напитка (ключ — русское название). */
 export const MEAL_PHOTO: Record<string, string> = {
-  "Бешбармак": "beshbarmak-w",
-  "Лагман": "lagman-w",
-  "Манты": "manty-w",
-  "Кумыс": "kumys-w",
-  "Плов": "plov-w",
-  "Чай с горными травами": "tea-w",
+  "Бешбармак": "kn-food-beshbarmak-1",
+  "Лагман": "kn-food-lagman-1",
+  "Манты": "kn-food-manty-1",
+  "Куурдак": "kn-food-kuurdak-1",
+  "Боорсок": "kn-food-boorsok-1",
+  "Каймак с мёдом": "kn-food-kaimak-1",
+  "Курут": "kn-food-kurut-1",
+  "Талкан": "kn-food-talkan-1",
+  "Кумыс": "kn-food-kumys-1",
+  "Плов": "kn-food-plov-1",
+  "Чай с горными травами": "kn-food-tea-1",
 };
 
 /** Снимок для рассказа (ключ — slug рассказа). */
 export const STORY_PHOTO: Record<string, string> = {
   "kel-suu": "kn-kel-suu-1",
   "opera": "kn-opera-1",
-  beshbarmak: "beshbarmak-w",
-  lagman: "lagman-w",
-  manty: "manty-w",
-  kumys: "kumys-w",
-  plov: "plov-w",
+  beshbarmak: "kn-food-beshbarmak-1",
+  lagman: "kn-food-lagman-1",
+  manty: "kn-food-manty-1",
+  boorsok: "kn-food-boorsok-1",
+  kumys: "kn-food-kumys-1",
+  plov: "kn-food-plov-1",
   burana: "kn-burana-1",
   "tash-rabat": "kn-tash-rabat-story-1",
   "son-kul": "kn-son-kul-1",
@@ -179,7 +197,7 @@ export const STORY_PHOTO: Record<string, string> = {
   shyrdak: "shyrdak-w",
   "ak-kalpak": "felt-rugs-w",
   "tushoo-kesuu": "tashrabat-family-w",
-  nooruz: "tea-w",
+  nooruz: "kn-food-tea-1",
 };
 
 /** Снимок для обычая со страницы истории. */
@@ -202,7 +220,7 @@ export const ERA_PHOTO: Record<string, string> = {
 };
 
 /** Снимок для впечатления (порядок как в t.home.experiences). */
-export const EXPERIENCE_PHOTO: string[] = ["shyrdak-w", "beshbarmak-w", "jetyoguz-horses-w", "sunset-w"];
+export const EXPERIENCE_PHOTO: string[] = ["shyrdak-w", "kn-food-beshbarmak-1", "jetyoguz-horses-w", "sunset-w"];
 
 /** Галереи: все снимки места или рассказа (ключ места — slug, рассказа — "story:slug"). */
 export const GALLERY: Record<string, string[]> = {
