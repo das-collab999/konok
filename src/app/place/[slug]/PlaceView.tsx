@@ -15,8 +15,10 @@ import { Reveal } from "@/components/motion";
 import { BookingCard } from "./BookingCard";
 import { Reviews, Stars } from "@/components/Reviews";
 import { ratingFor, reviewsFor } from "@/data/reviews";
+import { useLivePlace } from "@/lib/demoStore";
 
-export function PlaceView({ place }: { place: Place }) {
+export function PlaceView({ place: base }: { place: Place }) {
+  const place = useLivePlace(base);
   const { lang, t } = useLang();
   const fav = useFavourites();
   const [copied, setCopied] = useState(false);

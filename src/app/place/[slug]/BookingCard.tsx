@@ -6,6 +6,7 @@ import { EXTRAS, calcTotal, toSom, type Place } from "@/data/places";
 import { formatDate } from "@/lib/useBooking";
 import { pick, useLang } from "@/lib/i18n";
 import { Icon } from "@/components/ui";
+import { hitsBlocked, useLivePlace } from "@/lib/demoStore";
 
 function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
   const btn =
@@ -22,7 +23,8 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
   );
 }
 
-export function BookingCard({ place }: { place: Place }) {
+export function BookingCard({ place: base }: { place: Place }) {
+  const place = useLivePlace(base);
   const router = useRouter();
   const sp = useSearchParams();
   const { lang, t } = useLang();
@@ -57,7 +59,13 @@ export function BookingCard({ place }: { place: Place }) {
     return e ? pick(e.label, lang) : id;
   };
 
+  const busy = !place.open || hitsBlocked(place.blocked, date, nights);
+  const busyText = !place.open
+    ? (lang === "en" || lang === "zh" ? "The host isn't taking guests right now" : "Хозяин сейчас не принимает гостей")
+    : (lang === "en" || lang === "zh" ? "These dates are taken — choose others" : "Эти даты заняты — выберите другие");
+
   const book = () => {
+    if (busy) return;
     const q = new URLSearchParams({ n: String(nights), g: String(guests), d: date, x: extras.join(",") });
     router.push(`/place/${place.slug}/pay/?${q}`);
   };
@@ -108,7 +116,8 @@ export function BookingCard({ place }: { place: Place }) {
           </div>
         </div>
 
-        <button type="button" onClick={book} className="pill pill-accent mt-6 w-full">
+        {busy && <p className="m-0 mt-5 rounded-[12px] bg-[#FCEFD2] px-4 py-3 text-[14px] font-semibold text-ink-2">{busyText}</p>}
+        <button type="button" onClick={book} disabled={busy} className="pill pill-accent mt-6 w-full disabled:cursor-not-allowed disabled:opacity-50">
           {t.place.book}
           <Icon name="arrow" size={15} strokeWidth={1.8} />
         </button>
@@ -120,19 +129,19 @@ export function BookingCard({ place }: { place: Place }) {
 
       {/* На телефоне кнопка брони всегда под рукой: страница длинная,
           и искать карточку внизу неудобно. */}
-      <div className="fixed inset-x-0 bottom-16 z-40 flex items-center justify-between gap-4 border-t border-rule bg-cream/97 px-5 py-2.5 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-[86px] z-40 flex items-center justify-between gap-4 border-t border-rule bg-cream/97 px-5 py-2.5 backdrop-blur lg:hidden">
         <span className="min-w-0">
           <span className="block text-[20px] font-bold leading-tight text-ink-2">${total}</span>
           <span className="block text-[12px] text-fg-subtle">
             {nights} {t.common.nights} · {guests} {t.common.guests}
           </span>
         </span>
-        <button type="button" onClick={book} className="pill pill-accent h-11 flex-none px-6">
+        <button type="button" onClick={book} disabled={busy} className="pill pill-accent h-11 flex-none px-6 disabled:opacity-50">
           {t.place.book}
           <Icon name="arrow" size={15} strokeWidth={1.8} />
         </button>
       </div>
-      <div className="h-24 lg:hidden" aria-hidden="true" />
+      <div className="h-28 lg:hidden" aria-hidden="true" />
     </aside>
   );
 }

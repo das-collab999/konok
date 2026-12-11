@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LANGS, useLang, type Lang } from "@/lib/i18n";
 import { Icon } from "./ui";
+import { startAutoTranslate, stopAutoTranslate } from "./AutoTranslate";
 
 /**
  * Выбор языка.
@@ -144,7 +145,7 @@ export function LangPicker() {
                   <button
                     key={l.code}
                     type="button"
-                    onClick={() => { setLang(l.code as Lang); setOpen(false); }}
+                    onClick={() => { setLang(l.code as Lang); setOpen(false); if (/googtrans=/.test(document.cookie)) stopAutoTranslate(); }}
                     className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-[15px] transition-colors hover:bg-cream-2 ${
                       lang === l.code ? "bg-cream-2 font-semibold" : ""
                     }`}
@@ -161,18 +162,15 @@ export function LangPicker() {
                 <p className="eyebrow m-0 px-2 pb-1.5 pt-4">{t.common.langMore}</p>
                 <p className="m-0 px-3 pb-2 text-[12px] leading-snug text-fg-subtle">{t.common.langHint}</p>
                 {others.map((l) => (
-                  <a
+                  <button
                     key={l.code}
-                    href={`https://translate.google.com/translate?sl=auto&tl=${l.code}&u=${encodeURIComponent(
-                      typeof window === "undefined" ? "" : window.location.href,
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-[15px] text-fg no-underline transition-colors hover:bg-cream-2"
+                    type="button"
+                    onClick={() => { setOpen(false); startAutoTranslate(l.code); }}
+                    className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border-0 bg-transparent px-3 py-2.5 text-left text-[15px] text-fg transition-colors hover:bg-cream-2"
                   >
                     <span>{l.native}</span>
                     <Icon name="arrow" size={14} strokeWidth={1.8} className="text-fg-subtle" />
-                  </a>
+                  </button>
                 ))}
               </>
             )}

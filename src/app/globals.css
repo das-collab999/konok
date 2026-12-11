@@ -463,3 +463,8 @@ body.is-pitch { overflow: hidden; }
 .felt::before { display: none; }
 .tile-mark { display: none; }
 .tile { background: var(--color-paper); }
+
+/* Встроенный переводчик Google: прячем его верхнюю полосу и подсказки */
+.goog-te-banner-frame, iframe.skiptranslate, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }

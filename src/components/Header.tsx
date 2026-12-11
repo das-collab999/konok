@@ -9,6 +9,7 @@ import { pick, useLang } from "@/lib/i18n";
 import { LangPicker } from "./LangPicker";
 import { Icon, type IconName } from "./ui";
 import { KonokLogo } from "./ethno";
+import { useAuth } from "@/lib/auth";
 
 export function Header() {
   const { lang, t } = useLang();
@@ -16,6 +17,9 @@ export function Header() {
   const fav = useFavourites();
   const [menu, setMenu] = useState(false);
   const [drawer, setDrawer] = useState(false);
+  const { user } = useAuth();
+  const enter = lang === "en" || lang === "zh" ? "Sign in" : "Войти";
+  const cabinet = lang === "en" || lang === "zh" ? "Account" : "Кабинет";
   const [scrolled, setScrolled] = useState(false);
   const nav = "inline-flex h-11 items-center text-[14px] font-semibold text-fg-muted no-underline transition-colors hover:text-ink";
 
@@ -56,7 +60,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label={t.common.sections} className="hidden items-center gap-5 whitespace-nowrap min-[1360px]:flex">
+        <nav aria-label={t.common.sections} className="hidden items-center gap-5 whitespace-nowrap min-[1500px]:flex">
           {links.map((i) => {
             const on = path === i.href || (i.href !== "/" && path.startsWith(i.href));
             return (
@@ -79,9 +83,19 @@ export function Header() {
             {t.common.favourites}
             <span className="inline-grid h-[22px] min-w-[22px] place-items-center rounded-full bg-ink px-1.5 text-[12px] text-white">{fav.list.length}</span>
           </button>
+          <Link
+            href={user ? "/account/" : "/login/"}
+            aria-label={user ? cabinet : enter}
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[#14100F] pl-1.5 pr-1.5 text-[14px] font-semibold text-white no-underline transition-colors hover:bg-[#2A201E] sm:pr-4"
+          >
+            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[rgba(246,196,83,.18)] text-[13px] font-bold text-gold">
+              {user ? user.name.slice(0, 1).toUpperCase() : <Icon name="user" size={15} strokeWidth={2} />}
+            </span>
+            <span className="hidden sm:inline">{user ? cabinet : enter}</span>
+          </Link>
           <button
             type="button" onClick={() => setMenu((v) => !v)} aria-expanded={menu} aria-label={t.common.sections}
-            className="flex h-[42px] w-[42px] cursor-pointer flex-col justify-between rounded-[10px] border border-rule bg-paper px-2 py-[11px] min-[1360px]:hidden"
+            className="flex h-[42px] w-[42px] cursor-pointer flex-col justify-between rounded-[10px] border border-rule bg-paper px-2 py-[11px] min-[1500px]:hidden"
           >
             <span className={`block h-0.5 w-full rounded bg-ink transition-transform ${menu ? "translate-y-[7px] rotate-45" : ""}`} />
             <span className={`block h-0.5 w-full rounded bg-ink transition-opacity ${menu ? "opacity-0" : ""}`} />
@@ -92,7 +106,7 @@ export function Header() {
 
       {/* меню на телефоне, как в NOMAD: выпадает под шапкой */}
       {menu && (
-        <nav className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(94,10,18,.1)] min-[1360px]:hidden">
+        <nav className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(94,10,18,.1)] min-[1500px]:hidden">
           {links.map((i) => (
             <Link key={i.href} href={i.href} className="flex h-11 items-center justify-between rounded-[10px] px-3 text-[15.5px] font-semibold text-fg no-underline hover:bg-cream">
               {i.label}
@@ -188,7 +202,7 @@ export function Footer() {
   const link = "inline-flex h-9 items-center text-[14px] text-on-dark-muted no-underline transition-colors hover:text-[#F8D98A]";
 
   return (
-    <footer className="bg-ink-2 text-on-dark-muted">
+    <footer className="bg-[#14100F] text-on-dark-muted">
       <div className="mx-auto max-w-[1220px] px-5 pb-7 pt-14 sm:px-10">
         <div className="grid gap-8 border-b border-white/[.12] pb-9 md:grid-cols-[1.5fr_2fr]">
           <div className="max-w-[340px]">

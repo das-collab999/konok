@@ -8,6 +8,7 @@ import { formatDate, useBooking } from "@/lib/useBooking";
 import { saveBooking } from "@/lib/bookings";
 import { pick, useLang } from "@/lib/i18n";
 import { Icon } from "@/components/ui";
+import { currentUser } from "@/lib/auth";
 
 const field = "field";
 
@@ -41,7 +42,9 @@ export function PayForm({ place }: { place: Place }) {
       nights, guests, date, total,
       name: name.trim(),
       phone: phone.trim(),
-      status: "pending",
+      status: "new",
+      userId: currentUser()?.id,
+      createdAt: new Date().toISOString().slice(0, 10),
     });
 
     router.push(`/place/${place.slug}/done/?${query}&name=${encodeURIComponent(name.trim())}&c=${code}`);

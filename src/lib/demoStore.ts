@@ -1,0 +1,178 @@
+"use client";
+
+/**
+ * Данные кабинетов в демо-режиме: брони всех гостей, их статусы,
+ * обращения в поддержку, правки хозяев и проверки кураторов.
+ * Всё хранится в браузере; с Supabase это станут таблицы.
+ */
+
+import { useCallback, useEffect, useState } from "react";
+import { readBookings, type SavedBooking } from "./bookings";
+
+export type Status = "new" | "confirmed" | "declined" | "done" | "cancelled";
+export type Booking = SavedBooking & { status: Status; createdAt: string; userId?: string; email?: string };
+
+export type Ticket = {
+  id: string;
+  userId: string;
+  userName: string;
+  slug?: string;
+  subject: string;
+  status: "open" | "closed";
+  createdAt: string;
+  messages: { from: "guest" | "curator"; name: string; text: string; at: string }[];
+};
+
+export type PlaceEdit = { price?: number; open?: boolean; blocked?: string[]; note?: string; hidden?: boolean };
+export type Check = Record<string, boolean>;
+
+const K = {
+  bookings: "konok-demo-bookings",
+  status: "konok-booking-status",
+  tickets: "konok-tickets",
+  edits: "konok-place-edits",
+  checks: "konok-checks",
+};
+const EVENT = "konok-store";
+
+function read<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+function write(key: string, v: unknown) {
+  try { localStorage.setItem(key, JSON.stringify(v)); } catch {}
+  try { window.dispatchEvent(new Event(EVENT)); } catch {}
+}
+
+const day = (n: number) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+/** Примеры броней от других гостей, чтобы кабинетам было что показать. */
+function demoBookings(): Booking[] {
+  const b = (code: string, slug: string, title: string, host: string, name: string, phone: string, d: number, nights: number, guests: number, price: number, status: Status, userId?: string): Booking => ({
+    code, slug, title, host, name, phone, date: day(d), nights, guests, total: price * nights * guests, status, createdAt: day(Math.min(d, 0) - 3), userId,
+  });
+  return [
+    b("KN-4821", "sonkul-aseke", "Юрты семьи Асеке на берегу Сон-Куля", "Семья Асеке", "Лена", "+7 701 123 45 67", 12, 2, 2, 25, "new", "u-guest"),
+    b("KN-4790", "sonkul-aseke", "Юрты семьи Асеке на берегу Сон-Куля", "Семья Асеке", "Tom Walker", "+44 7700 900123", 20, 3, 2, 25, "confirmed"),
+    b("KN-4702", "sonkul-aseke", "Юрты семьи Асеке на берегу Сон-Куля", "Семья Асеке", "Ming Li", "+86 138 0013 8000", -14, 2, 1, 25, "done"),
+    b("KN-4833", "tash-rabat", "Юртовый лагерь у караван-сарая Таш-Рабат", "Семья Жумабека", "Anna Müller", "+49 151 2345678", 8, 1, 2, 30, "new"),
+    b("KN-4755", "jety-oguz", "Юрты в ущелье Джети-Огуз", "Семья Бакыта", "Даниил", "+7 916 555 12 34", 5, 2, 3, 22, "confirmed"),
+    b("KN-4610", "karakol-archa", "Гостевой дом «Арча» в Караколе", "Семья Эрмека", "Sophie", "+33 6 12 34 56 78", -30, 4, 2, 18, "done"),
+    b("KN-4840", "arslanbob", "Гостевой дом в ореховом лесу", "Семья Ибрагима", "Мадина", "+996 555 12 34 56", 15, 2, 4, 15, "new"),
+    b("KN-4688", "tamga", "Юрты у воды на южном берегу", "Семья Гульнары", "Олжас", "+7 777 123 45 67", -6, 3, 2, 20, "done", "u-guest"),
+  ];
+}
+
+export function allBookings(): Booking[] {
+  const demo = read<Booking[] | null>(K.bookings, null) ?? (() => { const d = demoBookings(); write(K.bookings, d); return d; })();
+  const mine: Booking[] = readBookings().map((x) => ({
+    ...(x as Booking),
+    status: (["new", "confirmed", "declined", "done", "cancelled"].includes(String(x.status)) ? x.status : "new") as Status,
+    createdAt: (x as Booking).createdAt ?? day(0),
+  }));
+  const st = read<Record<string, Status>>(K.status, {});
+  return [...mine, ...demo.filter((d) => !mine.some((m) => m.code === d.code))]
+    .map((x) => ({ ...x, status: st[x.code] ?? x.status }))
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+}
+
+export function setStatus(code: string, status: Status) {
+  write(K.status, { ...read<Record<string, Status>>(K.status, {}), [code]: status });
+}
+
+export function tickets(): Ticket[] {
+  const t = read<Ticket[] | null>(K.tickets, null);
+  if (t) return t;
+  const seeded: Ticket[] = [
+    {
+      id: "T-101", userId: "u-guest", userName: "Лена", slug: "sonkul-aseke", subject: "Как доехать до Сон-Куля без машины?", status: "open", createdAt: day(-1),
+      messages: [{ from: "guest", name: "Лена", text: "Здравствуйте! Мы прилетаем в Бишкек 12-го, машины нет. Можно ли добраться до юрт Асеке?", at: day(-1) }],
+    },
+    {
+      id: "T-097", userId: "u-x", userName: "Tom Walker", slug: "sonkul-aseke", subject: "Vegetarian food?", status: "closed", createdAt: day(-4),
+      messages: [
+        { from: "guest", name: "Tom Walker", text: "Can the host cook vegetarian meals?", at: day(-4) },
+        { from: "curator", name: "Айгуль", text: "Yes! Aseke-apa makes vegetable shorpo and fresh bread. I told her about you.", at: day(-4) },
+      ],
+    },
+  ];
+  write(K.tickets, seeded);
+  return seeded;
+}
+
+export function saveTickets(list: Ticket[]) {
+  write(K.tickets, list);
+}
+
+export function edits(): Record<string, PlaceEdit> {
+  return read<Record<string, PlaceEdit>>(K.edits, {});
+}
+export function saveEdit(slug: string, e: PlaceEdit) {
+  const all = edits();
+  write(K.edits, { ...all, [slug]: { ...all[slug], ...e } });
+}
+
+export const CHECK_ITEMS = [
+  { id: "photos", ru: "Фото совпадают с местом", en: "Photos match the place" },
+  { id: "toilet", ru: "Туалет и умывание как в описании", en: "Toilet and washing as described" },
+  { id: "road", ru: "Дорога проверена (машина / 4×4)", en: "Road checked (car / 4×4)" },
+  { id: "signal", ru: "Связь проверена", en: "Phone signal checked" },
+  { id: "safety", ru: "Аптечка и огнетушитель есть", en: "First-aid kit and extinguisher" },
+  { id: "bot", ru: "Хозяин умеет принимать бронь в боте", en: "Host can accept bookings in the bot" },
+];
+
+export function checks(): Record<string, Check> {
+  return read<Record<string, Check>>(K.checks, { "sonkul-aseke": { photos: true, toilet: true, road: true, signal: true, bot: true } });
+}
+export function saveCheck(slug: string, id: string, v: boolean) {
+  const all = checks();
+  write(K.checks, { ...all, [slug]: { ...all[slug], [id]: v } });
+}
+
+/** Перечитывает данные при любом изменении — в этой вкладке и в соседних. */
+export function useStore() {
+  const [tick, setTick] = useState(0);
+  const bump = useCallback(() => setTick((n) => n + 1), []);
+  useEffect(() => {
+    window.addEventListener(EVENT, bump);
+    window.addEventListener("storage", bump);
+    window.addEventListener("konok-auth", bump);
+    return () => {
+      window.removeEventListener(EVENT, bump);
+      window.removeEventListener("storage", bump);
+      window.removeEventListener("konok-auth", bump);
+    };
+  }, [bump]);
+  return tick;
+}
+
+export const COMMISSION = 0.12;
+export const usd = (n: number) => "$" + Math.round(n).toLocaleString("ru-RU");
+
+/** Место с правками хозяина: цена, приём гостей, занятые даты. */
+export function useLivePlace<P extends { slug: string; pricePerPersonUsd: number }>(place: P): P & { open: boolean; blocked: string[]; hidden: boolean } {
+  const tick = useStore();
+  const [e, setE] = useState<PlaceEdit>({});
+  useEffect(() => { setE(edits()[place.slug] ?? {}); }, [place.slug, tick]);
+  return { ...place, pricePerPersonUsd: e.price ?? place.pricePerPersonUsd, open: e.open ?? true, blocked: e.blocked ?? [], hidden: e.hidden ?? false };
+}
+
+/** Попадает ли поездка на занятые хозяином даты. */
+export function hitsBlocked(blocked: string[], date: string, nights: number) {
+  if (!date || !blocked.length) return false;
+  const start = new Date(`${date}T00:00:00`);
+  for (let i = 0; i < nights; i++) {
+    const d = new Date(start);
+    d.setDate(d.getDate() + i);
+    if (blocked.includes(d.toISOString().slice(0, 10))) return true;
+  }
+  return false;
+}
