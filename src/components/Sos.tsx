@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { EmbassyCard } from "@/components/Traveller";
 
 import { useEffect, useRef, useState } from "react";
@@ -133,15 +135,18 @@ export function SosButton() {
   const tick = useStore();
   const [trip, setTrip] = useState<Booking | null>(null);
   const [open, setOpen] = useState(false);
+  const path = usePathname() ?? "/";
   useEffect(() => { setTrip(user && user.role === "guest" ? activeTrip(user.id, user.phone) : null); }, [user, tick]);
   if (!user || !trip) return null;
+  // на странице места и оплаты кнопка закрывала бы цену и «Забронировать»
+  if (path.startsWith("/place/") || path.startsWith("/login")) return null;
   return (
     <>
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-label="SOS"
-        className="notranslate fixed bottom-[100px] right-4 z-[65] flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-[3px] border-white bg-[#D7261E] text-[15px] font-extrabold tracking-[0.04em] text-white shadow-[0_10px_28px_rgba(215,38,30,.5)] lg:bottom-6 lg:right-6"
+        className="notranslate fixed bottom-[104px] right-3 z-[65] flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-[#D7261E] text-[12px] font-extrabold tracking-[0.04em] text-white shadow-[0_10px_28px_rgba(215,38,30,.5)] lg:bottom-6 lg:right-6"
       >
         SOS
       </button>

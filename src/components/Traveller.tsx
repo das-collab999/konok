@@ -32,8 +32,8 @@ export function TravellerPrompt() {
   useEffect(() => {
     applyTravellerClass();
     if (readTraveller().answered) return;
-    if (path.startsWith("/login") || path.startsWith("/account")) return;
-    const id = setTimeout(() => setOpen(true), 2500);
+    if (path.startsWith("/login") || path.startsWith("/account") || path.startsWith("/place/")) return;
+    const id = setTimeout(() => setOpen(true), 8000);
     return () => clearTimeout(id);
   }, [path]);
 
