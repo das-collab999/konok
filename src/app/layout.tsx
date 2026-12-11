@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#B0141F" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#14100F" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -70,10 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <link rel="apple-touch-icon" href={`${base}/icon-180.png`} />
-        <link
-          rel="icon"
-          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%23B0141F'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2.4'%3E%3Ccircle cx='24' cy='24' r='13'/%3E%3Ccircle cx='24' cy='24' r='6.5'/%3E%3Cpath d='M24 11v5M24 32v5M11 24h5M32 24h5'/%3E%3C/g%3E%3C/svg%3E"
-        />
+        <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
       </head>
       <body className="flex min-h-screen flex-col">
         <ArtDefs />
