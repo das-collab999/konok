@@ -212,7 +212,7 @@ export function Cover({ place, wide = false, className = "", priority = false }:
   { place: Place; wide?: boolean; className?: string; priority?: boolean }) {
   // Настоящая фотография, если она есть; иначе — рисунок.
   const name = PLACE_PHOTO[place.slug];
-  const photo = wide && name ? `${name}-w` : name;
+  const photo = wide && name && hasPhoto(`${name}-w`) ? `${name}-w` : name;
   if (hasPhoto(photo)) {
     return (
       <Photo
@@ -240,7 +240,7 @@ export function Cover({ place, wide = false, className = "", priority = false }:
 /** Есть ли у места фотография (нужно, чтобы убрать плашку «фото скоро»). */
 export function hasPlacePhoto(place: Place, wide = false): boolean {
   const name = PLACE_PHOTO[place.slug];
-  return hasPhoto(wide && name ? `${name}-w` : name) || !!place.photo;
+  return hasPhoto(name) || (wide && !!name && hasPhoto(`${name}-w`)) || !!place.photo;
 }
 
 /* ------------------------------------------------------------------ *

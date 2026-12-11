@@ -7,7 +7,7 @@ import { PLACES } from "@/data/places";
 import { useFavourites } from "@/lib/favourites";
 import { pick, useLang } from "@/lib/i18n";
 import { LangPicker } from "./LangPicker";
-import { Icon, type IconName } from "./ui";
+import { Icon } from "./ui";
 import { KonokLogo } from "./ethno";
 import { useAuth } from "@/lib/auth";
 
@@ -86,9 +86,9 @@ export function Header() {
           <Link
             href={user ? "/account/" : "/login/"}
             aria-label={user ? cabinet : enter}
-            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[#14100F] pl-1.5 pr-1.5 text-[14px] font-semibold text-white no-underline transition-colors hover:bg-[#2A201E] sm:pr-4"
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[#C8102E] pl-1.5 pr-1.5 text-[14px] font-semibold text-white no-underline transition-colors hover:bg-[#9B0C24] sm:pr-4"
           >
-            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[rgba(246,196,83,.18)] text-[13px] font-bold text-gold">
+            <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[rgba(249,200,14,.18)] text-[13px] font-bold text-gold">
               {user ? user.name.slice(0, 1).toUpperCase() : <Icon name="user" size={15} strokeWidth={2} />}
             </span>
             <span className="hidden sm:inline">{user ? cabinet : enter}</span>
@@ -156,17 +156,19 @@ export function Header() {
   );
 }
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /** Нижняя панель на телефоне: пять понятных вкладок, всегда под рукой. */
 export function TabBar() {
   const { t } = useLang();
   const path = usePathname() ?? "/";
 
-  const items: { href: string; label: string; icon: IconName; active: boolean }[] = [
+  const items: { href: string; label: string; icon: string; active: boolean }[] = [
     { href: "/stays/", label: t.nav.stays, icon: "bed", active: path.startsWith("/stays") || path.startsWith("/place") },
-    { href: "/map/", label: t.common.mapPage, icon: "pin", active: path.startsWith("/map") },
-    { href: "/guide/", label: t.nav.guide, icon: "book", active: path.startsWith("/guide") },
-    { href: "/trip/", label: t.nav.trip, icon: "calendar", active: path.startsWith("/trip") },
-    { href: "/bookings/", label: t.nav.bookings, icon: "check", active: path.startsWith("/bookings") },
+    { href: "/map/", label: t.common.mapPage, icon: "map", active: path.startsWith("/map") },
+    { href: "/guide/", label: t.nav.guide, icon: "guide", active: path.startsWith("/guide") },
+    { href: "/trip/", label: t.nav.trip, icon: "trip", active: path.startsWith("/trip") },
+    { href: "/bookings/", label: t.nav.bookings, icon: "bookings", active: path.startsWith("/bookings") },
   ];
 
   return (
@@ -174,20 +176,22 @@ export function TabBar() {
       aria-label={t.common.sections}
       className="sticky bottom-0 z-50 px-3 pb-[calc(10px+env(safe-area-inset-bottom))] pt-2 lg:hidden"
     >
-      <div className="grid grid-cols-5 rounded-[22px] border border-[rgba(246,196,83,.22)] bg-[#14100F]/[.96] p-1.5 shadow-[0_12px_32px_rgba(20,16,15,.35)] backdrop-blur-xl">
+      <div className="grid grid-cols-5 rounded-[22px] border border-[rgba(249,200,14,.22)] bg-[#C8102E]/[.96] p-1.5 shadow-[0_12px_32px_rgba(110,8,24,.35)] backdrop-blur-xl">
         {items.map((i) => (
           <Link
             key={i.href}
             href={i.href}
             aria-current={i.active ? "page" : undefined}
             className={`flex h-[58px] flex-col items-center justify-center gap-1 rounded-[16px] px-1 text-center no-underline transition-colors ${
-              i.active ? "bg-[rgba(246,196,83,.14)]" : "hover:bg-white/[.05]"
+              i.active ? "bg-[rgba(249,200,14,.14)]" : "hover:bg-white/[.05]"
             }`}
           >
-            <span className={i.active ? "text-gold" : "text-white/70"}>
-              <Icon name={i.icon} size={21} strokeWidth={1.7} />
-            </span>
-            <span className={`text-[10px] leading-none tracking-[-0.01em] ${i.active ? "font-semibold text-gold" : "text-white/70"}`}>
+            <span
+              aria-hidden="true"
+              className={`block h-[23px] w-[23px] ${i.active ? "bg-gold" : "bg-white/80"}`}
+              style={{ WebkitMask: `url(${BASE}/icons/tab-${i.icon}.png) center/contain no-repeat`, mask: `url(${BASE}/icons/tab-${i.icon}.png) center/contain no-repeat` }}
+            />
+            <span className={`text-[10px] leading-none tracking-[-0.01em] ${i.active ? "font-semibold text-gold" : "text-white/80"}`}>
               {i.label}
             </span>
           </Link>
@@ -202,7 +206,7 @@ export function Footer() {
   const link = "inline-flex h-9 items-center text-[14px] text-on-dark-muted no-underline transition-colors hover:text-[#F8D98A]";
 
   return (
-    <footer className="bg-[#14100F] text-on-dark-muted">
+    <footer className="bg-[#C8102E] text-on-dark-muted">
       <div className="mx-auto max-w-[1220px] px-5 pb-7 pt-14 sm:px-10">
         <div className="grid gap-8 border-b border-white/[.12] pb-9 md:grid-cols-[1.5fr_2fr]">
           <div className="max-w-[340px]">

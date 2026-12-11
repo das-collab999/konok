@@ -52,13 +52,13 @@ export function HeroMesh({ className = "" }: { className?: string }) {
       ctx.lineWidth = 1;
       for (let r = 0; r < ROWS; r++) {
         const a = 0.05 + (r / ROWS) * 0.22;
-        ctx.strokeStyle = `rgba(246,196,83,${a})`;
+        ctx.strokeStyle = `rgba(249,200,14,${a})`;
         ctx.beginPath();
         pts[r].forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
         ctx.stroke();
       }
       for (let col = 0; col < COLS; col += 2) {
-        ctx.strokeStyle = "rgba(246,196,83,0.08)";
+        ctx.strokeStyle = "rgba(249,200,14,0.08)";
         ctx.beginPath();
         for (let r = 0; r < ROWS; r++) {
           const [x, y] = pts[r][col];

@@ -104,7 +104,7 @@ export function HostPanel({ me }: { me: User }) {
               </div>
               <div className="flex flex-wrap gap-2">
                 {blocked.map((d) => (
-                  <button key={d} type="button" onClick={() => saveEdit(slug, { blocked: blocked.filter((x) => x !== d) })} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[#14100F] px-3 text-[13px] text-white">
+                  <button key={d} type="button" onClick={() => saveEdit(slug, { blocked: blocked.filter((x) => x !== d) })} className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-[#C8102E] px-3 text-[13px] text-white">
                     {d} <span className="text-gold">×</span>
                   </button>
                 ))}

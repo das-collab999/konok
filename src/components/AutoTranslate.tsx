@@ -84,9 +84,9 @@ export function AutoTranslate() {
   return (
     <>
       <div id="konok-gt" className="hidden" />
-      <div className="notranslate fixed bottom-[96px] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-[#14100F] py-1.5 pl-4 pr-1.5 text-[13px] text-white shadow-[0_10px_30px_rgba(0,0,0,.3)] lg:bottom-6">
+      <div className="notranslate fixed bottom-[96px] left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 whitespace-nowrap rounded-full bg-[#C8102E] py-1.5 pl-4 pr-1.5 text-[13px] text-white shadow-[0_10px_30px_rgba(0,0,0,.3)] lg:bottom-6">
         <span>Google Translate · {target.toUpperCase()}</span>
-        <button type="button" onClick={stopAutoTranslate} className="h-8 cursor-pointer rounded-full border-0 bg-[#F2B01E] px-3 text-[13px] font-semibold text-[#14100F]">
+        <button type="button" onClick={stopAutoTranslate} className="h-8 cursor-pointer rounded-full border-0 bg-[#F2B01E] px-3 text-[13px] font-semibold text-[#3A0A10]">
           Original
         </button>
       </div>

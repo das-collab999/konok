@@ -27,7 +27,7 @@ export function AccountClient() {
       <section className="pine-band">
         <div className="mx-auto flex w-full max-w-[1220px] flex-col gap-5 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-12">
           <div className="flex items-center gap-4">
-            <span className="flex h-16 w-16 flex-none items-center justify-center rounded-[18px] bg-[rgba(246,196,83,.14)] font-display text-[26px] font-semibold text-gold">
+            <span className="flex h-16 w-16 flex-none items-center justify-center rounded-[18px] bg-[rgba(249,200,14,.14)] font-display text-[26px] font-semibold text-gold">
               {user.name.slice(0, 1).toUpperCase()}
             </span>
             <div className="min-w-0">

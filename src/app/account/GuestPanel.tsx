@@ -32,7 +32,7 @@ export function GuestPanel({ me }: { me: User }) {
         <Stat label={tx("Обращения", "Requests")} value={myTickets.length} />
       </div>
 
-      <section className="flex flex-col gap-4 rounded-[24px] bg-[#14100F] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <section className="flex flex-col gap-4 rounded-[24px] bg-[#C8102E] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div className="min-w-0">
           <span className="eyebrow eyebrow-light">{trip ? tx("Вы в поездке", "You're on a trip") : tx("Безопасность", "Safety")}</span>
           <h2 className="display m-0 mt-1.5 text-[22px] text-white">{trip ? trip.title : tx("Кнопка SOS всегда под рукой", "SOS is always at hand")}</h2>

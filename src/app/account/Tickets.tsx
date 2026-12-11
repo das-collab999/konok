@@ -59,7 +59,7 @@ export function TicketList({ list, me, side }: { list: Ticket[]; me: User; side:
                 )}
                 <div className="flex flex-col gap-2.5">
                   {t.messages.map((m, i) => (
-                    <div key={i} className={`max-w-[85%] rounded-[14px] px-4 py-2.5 text-[14.5px] leading-relaxed ${m.from === side ? "self-end bg-[#14100F] text-white" : "self-start border border-rule bg-paper"}`}>
+                    <div key={i} className={`max-w-[85%] rounded-[14px] px-4 py-2.5 text-[14.5px] leading-relaxed ${m.from === side ? "self-end bg-[#C8102E] text-white" : "self-start border border-rule bg-paper"}`}>
                       <small className={`block text-[12px] font-semibold ${m.from === side ? "text-gold" : "text-fg-subtle"}`}>{m.name} · {m.at}</small>
                       {m.text}
                     </div>

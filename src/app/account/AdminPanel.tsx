@@ -140,7 +140,7 @@ export function AdminPanel({ me }: { me: User }) {
         right={
           <div className="flex flex-wrap gap-1.5">
             {STATUSES.map((s) => (
-              <button key={s} type="button" onClick={() => setFilter(s)} className={`${btnGhost} h-8 px-3 text-[13px] ${filter === s ? "!border-[#14100F] !bg-[#14100F] !text-white" : ""}`}>
+              <button key={s} type="button" onClick={() => setFilter(s)} className={`${btnGhost} h-8 px-3 text-[13px] ${filter === s ? "!border-[#C8102E] !bg-[#C8102E] !text-white" : ""}`}>
                 {s === "all" ? tx("Все", "All") : s === "new" ? tx("Новые", "New") : s === "confirmed" ? tx("Подтв.", "Confirmed") : s === "done" ? tx("Состоялись", "Done") : s === "declined" ? tx("Откл.", "Declined") : tx("Отмен.", "Cancelled")}
               </button>
             ))}

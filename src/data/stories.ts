@@ -4,6 +4,7 @@
 import type { ArtName } from "@/components/art";
 import type { L } from "@/lib/i18n";
 import { CUSTOMS } from "./customs";
+import { CITY_PLACES } from "./cityPlaces";
 
 export type Story = {
   slug: string;
@@ -542,6 +543,7 @@ export const STORIES: Story[] = [
       },
     ],
   },
+  ...CITY_PLACES,
   ...CUSTOMS,
 ];
 

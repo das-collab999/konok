@@ -70,7 +70,7 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
 
   return (
     <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/55 sm:items-center" role="dialog" aria-modal="true" aria-label="SOS" onClick={onClose}>
-      <div className="notranslate max-h-[92vh] w-full max-w-[460px] overflow-y-auto rounded-t-[26px] bg-[#14100F] p-5 text-white sm:rounded-[26px] sm:p-6" onClick={(e) => e.stopPropagation()}>
+      <div className="notranslate max-h-[92vh] w-full max-w-[460px] overflow-y-auto rounded-t-[26px] bg-[#6E0818] p-5 text-white sm:rounded-[26px] sm:p-6" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <div>
             <span className="inline-flex h-7 items-center rounded-full bg-[#D7261E] px-3 text-[12.5px] font-bold tracking-[0.08em]">SOS</span>
@@ -82,7 +82,7 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
 
         {state !== "sent" ? (
           <div className="mt-5 grid gap-3">
-            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={tx("Что случилось? Можно пропустить", "What happened? Optional")} className="h-12 rounded-[14px] border border-white/15 bg-white/[.06] px-4 text-[15px] text-white outline-none placeholder:text-white/40 focus:border-[#F6C453]" />
+            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={tx("Что случилось? Можно пропустить", "What happened? Optional")} className="h-12 rounded-[14px] border border-white/15 bg-white/[.06] px-4 text-[15px] text-white outline-none placeholder:text-white/40 focus:border-[#F9C80E]" />
             <button type="button" onClick={send} disabled={state === "locating"} className="flex h-16 cursor-pointer items-center justify-center gap-3 rounded-[18px] border-0 bg-[#D7261E] text-[17px] font-bold text-white shadow-[0_10px_30px_rgba(215,38,30,.45)] disabled:opacity-70">
               {state === "locating" ? tx("Определяю место…", "Getting location…") : tx("Отправить сигнал куратору", "Send alert to curator")}
             </button>
@@ -104,15 +104,15 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
 
         <div className="mt-5 grid gap-2">
           {curator?.phone && (
-            <a href={`tel:${curator.phone.replace(/\s/g, "")}`} className="flex h-14 items-center justify-between rounded-[16px] bg-[#F2B01E] px-4 text-[#14100F] no-underline">
+            <a href={`tel:${curator.phone.replace(/\s/g, "")}`} className="flex h-14 items-center justify-between rounded-[16px] bg-[#F2B01E] px-4 text-[#3A0A10] no-underline">
               <span><strong className="block text-[15.5px]">{tx("Позвонить куратору", "Call your curator")} — {curator.name}</strong><span className="text-[13px]">{curator.phone}</span></span>
               <span className="text-[20px]">☎</span>
             </a>
           )}
           <div className="grid grid-cols-2 gap-2">
             {NUMBERS.map((x) => (
-              <a key={x.n} href={`tel:${x.n}`} className="flex flex-col rounded-[14px] border border-white/12 bg-white/[.05] px-4 py-3 text-white no-underline hover:border-[rgba(246,196,83,.5)]">
-                <strong className="font-display text-[22px] text-[#F6C453]">{x.n}</strong>
+              <a key={x.n} href={`tel:${x.n}`} className="flex flex-col rounded-[14px] border border-white/12 bg-white/[.05] px-4 py-3 text-white no-underline hover:border-[rgba(249,200,14,.5)]">
+                <strong className="font-display text-[22px] text-[#F9C80E]">{x.n}</strong>
                 <span className="text-[12.5px] leading-snug text-white/70">{tx(x.ru, x.en)}</span>
               </a>
             ))}

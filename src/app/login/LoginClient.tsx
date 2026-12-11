@@ -58,7 +58,7 @@ export function LoginClient() {
     <button
       type="button"
       onClick={() => { setTab(id); setErr(""); }}
-      className={`h-11 flex-1 cursor-pointer rounded-full border-0 text-[15px] font-semibold transition-colors ${tab === id ? "bg-[#14100F] text-white" : "bg-transparent text-fg-muted hover:text-fg"}`}
+      className={`h-11 flex-1 cursor-pointer rounded-full border-0 text-[15px] font-semibold transition-colors ${tab === id ? "bg-[#C8102E] text-white" : "bg-transparent text-fg-muted hover:text-fg"}`}
     >
       {label}
     </button>
@@ -146,7 +146,7 @@ export function LoginClient() {
             )}
           </div>
 
-          <aside className="flex flex-col gap-4 rounded-[24px] border border-[rgba(246,196,83,.22)] bg-[linear-gradient(160deg,#241B19,#14100F)] p-6 text-white sm:p-7">
+          <aside className="flex flex-col gap-4 rounded-[24px] border border-[rgba(249,200,14,.22)] bg-[linear-gradient(160deg,#C8102E,#9B0C24)] p-6 text-white sm:p-7">
             <span className="eyebrow eyebrow-light">{tx("Для показа", "For the demo")}</span>
             <h2 className="display m-0 text-[24px] leading-tight">{tx("Войти в один клик", "One-click sign-in")}</h2>
             <div className="grid gap-2">
@@ -155,9 +155,9 @@ export function LoginClient() {
                   key={r}
                   type="button"
                   onClick={async () => { await loginDemo(r); go(); }}
-                  className="flex cursor-pointer items-center gap-3 rounded-[14px] border border-white/10 bg-white/[.05] px-4 py-3 text-left text-white hover:border-[rgba(246,196,83,.5)]"
+                  className="flex cursor-pointer items-center gap-3 rounded-[14px] border border-white/10 bg-white/[.05] px-4 py-3 text-left text-white hover:border-[rgba(249,200,14,.5)]"
                 >
-                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-[rgba(246,196,83,.14)] text-gold"><Icon name={icon} size={18} strokeWidth={1.8} /></span>
+                  <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-[rgba(249,200,14,.14)] text-gold"><Icon name={icon} size={18} strokeWidth={1.8} /></span>
                   <strong className="text-[15px]">{pick(ROLE_LABEL[r], lang)}</strong>
                   <Icon name="arrow" size={16} strokeWidth={2} className="ml-auto text-white/50" />
                 </button>
