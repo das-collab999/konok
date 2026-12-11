@@ -32,7 +32,7 @@ export function PayForm({ place }: { place: Place }) {
       return;
     }
     if (!agree) {
-      setError(en ? "Please accept the booking rules and the personal data terms." : "Отметьте согласие с правилами брони и обработкой персональных данных.");
+      setError(en ? "Please accept the public offer and the personal data terms." : "Отметьте согласие с публичной офертой и обработкой персональных данных.");
       return;
     }
     setError("");
@@ -109,10 +109,10 @@ export function PayForm({ place }: { place: Place }) {
         <label className="flex cursor-pointer items-start gap-3 text-[14.5px] leading-relaxed text-fg-muted">
           <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 flex-none accent-[#C8102E]" />
           <span>
-            {en ? "I accept the " : "Я согласен(на) с "}
-            <Link href="/rules/" target="_blank" className="font-semibold text-teal">{en ? "booking and cancellation rules" : "правилами бронирования и отмены"}</Link>
-            {en ? " and the " : " и "}
-            <Link href="/privacy/" target="_blank" className="font-semibold text-teal">{en ? "processing of my personal data" : "обработкой персональных данных"}</Link>
+            {en ? "I accept the " : "Я принимаю условия "}
+            <Link href="/rules/" target="_blank" className="font-semibold text-teal">{en ? "public offer (booking terms)" : "публичной оферты"}</Link>
+            {en ? " and consent to the " : " и даю согласие на "}
+            <Link href="/privacy/" target="_blank" className="font-semibold text-teal">{en ? "processing of my personal data" : "обработку персональных данных"}</Link>
           </span>
         </label>
 

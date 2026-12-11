@@ -3,44 +3,61 @@
 import { LegalDoc, type Sec } from "@/components/LegalDoc";
 
 const SECS: Sec[] = [
-  { h: ["Кто есть кто", "Who is who"], p: [
-    ["Конок — площадка, которая соединяет туриста и хозяина жилья. Договор проживания заключается между туристом и хозяином.", "Konok is a platform that connects the guest and the host. The stay agreement is between the guest and the host."],
-    ["Конок отвечает за то, чтобы описание места было проверено куратором и чтобы бронь дошла до хозяина.", "Konok makes sure a curator has checked the listing and that the booking reaches the host."],
+  { h: ["Общие положения", "General provisions"], p: [
+    ["Настоящий документ является публичной офертой сервиса «Конок» (далее — Сервис) и определяет условия бронирования размещения через сайт Сервиса.", "This document is a public offer of the Konok service (the Service) and sets out the terms of booking accommodation through the Service's website."],
+    ["Акцептом оферты является отправка заявки на бронирование с отметкой о согласии с настоящими условиями. С момента акцепта Пользователь считается заключившим договор с Сервисом.", "Sending a booking request with the consent box ticked constitutes acceptance of this offer. From that moment the User is deemed to have entered into an agreement with the Service."],
+    ["Отношения сторон регулируются законодательством Кыргызской Республики.", "Relations between the parties are governed by the laws of the Kyrgyz Republic."],
   ]},
-  { h: ["Как работает бронь", "How booking works"], p: [
-    ["Турист отправляет заявку: место, дата заезда, ночи, гости, дополнительные услуги.", "The guest sends a request: place, check-in date, nights, guests, extras."],
-    ["Хозяин подтверждает её кнопкой «Кабыл алам» или отказывает кнопкой «Жок».", "The host accepts with «Кабыл алам» or declines with «Жок»."],
-    ["Бронь действует, когда в «Моих бронях» стоит статус «Подтверждена».", "The booking is valid once «My bookings» shows «Confirmed»."],
-    ["Если хозяин не ответил за 2 часа, куратор звонит ему сам и сообщает туристу результат.", "If the host doesn't answer within 2 hours, the curator calls them and tells the guest."],
+  { h: ["Термины", "Definitions"], p: [
+    ["Пользователь (Турист) — физическое лицо, направляющее заявку на бронирование.", "User (Guest) — an individual who sends a booking request."],
+    ["Хозяин — физическое лицо или индивидуальный предприниматель, предоставляющий размещение (юрта, гостевой дом).", "Host — an individual or sole proprietor providing accommodation (yurt, guesthouse)."],
+    ["Куратор — представитель Сервиса, сопровождающий Хозяина и Пользователя.", "Curator — a representative of the Service who supports the Host and the User."],
+    ["Бронь — заявка Пользователя, подтверждённая Хозяином.", "Booking — a User's request confirmed by the Host."],
   ]},
-  { h: ["Цена и оплата", "Price and payment"], p: [
-    ["Цена на сайте — итоговая: за человека за ночь, плюс выбранные услуги. Скрытых доплат нет.", "The price on the site is final: per person per night plus chosen extras. No hidden fees."],
-    ["Комиссия Конока — 12% от брони, остальное получает семья.", "Konok's fee is 12% of the booking; the rest goes to the family."],
-    ["В прототипе оплата демонстрационная: деньги не списываются.", "In the prototype, payment is a demo: no money is charged."],
+  { h: ["Предмет", "Subject"], p: [
+    ["Сервис предоставляет Пользователю сведения о местах размещения и возможность направить Хозяину заявку на бронирование.", "The Service provides the User with information about accommodation and the ability to send a booking request to the Host."],
+    ["Договор проживания заключается между Пользователем и Хозяином. Сервис не является стороной договора проживания и выступает информационным посредником.", "The accommodation agreement is concluded between the User and the Host. The Service is not a party to it and acts as an information intermediary."],
   ]},
-  { h: ["Отмена туристом", "Cancellation by the guest"], p: [
-    ["Больше чем за 7 дней до заезда — бесплатно, деньги возвращаются полностью.", "More than 7 days before check-in — free, full refund."],
-    ["От 7 до 2 дней — возвращается 50%.", "7 to 2 days before — 50% refund."],
-    ["Меньше чем за 48 часов или неявка — оплачивается первая ночь, остальное возвращается.", "Less than 48 hours or no-show — the first night is charged, the rest is refunded."],
+  { h: ["Порядок бронирования", "Booking procedure"], p: [
+    ["Пользователь выбирает место, дату заезда, количество ночей и гостей, дополнительные услуги и направляет заявку.", "The User selects the place, check-in date, number of nights and guests, extra services, and sends the request."],
+    ["Хозяин подтверждает или отклоняет заявку. Если Хозяин не ответил в течение 2 (двух) часов, Куратор связывается с ним и сообщает Пользователю результат.", "The Host accepts or declines the request. If the Host does not respond within 2 (two) hours, the Curator contacts the Host and informs the User of the outcome."],
+    ["Бронь считается подтверждённой с момента присвоения ей статуса «Подтверждена» в разделе «Мои брони».", "A booking is confirmed once it receives the status «Confirmed» in «My bookings»."],
   ]},
-  { h: ["Отмена хозяином и погода", "Cancellation by the host and weather"], p: [
-    ["Если отменил хозяин — турист получает все деньги, а куратор помогает найти другое место.", "If the host cancels, the guest gets a full refund and the curator helps find another place."],
-    ["Если дорогу закрыли из-за погоды или по решению властей — бесплатный перенос дат или полный возврат.", "If the road is closed due to weather or by the authorities — free date change or full refund."],
+  { h: ["Стоимость и оплата", "Price and payment"], p: [
+    ["Стоимость указывается на странице места и включает проживание и выбранные дополнительные услуги. Платежи, не указанные на странице, не взимаются.", "The price is shown on the place page and includes accommodation and selected extras. No payments not shown on the page are charged."],
+    ["Вознаграждение Сервиса составляет 12% стоимости брони; 88% стоимости получает Хозяин.", "The Service's fee is 12% of the booking value; the Host receives 88%."],
+    ["В период пилотного запуска оплата работает в демонстрационном режиме: денежные средства не списываются.", "During the pilot launch, payment works in demo mode: no funds are charged."],
   ]},
-  { h: ["Если место не такое, как в описании", "If the place doesn't match the listing"], p: [
-    ["Сообщите куратору в течение 24 часов после заезда — с фото.", "Tell the curator within 24 hours of check-in, with photos."],
-    ["Куратор проверит и вернёт деньги за неиспользованные ночи или предложит другое место.", "The curator checks and refunds unused nights or offers another place."],
+  { h: ["Отмена и возврат", "Cancellation and refunds"], p: [
+    ["При отмене Пользователем более чем за 7 (семь) календарных дней до заезда возвращается 100% стоимости.", "If the User cancels more than 7 (seven) calendar days before check-in, 100% is refunded."],
+    ["При отмене за 7–2 суток до заезда возвращается 50% стоимости.", "If cancelled 7 to 2 days before check-in, 50% is refunded."],
+    ["При отмене менее чем за 48 часов или неявке удерживается стоимость первой ночи, остаток возвращается.", "If cancelled less than 48 hours before check-in, or in case of no-show, the first night is charged and the rest is refunded."],
+    ["При отмене Хозяином, а также при закрытии дороги из-за погоды или по решению государственных органов возвращается 100% стоимости либо даты переносятся без доплаты.", "If the Host cancels, or the road is closed due to weather or by order of the authorities, 100% is refunded or the dates are moved at no extra cost."],
+    ["Возврат производится тем же способом, которым была произведена оплата, в срок до 10 (десяти) рабочих дней.", "Refunds are made by the original payment method within 10 (ten) business days."],
   ]},
-  { h: ["Безопасность", "Safety"], p: [
-    ["Кнопка SOS передаёт координаты куратору, но не вызывает экстренные службы сама. В опасности звоните 112.", "The SOS button sends your location to the curator but does not call emergency services by itself. In danger, call 112."],
-    ["Мы советуем оформить туристическую страховку на всю поездку.", "We recommend travel insurance for the whole trip."],
-    ["Хозяин отвечает за безопасность жилья: печь, газ, электричество, лошади.", "The host is responsible for the safety of the stay: stove, gas, electricity, horses."],
+  { h: ["Несоответствие описанию", "Mismatch with the listing"], p: [
+    ["Пользователь вправе сообщить Куратору о несоответствии места описанию в течение 24 часов после заезда, приложив фотографии.", "The User may report to the Curator that the place does not match the listing within 24 hours of check-in, with photos attached."],
+    ["По результатам проверки Сервис возвращает стоимость неиспользованных ночей или предлагает другое размещение.", "After checking, the Service refunds unused nights or offers alternative accommodation."],
   ]},
-  { h: ["Споры", "Disputes"], p: [
-    ["Сначала спор решает куратор. Если не получилось — по законодательству Кыргызской Республики.", "The curator tries to settle a dispute first. Otherwise, under the laws of the Kyrgyz Republic."],
+  { h: ["Ответственность сторон", "Liability"], p: [
+    ["Хозяин отвечает за безопасность размещения, в том числе печного отопления, газового и электрического оборудования, а также животных, используемых для прогулок.", "The Host is responsible for the safety of the accommodation, including stove heating, gas and electrical equipment, and animals used for rides."],
+    ["Сервис отвечает за достоверность сведений, проверенных Куратором, и за передачу заявки Хозяину.", "The Service is responsible for the accuracy of information checked by the Curator and for delivering the request to the Host."],
+    ["Функция SOS передаёт сведения о местоположении Куратору и не является вызовом экстренных служб. В экстренной ситуации Пользователь звонит по номеру 112.", "The SOS function sends location data to the Curator and is not a call to emergency services. In an emergency the User calls 112."],
+    ["Сервис рекомендует Пользователю оформить полис туристического страхования на весь период поездки.", "The Service recommends that the User buy travel insurance for the whole trip."],
+  ]},
+  { h: ["Персональные данные", "Personal data"], p: [
+    ["Персональные данные обрабатываются в соответствии с Политикой обработки персональных данных Сервиса и Законом Кыргызской Республики «Об информации персонального характера».", "Personal data is processed in accordance with the Service's Personal Data Policy and the Law of the Kyrgyz Republic «On Personal Information»."],
+  ]},
+  { h: ["Разрешение споров", "Disputes"], p: [
+    ["Споры разрешаются путём переговоров при участии Куратора.", "Disputes are settled through negotiation with the Curator's participation."],
+    ["Если согласие не достигнуто, спор разрешается в судебном порядке в соответствии с законодательством Кыргызской Республики.", "If no agreement is reached, the dispute is resolved in court under the laws of the Kyrgyz Republic."],
+  ]},
+  { h: ["Заключительные положения", "Final provisions"], p: [
+    ["Сервис вправе изменять условия оферты. Новая редакция действует с момента публикации на сайте и не распространяется на брони, подтверждённые ранее.", "The Service may amend this offer. The new version applies from publication on the website and does not affect previously confirmed bookings."],
+    ["По всем вопросам Пользователь обращается к Куратору, указанному в его брони.", "For all questions, the User contacts the Curator named in the booking."],
   ]},
 ];
 
 export function RulesClient() {
-  return <LegalDoc eyebrow={["Для туристов и хозяев", "For guests and hosts"]} title={["Правила бронирования и отмены", "Booking and cancellation rules"]} sub={["Коротко и понятно: как бронировать, как отменить и что делать, если что-то пошло не так.", "Short and clear: how to book, how to cancel and what to do if something goes wrong."]} secs={SECS} />;
+  return <LegalDoc kind={["Публичная оферта", "Public offer"]} title={["Правила бронирования и отмены", "Booking and cancellation terms"]} secs={SECS} />;
 }

@@ -495,7 +495,10 @@ body { top: 0 !important; }
 
 /* iPhone рисует поле даты шире контейнера — держим его в границах */
 input[type="date"] { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; width: 100%; box-sizing: border-box; display: block; }
-input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+/* iPhone ставит дату к верхнему краю поля — выравниваем по центру */
+input[type="date"].field { line-height: 46px; padding-top: 0; padding-bottom: 0; }
+input[type="date"].field::-webkit-date-and-time-value { line-height: 46px; }
 
 /* Гость уже бывал в Кыргызстане — тексты для новичков не показываем */
 html.traveller-exp .newbie { display: none !important; }
