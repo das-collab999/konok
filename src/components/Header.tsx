@@ -97,7 +97,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <LangPicker />
+          {/* язык отдельно от профиля, чтобы не нажать не то */}
+          <div className="mr-3 sm:mr-5"><LangPicker /></div>
           <button
             type="button" onClick={() => setDrawer(true)}
             className="hidden h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-paper px-3.5 text-[14px] font-semibold transition-[border-color,box-shadow] hover:border-teal hover:shadow-[0_4px_16px_rgba(94,10,18,.06)] sm:inline-flex"

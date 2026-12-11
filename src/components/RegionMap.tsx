@@ -130,11 +130,10 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
     ...POI.filter((p) => !q || pick(p.name, lang).toLowerCase().includes(q.toLowerCase())),
   ].slice(0, 40);
 
-  const statsOf = (id: string) => ({ stays: staysOf(id).length, poi: poiOf(id).length });
 
   return (
     <section>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr]">
+      <div className={`grid grid-cols-1 gap-5 ${region ? "lg:grid-cols-[1.55fr_1fr]" : ""}`}>
         {/* сцена: тёмная, как 3D-карта NOMAD */}
         <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(249,200,14,.18)] bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,.08),rgba(0,0,0,.18))] shadow-[0_24px_60px_rgba(110,8,24,.28)]">
           <svg
@@ -241,7 +240,8 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
           )}
         </div>
 
-        {/* панель области: одинаковые отступы между всеми блоками */}
+        {/* панель области: появляется только после нажатия на область */}
+        {region && (
         <div className="flex min-w-0 flex-col gap-5 rounded-[24px] border border-[rgba(249,200,14,.18)] bg-white/[.06] backdrop-blur-sm p-6 text-white shadow-[0_24px_60px_rgba(110,8,24,.28)] sm:p-7">
           {region ? (
             <>
@@ -280,29 +280,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                 </ul>
               )}
             </>
-          ) : (
-            <>
-              <div className="flex flex-col gap-2">
-                <span className="eyebrow eyebrow-light">{t.common.regions}</span>
-                <h3 className="display m-0 text-[26px] leading-[1.15] text-white">{t.common.regionTap}</h3>
-              </div>
-              <ul className="m-0 grid min-w-0 list-none grid-cols-1 gap-1 p-0">
-                {REGION_SHAPES.map((r) => (
-                  <li key={r.id} className="min-w-0">
-                    <button
-                      type="button"
-                      onClick={() => open_(r.id)}
-                      className="flex w-full cursor-pointer items-center gap-3 rounded-[12px] border-0 bg-transparent px-3 py-2.5 text-left text-[14px] text-white/75 hover:bg-white/[.06]"
-                    >
-                      <span className="h-3 w-3 flex-none rounded-full" style={{ background: r.color }} />
-                      <strong className="w-[104px] flex-none font-semibold text-white">{pick(r.name, lang)}</strong>
-                      <span className="min-w-0 truncate">{pick(WHY[r.id], lang)}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+          ) : null}
           <div className="mt-auto flex flex-wrap gap-3">
             {region ? (
               <>
@@ -314,35 +292,9 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
             )}
           </div>
         </div>
+        )}
       </div>
 
-      {/* быстрые кнопки областей: карточки с цветом области и числом мест */}
-      <ul className="-mx-5 m-0 mt-5 flex list-none gap-2.5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0 lg:grid-cols-7">
-        {REGION_SHAPES.map((r) => {
-          const n = statsOf(r.id);
-          const on = open === r.id;
-          return (
-            <li key={r.id} className="flex-none sm:flex-auto">
-              <button
-                type="button"
-                onClick={() => open_(on ? null : r.id)}
-                aria-pressed={on}
-                className={`relative flex h-[60px] w-[150px] cursor-pointer items-center gap-3 overflow-hidden rounded-[16px] border pl-4 pr-3 text-left transition-colors sm:w-full ${
-                  on
-                    ? "border-[#F2B01E] bg-[#F2B01E] text-[#3A0A10]"
-                    : "border-[rgba(127,110,100,.28)] bg-paper text-fg hover:border-[#F2B01E]"
-                }`}
-              >
-                <span className="absolute inset-y-0 left-0 w-1.5" style={{ background: r.color }} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-semibold leading-tight">{pick(r.name, lang)}</span>
-                  <span className={`block text-[12px] leading-tight ${on ? "text-[#3A0A10]/70" : "text-fg-subtle"}`}>{n.stays + n.poi} {t.common.pointsShort}</span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
 
       {/* что внутри области */}
       {!full ? null : region ? (
