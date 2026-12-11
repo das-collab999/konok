@@ -17,6 +17,7 @@ import { Reviews, Stars } from "@/components/Reviews";
 import { ratingFor, reviewsFor } from "@/data/reviews";
 import { useLivePlace } from "@/lib/demoStore";
 import { Gallery } from "@/components/Gallery";
+import { ChatWithHost } from "@/components/Chat";
 
 export function PlaceView({ place: base }: { place: Place }) {
   const place = useLivePlace(base);
@@ -131,6 +132,7 @@ export function PlaceView({ place: base }: { place: Place }) {
           <Icon name="arrow" size={15} strokeWidth={1.8} />
           {copied ? t.common.copied : t.common.share}
         </button>
+        <ChatWithHost slug={place.slug} hostName={pick(place.host, lang)} />
       </div>
 
       {/* сезон: когда здесь принимают */}

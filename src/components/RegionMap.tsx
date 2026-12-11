@@ -136,7 +136,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
     <section>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr]">
         {/* сцена: тёмная, как 3D-карта NOMAD */}
-        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(249,200,14,.18)] bg-[radial-gradient(circle_at_50%_45%,#A50E27,#6E0818)] shadow-[0_24px_60px_rgba(110,8,24,.28)]">
+        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(249,200,14,.18)] bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,.08),rgba(0,0,0,.18))] shadow-[0_24px_60px_rgba(110,8,24,.28)]">
           <svg
             viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
             className="block h-auto w-full select-none lg:h-full"
@@ -242,7 +242,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
         </div>
 
         {/* панель области: одинаковые отступы между всеми блоками */}
-        <div className="flex min-w-0 flex-col gap-5 rounded-[24px] border border-[rgba(249,200,14,.18)] bg-[linear-gradient(160deg,#C8102E,#9B0C24)] p-6 text-white shadow-[0_24px_60px_rgba(110,8,24,.28)] sm:p-7">
+        <div className="flex min-w-0 flex-col gap-5 rounded-[24px] border border-[rgba(249,200,14,.18)] bg-white/[.06] backdrop-blur-sm p-6 text-white shadow-[0_24px_60px_rgba(110,8,24,.28)] sm:p-7">
           {region ? (
             <>
               <div className="flex flex-col gap-2">

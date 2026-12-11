@@ -237,7 +237,7 @@ body {
 .pill-light:hover { background: rgba(255,255,255,.12); border-color: #fff; }
 
 /* Тёмный блок NOMAD: хвойный градиент */
-.pine-band { background: radial-gradient(circle at 25% 15%, #D41733 0%, #C8102E 45%, #9B0C24 100%); color: #fff; }
+.pine-band { background: radial-gradient(120% 60% at 50% 0%, rgba(200,16,46,.35) 0%, rgba(200,16,46,0) 60%), linear-gradient(180deg, #5E0816 0%, #6A0819 45%, #4A0511 100%); color: #fff; }
 .pine-card { background: linear-gradient(135deg, var(--color-ink-2), var(--color-ink)); color: #fff; border-radius: var(--r-tile); box-shadow: var(--sh-deep); }
 
 /* Короткая линия перед подписью, как в шапке NOMAD */

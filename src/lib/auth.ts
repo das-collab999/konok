@@ -27,7 +27,7 @@ export type User = {
   createdAt: string;
 };
 
-const USERS = "konok-users";
+const USERS = "konok-users-v2";
 const SESSION = "konok-session";
 const EVENT = "konok-auth";
 
@@ -42,8 +42,8 @@ export const ROLE_LABEL: Record<Role, { ru: string; en: string; zh: string }> = 
 export const DEMO_PASS = "konok2027";
 const DEMO: Omit<User, "pass" | "createdAt">[] = [
   { id: "u-admin", name: "Админ Конока", email: "admin@konok.kg", role: "admin" },
-  { id: "u-curator", name: "Айгуль", email: "aigul@konok.kg", phone: "+996 700 11 22 33", role: "curator", families: ["sonkul-aseke", "tash-rabat", "jety-oguz"] },
-  { id: "u-curator2", name: "Нурлан", email: "nurlan@konok.kg", phone: "+996 555 44 55 66", role: "curator", families: ["tamga", "karakol-archa", "chon-kemin", "arslanbob"] },
+  { id: "u-curator", name: "Айгуль", email: "aigul@konok.kg", phone: "+996 700 11 22 33", role: "curator", families: ["sonkul-aseke", "tash-rabat", "jety-oguz", "karakol-archa"] },
+  { id: "u-curator2", name: "Нурлан", email: "nurlan@konok.kg", phone: "+996 555 44 55 66", role: "curator", families: ["tamga", "chon-kemin", "arslanbob"] },
   { id: "u-host", name: "Асеке", email: "aseke@konok.kg", phone: "+996 772 10 20 30", role: "host", places: ["sonkul-aseke"] },
   { id: "u-guest", name: "Лена", email: "lena@mail.kz", phone: "+7 701 123 45 67", role: "guest" },
 ];

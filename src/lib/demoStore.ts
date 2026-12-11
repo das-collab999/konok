@@ -29,7 +29,7 @@ export type PlaceEdit = { price?: number; open?: boolean; blocked?: string[]; no
 export type Check = Record<string, boolean>;
 
 const K = {
-  bookings: "konok-demo-bookings-v3",
+  bookings: "konok-demo-bookings-v4",
   status: "konok-booking-status",
   tickets: "konok-tickets",
   edits: "konok-place-edits",
@@ -70,7 +70,9 @@ function demoBookings(): Booking[] {
     b("KN-4610", "karakol-archa", "Гостевой дом «Арча» в Караколе", "Семья Эрмека", "Sophie", "+33 6 12 34 56 78", -30, 4, 2, 18, "done"),
     b("KN-4840", "arslanbob", "Гостевой дом в ореховом лесу", "Семья Ибрагима", "Мадина", "+996 555 12 34 56", 15, 2, 4, 15, "new"),
     b("KN-4688", "tamga", "Юрты у воды на южном берегу", "Семья Гульнары", "Олжас", "+7 777 123 45 67", -6, 3, 2, 20, "done", "u-guest"),
-    b("KN-4855", "jety-oguz", "Юрты в ущелье Джети-Огуз", "Семья Бакыта", "Лена", "+7 701 123 45 67", 0, 2, 2, 22, "confirmed", "u-guest"),
+    b("KN-4855", "karakol-archa", "Гостевой дом «Арча» в Караколе", "Семья Эрмека", "Лена", "+7 701 123 45 67", 0, 2, 2, 18, "confirmed", "u-guest"),
+    b("KN-4861", "karakol-archa", "Гостевой дом «Арча» в Караколе", "Семья Эрмека", "Kenji", "+81 90 1234 5678", -1, 3, 4, 18, "confirmed"),
+    b("KN-4870", "sonkul-aseke", "Юрты семьи Асеке на берегу Сон-Куля", "Семья Асеке", "Группа Nomad Tours", "+996 555 70 80 90", 200, 3, 12, 25, "confirmed"),
   ];
 }
 
@@ -213,3 +215,85 @@ export function activeTrip(userId: string, phone?: string): Booking | null {
     return iso(start) <= iso(today) && iso(today) <= iso(end);
   }) ?? null;
 }
+
+/** Сколько гостей место принимает за одну ночь (демо-данные). */
+export const CAPACITY: Record<string, number> = {
+  "sonkul-aseke": 12, "tash-rabat": 16, "jety-oguz": 10, tamga: 14, "karakol-archa": 8, "chon-kemin": 6, arslanbob: 8,
+};
+
+export type Avail = { state: "free" | "few" | "full" | "closed" | "offseason"; left: number; cap: number; opens?: number };
+
+/** Свободно ли место в эту ночь: сезон, закрытые хозяином даты и уже занятые места. */
+export function availability(p: { slug: string; seasonFrom: number; seasonTo: number }, date?: string): Avail {
+  const d = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10);
+  const cap = CAPACITY[p.slug] ?? 10;
+  const m = Number(d.slice(5, 7));
+  const inSeason = p.seasonFrom <= p.seasonTo ? m >= p.seasonFrom && m <= p.seasonTo : m >= p.seasonFrom || m <= p.seasonTo;
+  if (!inSeason) return { state: "offseason", left: 0, cap, opens: p.seasonFrom };
+  const e = edits()[p.slug] ?? {};
+  if (e.open === false || (e.blocked ?? []).includes(d)) return { state: "closed", left: 0, cap };
+  const taken = allBookings()
+    .filter((b) => b.slug === p.slug && (b.status === "new" || b.status === "confirmed") && b.date)
+    .filter((b) => {
+      const start = b.date as string;
+      const end = new Date(`${start}T00:00:00`); end.setDate(end.getDate() + b.nights);
+      return start <= d && d < end.toISOString().slice(0, 10);
+    })
+    .reduce((n, b) => n + b.guests, 0);
+  const left = Math.max(0, cap - taken);
+  return { state: left === 0 ? "full" : left <= 3 ? "few" : "free", left, cap };
+}
+
+export function useAvailability(p: { slug: string; seasonFrom: number; seasonTo: number }, date?: string): Avail | null {
+  const tick = useStore();
+  const [a, setA] = useState<Avail | null>(null);
+  const { slug, seasonFrom, seasonTo } = p;
+  useEffect(() => { setA(availability({ slug, seasonFrom, seasonTo }, date)); }, [slug, seasonFrom, seasonTo, date, tick]);
+  return a;
+}
+
+/* ───────────── чат туриста с хозяином места ───────────── */
+
+export type ChatMsg = { from: "guest" | "host"; name: string; text: string; at: string };
+export type Chat = { id: string; slug: string; guestId: string; guestName: string; messages: ChatMsg[]; updatedAt: string; readGuest?: number; readHost?: number };
+
+const CHATS = "konok-chats";
+const stamp = () => new Date().toISOString().slice(0, 16).replace("T", " ");
+
+export function chats(): Chat[] {
+  const c = read<Chat[] | null>(CHATS, null);
+  if (c) return c;
+  const seeded: Chat[] = [{
+    id: "sonkul-aseke:u-guest", slug: "sonkul-aseke", guestId: "u-guest", guestName: "Лена", updatedAt: day(-1) + " 18:20",
+    messages: [
+      { from: "guest", name: "Лена", text: "Здравствуйте! Можно ли приготовить ужин без мяса? Мы с подругой не едим мясо.", at: day(-1) + " 17:05" },
+      { from: "host", name: "Асеке", text: "Саламатсызбы! Конечно, сварю овощную шорпо и испеку боорсок. Ждём вас!", at: day(-1) + " 18:20" },
+    ],
+    readGuest: 1, readHost: 2,
+  }];
+  write(CHATS, seeded);
+  return seeded;
+}
+
+export function sendChat(slug: string, guest: { id: string; name: string }, from: "guest" | "host", name: string, text: string) {
+  const all = chats();
+  const id = `${slug}:${guest.id}`;
+  const msg: ChatMsg = { from, name, text: text.trim(), at: stamp() };
+  const cur = all.find((c) => c.id === id);
+  const next: Chat = cur
+    ? { ...cur, messages: [...cur.messages, msg], updatedAt: msg.at }
+    : { id, slug, guestId: guest.id, guestName: guest.name, messages: [msg], updatedAt: msg.at };
+  if (from === "guest") next.readGuest = next.messages.length; else next.readHost = next.messages.length;
+  write(CHATS, [next, ...all.filter((c) => c.id !== id)]);
+}
+
+export function markRead(id: string, side: "guest" | "host") {
+  const all = chats();
+  const c = all.find((x) => x.id === id);
+  if (!c) return;
+  const key = side === "guest" ? "readGuest" : "readHost";
+  if (c[key] === c.messages.length) return;
+  write(CHATS, all.map((x) => (x.id === id ? { ...x, [key]: x.messages.length } : x)));
+}
+
+export const unread = (c: Chat, side: "guest" | "host") => c.messages.length - ((side === "guest" ? c.readGuest : c.readHost) ?? 0);
