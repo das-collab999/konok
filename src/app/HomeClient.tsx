@@ -89,7 +89,7 @@ export function HomeClient({ places }: { places: Place[] }) {
   return (
     <>
       {/* ------------------------------------------------------- Главный экран */}
-      <section className="relative flex min-h-[560px] flex-col justify-start overflow-hidden pb-28 pt-16 text-white sm:min-h-[620px] sm:pt-20">
+      <section className="relative flex min-h-[330px] flex-col justify-start overflow-hidden pb-24 pt-10 text-white sm:min-h-[620px] sm:pb-28 sm:pt-20">
         <div className="absolute inset-0">
           {hasPhoto("hero") ? (
             <Photo name="hero" priority alt="Юрта с кыргызским орнаментом" sizes="100vw" className="hero-zoom block h-full w-full object-cover object-[center_55%]" />
@@ -100,7 +100,7 @@ export function HomeClient({ places }: { places: Place[] }) {
           <div className="absolute inset-0 bg-[radial-gradient(120%_70%_at_0%_0%,rgba(0,0,0,.55)_0%,rgba(0,0,0,.25)_45%,rgba(0,0,0,0)_70%)]" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(94,8,22,0)_0%,rgba(94,8,22,0)_45%,rgba(94,8,22,.35)_62%,rgba(94,8,22,.75)_80%,#5E0816_97%)]" />
         </div>
-        <Medallion id="hero-med" size={620} color="#F9C80E" className="spin-slow pointer-events-none absolute -right-[200px] -top-[160px] z-[1] opacity-[0.10]" />
+        <Medallion id="hero-med" size={620} color="#F9C80E" className="spin-slow pointer-events-none absolute -right-[200px] -top-[160px] z-[1] hidden opacity-[0.10] sm:block" />
 
         <div className={`${WRAP} relative z-[2]`}>
           <h1 className="display m-0 max-w-[720px] text-[clamp(30px,4.4vw,56px)] leading-[1.1] text-white [text-shadow:0_2px_18px_rgba(0,0,0,.35)]">{t.home.heroTitle}</h1>
