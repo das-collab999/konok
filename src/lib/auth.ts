@@ -44,7 +44,8 @@ const DEMO: Omit<User, "pass" | "createdAt">[] = [
   { id: "u-admin", name: "Админ Конока", email: "admin@konok.kg", role: "admin" },
   { id: "u-curator", name: "Айгуль", email: "aigul@konok.kg", phone: "+996 700 11 22 33", role: "curator", families: ["sonkul-aseke", "tash-rabat", "jety-oguz", "karakol-archa"] },
   { id: "u-curator2", name: "Нурлан", email: "nurlan@konok.kg", phone: "+996 555 44 55 66", role: "curator", families: ["tamga", "chon-kemin", "arslanbob"] },
-  { id: "u-host", name: "Асеке", email: "aseke@konok.kg", phone: "+996 772 10 20 30", role: "host", places: ["sonkul-aseke"] },
+  // Демо-хозяин видит все места, чтобы на показе любая бронь дошла до кабинета хозяина
+  { id: "u-host", name: "Асеке", email: "aseke@konok.kg", phone: "+996 772 10 20 30", role: "host", places: ["sonkul-aseke", "tash-rabat", "jety-oguz", "tamga", "karakol-archa", "chon-kemin", "arslanbob"] },
   { id: "u-guest", name: "Лена", email: "lena@mail.kz", phone: "+7 701 123 45 67", role: "guest" },
 ];
 
@@ -73,7 +74,16 @@ function write(key: string, v: unknown) {
 /** Создаёт демо-аккаунты при первом открытии. */
 async function seed(): Promise<User[]> {
   const list = read<User[]>(USERS, []);
-  if (list.some((u) => u.id === "u-admin")) return list;
+  if (list.some((u) => u.id === "u-admin")) {
+    // старые демо-данные: у хозяина было одно место — даём все, как в DEMO
+    const host = DEMO.find((u) => u.id === "u-host")!;
+    const i = list.findIndex((u) => u.id === "u-host");
+    if (i >= 0 && (list[i].places?.length ?? 0) < (host.places?.length ?? 0)) {
+      list[i] = { ...list[i], places: host.places };
+      write(USERS, list);
+    }
+    return list;
+  }
   const pass = await hash(DEMO_PASS);
   const now = new Date().toISOString();
   const seeded = [...DEMO.map((u) => ({ ...u, pass, createdAt: now })), ...list];

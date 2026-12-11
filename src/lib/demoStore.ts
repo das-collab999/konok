@@ -203,16 +203,17 @@ export function sendSos(d: { userId: string; userName: string; phone?: string; s
   return t;
 }
 
-/** Активная или ближайшая подтверждённая поездка гостя (за 1 день до заезда и до выезда). */
+/** Текущая или предстоящая подтверждённая поездка гостя. */
 export function activeTrip(userId: string, phone?: string): Booking | null {
   const today = new Date();
   const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const own = new Set(readBookings().map((x) => x.code));
+  // Кнопка SOS видна туристу с подтверждённой поездкой: текущей или предстоящей
   return allBookings().find((b) => {
-    if (!(b.userId === userId || (phone && b.phone === phone))) return false;
+    if (!(b.userId === userId || (phone && b.phone === phone) || own.has(b.code))) return false;
     if (b.status !== "confirmed" || !b.date) return false;
-    const start = new Date(`${b.date}T00:00:00`); start.setDate(start.getDate() - 1);
     const end = new Date(`${b.date}T00:00:00`); end.setDate(end.getDate() + b.nights);
-    return iso(start) <= iso(today) && iso(today) <= iso(end);
+    return iso(today) <= iso(end);
   }) ?? null;
 }
 

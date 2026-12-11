@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { loginDemo } from "@/lib/auth";
 import { PLACES } from "@/data/places";
 import { pick } from "@/lib/i18n";
 import type { User } from "@/lib/auth";
@@ -24,6 +26,17 @@ export function HostPanel({ me }: { me: User }) {
   const [price, setPrice] = useState<number>(0);
   const [day, setDay] = useState("");
   const [saved, setSaved] = useState(false);
+  const [accepted, setAccepted] = useState("");
+  const router = useRouter();
+  // открыть место из ссылки (?place=…) или то, где есть новая бронь
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("place");
+    const withNew = allBookings().find((b) => b.status === "new" && mySlugs.includes(b.slug))?.slug;
+    const pick_ = [fromUrl, withNew].find((x) => x && mySlugs.includes(x));
+    if (pick_) setSlug(pick_);
+    if (fromUrl) setTimeout(() => document.getElementById("host-bookings")?.scrollIntoView({ behavior: "smooth", block: "start" }), 400);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const basePrice = place?.pricePerPersonUsd ?? 0;
   const editPrice = e.price;
@@ -65,6 +78,14 @@ export function HostPanel({ me }: { me: User }) {
         <AvailBadge place={place} />
       </div>
 
+      <div id="host-bookings" className="scroll-mt-24" />
+      {accepted && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#2E7D4F]/30 bg-[#E9F6EE] px-5 py-4">
+          <strong className="text-[15px] text-[#1F5A38]">{tx(`Бронь ${accepted} подтверждена. Турист уже видит это у себя.`, `Booking ${accepted} confirmed. The guest already sees it.`)}</strong>
+          <button type="button" onClick={async () => { await loginDemo("guest"); router.push("/bookings/"); }} className={btnDark}>{tx("Демо: посмотреть как турист", "Demo: view as the guest")}</button>
+        </div>
+      )}
+
       <Block title={tx("Брони", "Bookings")} right={<Link href={`/place/${slug}/`} className={btnGhost}>{tx("Моё место на сайте", "My place on the site")}</Link>}>
         {list.length ? (
           <ul className="m-0 grid list-none gap-3 p-0">
@@ -75,7 +96,7 @@ export function HostPanel({ me }: { me: User }) {
                 actions={
                   b.status === "new" ? (
                     <>
-                      <button type="button" onClick={() => setStatus(b.code, "confirmed")} className={btnGold}>Кабыл алам</button>
+                      <button type="button" onClick={() => { setStatus(b.code, "confirmed"); setAccepted(b.code); }} className={btnGold}>Кабыл алам</button>
                       <button type="button" onClick={() => setStatus(b.code, "declined")} className={btnGhost}>Жок</button>
                     </>
                   ) : b.status === "confirmed" ? (
