@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Unbounded } from "next/font/google";
 import "./globals.css";
 import { LangProvider } from "@/lib/i18n";
 import { Header, Footer, TabBar } from "@/components/Header";
@@ -8,12 +7,9 @@ import { ArtDefs } from "@/components/art";
 import { AutoTranslate } from "@/components/AutoTranslate";
 import { SosButton } from "@/components/Sos";
 
-// Fonts are downloaded at build time and served from our own domain:
-// the site needs no outside request and works offline.
-// Шрифты с полной кириллицей, включая кыргызские ң, ө, ү:
-// заголовки — Unbounded, текст — Onest.
-const onest = Onest({ subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["400", "500", "600", "700"], variable: "--font-onest", display: "swap" });
-const unbounded = Unbounded({ subsets: ["latin", "cyrillic", "cyrillic-ext"], weight: ["500", "600", "700"], variable: "--font-unbounded", display: "swap" });
+// Шрифты лежат в самом проекте (src/app/fonts) и подключены в globals.css:
+// сборка не зависит от Google Fonts, сайт работает и без интернета.
+// Полная кириллица, включая кыргызские ң, ө, ү: заголовки — Unbounded, текст — Onest.
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -43,7 +39,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${onest.variable} ${unbounded.variable}`}>
+    <html lang="ru">
       <head>
         {/* Анимации включаются только когда скрипт работает: без него текст виден сразу. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('has-js')" }} />
