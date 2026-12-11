@@ -121,7 +121,7 @@ export function Header() {
           </Link>
           <button
             type="button" onClick={() => setMenu((v) => !v)} aria-expanded={menu} aria-label={t.common.sections}
-            className="flex h-[42px] w-[42px] cursor-pointer flex-col justify-between rounded-[10px] border border-rule bg-paper px-2 py-[11px] min-[1360px]:hidden"
+            className="hidden h-[42px] w-[42px] cursor-pointer flex-col justify-between rounded-[10px] border border-rule bg-paper px-2 py-[11px] lg:flex min-[1360px]:hidden"
           >
             <span className={`block h-0.5 w-full rounded bg-ink transition-transform ${menu ? "translate-y-[7px] rotate-45" : ""}`} />
             <span className={`block h-0.5 w-full rounded bg-ink transition-opacity ${menu ? "opacity-0" : ""}`} />
@@ -132,7 +132,7 @@ export function Header() {
 
       {/* меню на телефоне, как в NOMAD: выпадает под шапкой */}
       {menu && (
-        <nav className="absolute inset-x-0 top-full flex max-h-[calc(100vh-64px)] flex-col gap-1 overflow-y-auto border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(94,10,18,.1)] min-[1360px]:hidden">
+        <nav className="absolute inset-x-0 top-full hidden max-h-[calc(100vh-64px)] flex-col gap-1 overflow-y-auto border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(94,10,18,.1)] lg:flex min-[1360px]:hidden">
           <TravelButton label={travelLabel} on={travelOn} onClick={() => setMenu(false)} />
           {links.map((i) => (
             <Link key={i.href} href={i.href} className="flex h-11 items-center justify-between rounded-[10px] px-3 text-[15.5px] font-semibold text-fg no-underline hover:bg-cream">
