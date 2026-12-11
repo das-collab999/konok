@@ -22,8 +22,8 @@ export function ExperiencesClient() {
               <PhotoSlot name={EXPERIENCE_PHOTO[i]} alt={e.t} sizes="(max-width: 640px) 92vw, 560px" className="aspect-[3/2]" />
               <div className="p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="serif m-0 text-[24px]">{e.t}</h2>
-                  <span className="serif text-[19px]">{e.p}</span>
+                  <h2 className="serif m-0 text-[20px]">{e.t}</h2>
+                  <span className="serif text-[16px]">{e.p}</span>
                 </div>
                 <p className="m-0 mt-3 text-[15px] leading-relaxed text-fg-muted">{e.d}</p>
               </div>

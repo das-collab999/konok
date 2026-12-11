@@ -90,6 +90,15 @@ export const STORY_PHOTO: Record<string, string> = {
   arslanbob: "arslanbob-w",
   "ala-archa": "alaarcha-w",
   sulaiman: "sulaiman-w",
+  // Быт и традиции: пока временные снимки, позже — свои фото (список в README).
+  "boz-uy": "jetyoguz-yurt",
+  "konok-dastorkon": "yurt-inside-w",
+  manas: "museum-w",
+  "kok-boru": "jetyoguz-horses-w",
+  shyrdak: "shyrdak-w",
+  "ak-kalpak": "felt-rugs-w",
+  "tushoo-kesuu": "tashrabat-family-w",
+  nooruz: "tea-w",
 };
 
 /** Снимок для обычая со страницы истории. */

@@ -9,6 +9,9 @@ import { HeroArt, Icon, type IconName } from "@/components/ui";
 import { Reveal, RevealItem } from "@/components/motion";
 import { RegionMap } from "@/components/RegionMap";
 import { HeroMesh } from "@/components/HeroMesh";
+import { Reviews } from "@/components/Reviews";
+import { REVIEWS } from "@/data/reviews";
+import { EthnoBand, Medallion, Motif, TermeBand } from "@/components/ethno";
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Photo, hasPhoto } from "@/components/Photo";
 import { STORIES } from "@/data/stories";
@@ -37,8 +40,11 @@ function SectionHead({ eyebrow, title, lead, light = false }: { eyebrow: string;
   return (
     <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:mb-10 md:flex-row md:items-end md:gap-7">
       <div>
-        <span className={`eyebrow ${light ? "eyebrow-light" : ""}`}>{eyebrow}</span>
-        <h2 className={`display m-0 mt-2.5 text-[clamp(32px,3.6vw,48px)] leading-[1.08] ${light ? "text-white" : "text-ink-2"}`}>{title}</h2>
+        <span className={`eyebrow flex items-center gap-2.5 ${light ? "eyebrow-light" : ""}`}>
+          <Motif name="kochkor" size={30} className={light ? "text-gold" : "text-ink"} />
+          {eyebrow}
+        </span>
+        <h2 className={`display m-0 mt-3 text-[clamp(26px,3.2vw,40px)] ${light ? "text-white" : "text-ink-2"}`}>{title}</h2>
       </div>
       {lead && <p className={`m-0 max-w-[470px] text-[15.5px] leading-relaxed ${light ? "text-white/80" : "text-fg-muted"}`}>{lead}</p>}
     </div>
@@ -94,17 +100,18 @@ export function HomeClient({ places }: { places: Place[] }) {
           ) : (
             <HeroArt className="hero-zoom block h-full w-full object-cover" />
           )}
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,24,.5)_0%,rgba(7,26,24,.62)_55%,rgba(7,26,24,.92)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(58,6,11,.5)_0%,rgba(58,6,11,.62)_55%,rgba(58,6,11,.92)_100%)]" />
         </div>
-        <HeroMesh className="z-[1] opacity-80 mix-blend-screen" />
+        <HeroMesh className="z-[1] opacity-70 mix-blend-screen" />
+        <Medallion id="hero-med" size={620} color="#F6C453" className="spin-slow pointer-events-none absolute -right-[200px] -top-[160px] z-[1] opacity-[0.10]" />
 
         <div className={`${WRAP} relative z-[2]`}>
-          <span className="eyebrow-line eyebrow m-0 !text-[#8ee3d9]">{t.home.eyebrow}</span>
-          <h1 className="display m-0 mt-3.5 max-w-[840px] text-[clamp(43px,5.6vw,75px)] leading-[1.02] text-white">{t.home.heroTitle}</h1>
+          <span className="eyebrow m-0 flex items-center gap-2.5 !text-[#F8D98A]"><Motif name="kochkor" size={30} className="text-gold" />{t.home.eyebrow}</span>
+          <h1 className="display m-0 mt-4 max-w-[860px] text-[clamp(32px,4.8vw,60px)] leading-[1.1] text-white">{t.home.heroTitle}</h1>
           <p className="m-0 mt-4 max-w-[660px] text-[clamp(16px,1.35vw,18px)] leading-relaxed text-white/90">{t.home.heroSub}</p>
 
           {/* поиск: белая «таблетка», на телефоне — карточка */}
-          <div className="mt-7 flex max-w-[800px] flex-col gap-3 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(8,33,30,.24)] md:flex-row md:items-center md:rounded-full md:py-2.5 md:pl-6 md:pr-3">
+          <div className="mt-7 flex max-w-[800px] flex-col gap-3 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(46,5,10,.24)] md:flex-row md:items-center md:rounded-full md:py-2.5 md:pl-6 md:pr-3">
             <div className="flex min-w-0 flex-1 flex-col">
               <label htmlFor="f-region" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.where}</label>
               <select id="f-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className="cursor-pointer border-0 bg-transparent py-1 text-[15px] font-semibold outline-none">
@@ -140,13 +147,15 @@ export function HomeClient({ places }: { places: Place[] }) {
               { n: 4, l: t.home.stats.langs },
             ].map((x) => (
               <div key={x.l}>
-                <dt className="font-[family-name:var(--font-display)] text-[32px] font-bold leading-[1.1] tabular-nums">{x.n}</dt>
+                <dt className="font-[family-name:var(--font-display)] text-[25px] font-semibold leading-[1.1] tabular-nums">{x.n}</dt>
                 <dd className="m-0 text-[13.5px] text-white/[.78]">{x.l}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
+
+      <EthnoBand id="band-hero" />
 
       {/* ---------------------------------------------------- Карта по областям */}
       <section id="map" className={`${SECTION} pine-band scroll-mt-20`}>
@@ -177,7 +186,7 @@ export function HomeClient({ places }: { places: Place[] }) {
               </div>
               <div>
                 <span className="eyebrow">{t.common.aboutPlace}</span>
-                <h3 className="display m-0 mt-1 text-[clamp(30px,3vw,36px)] leading-[1.12] text-ink-2">{pick(cur.title, lang)}</h3>
+                <h3 className="display m-0 mt-1 text-[clamp(25px,2.5vw,30px)] leading-[1.12] text-ink-2">{pick(cur.title, lang)}</h3>
                 <p className="m-0 mt-3 text-[15.5px] leading-relaxed text-fg-muted">{pick(cur.lead, lang)}</p>
                 <div className="mt-5 grid gap-3">
                   {cur.facts.slice(0, 3).map((f) => (
@@ -193,6 +202,8 @@ export function HomeClient({ places }: { places: Place[] }) {
           </div>
         </section>
       )}
+
+      <EthnoBand id="band-places" />
 
       {/* ------------------------------------------------------ Каталог мест */}
       <section id="places" className={`${SECTION} scroll-mt-20 bg-cream-2`}>
@@ -241,7 +252,7 @@ export function HomeClient({ places }: { places: Place[] }) {
 
           {shown.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-rule bg-paper px-6 py-14 text-center">
-              <p className="display m-0 text-[26px]">{t.home.emptyTitle}</p>
+              <p className="display m-0 text-[22px]">{t.home.emptyTitle}</p>
               <p className="m-0 mt-2 text-[15px] text-fg-muted">{t.home.emptySub}</p>
             </div>
           ) : (
@@ -268,7 +279,7 @@ export function HomeClient({ places }: { places: Place[] }) {
                     <span className="rounded-full bg-teal-soft px-3 py-1 text-[12.5px] font-bold text-ink">{pick(r.season, lang)}</span>
                     <span className="text-[14px] font-semibold text-fg-muted">{r.days} {t.home.days}</span>
                   </div>
-                  <h3 className="display m-0 text-[28px] leading-[1.12]">{pick(r.title, lang)}</h3>
+                  <h3 className="display m-0 text-[24px] leading-[1.12]">{pick(r.title, lang)}</h3>
                   <p className="m-0 mt-2 text-[14px] font-semibold text-teal">{r.plan.map((d) => pick(d.where, lang).split(" → ").pop()).filter((v, j, arr) => arr.indexOf(v) === j).join(" → ")}</p>
                   <p className="m-0 mt-3 text-[14.5px] leading-relaxed text-fg-muted">{pick(r.lead, lang)}</p>
                 </div>
@@ -283,7 +294,7 @@ export function HomeClient({ places }: { places: Place[] }) {
             ))}
           </div>
 
-          <h3 className="display m-0 mb-6 mt-14 text-[32px] text-ink-2">{t.home.expTitle}</h3>
+          <h3 className="display m-0 mb-6 mt-14 text-[27px] text-ink-2">{t.home.expTitle}</h3>
           <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
             {t.home.experiences.map((e, i) => (
               <div key={e.t} className="rounded-2xl border border-rule bg-cream-2 p-[22px]">
@@ -298,6 +309,8 @@ export function HomeClient({ places }: { places: Place[] }) {
           </div>
         </div>
       </section>
+
+      <EthnoBand id="band-guide" />
 
       {/* -------------------------------------------------------- Памятка */}
       <section id="guide" className={`${SECTION} scroll-mt-20 bg-cream-2`}>
@@ -315,7 +328,7 @@ export function HomeClient({ places }: { places: Place[] }) {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-ink">
                     <Icon name={GUIDE_ICONS[i]} size={20} strokeWidth={1.7} />
                   </span>
-                  <h3 className="display m-0 text-[27px]">{t.home.guideLinks[i]?.t}</h3>
+                  <h3 className="display m-0 text-[23px]">{t.home.guideLinks[i]?.t}</h3>
                 </div>
                 <ul className="m-0 grid list-none gap-3 p-0">
                   {items.map((it) => (
@@ -336,14 +349,14 @@ export function HomeClient({ places }: { places: Place[] }) {
       {/* ---------------------------------------------------------- Рассказы */}
       <section className={SECTION}>
         <div className={WRAP}>
-          <SectionHead eyebrow={t.common.stories} title={t.common.storiesTitle} lead={t.common.storiesSub} />
+          <SectionHead eyebrow={t.common.customs} title={t.common.customsTitle} lead={t.common.customsSub} />
           <ul className="-mx-5 m-0 flex list-none snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-            {STORIES.filter((st) => st.kind === "dish").slice(0, 4).map((st, i) => (
+            {STORIES.filter((st) => st.kind === "custom").slice(0, 8).map((st, i) => (
               <RevealItem key={st.slug} delay={i * 80} className="w-[76vw] flex-none snap-start sm:w-auto">
                 <Link href={`/stories/${st.slug}/`} className="card surface surface-hover flex h-full flex-col overflow-hidden text-fg no-underline">
                   <PhotoSlot name={STORY_PHOTO[st.slug]} alt={pick(st.title, lang)} sizes="(max-width: 640px) 76vw, 300px" className="aspect-[16/10]" />
                   <span className="flex flex-1 flex-col p-5">
-                    <h3 className="display m-0 text-[24px]">{pick(st.title, lang)}</h3>
+                    <h3 className="display m-0 text-[20px]">{pick(st.title, lang)}</h3>
                     <p className="m-0 mt-2 line-clamp-3 text-[14px] leading-relaxed text-fg-muted">{pick(st.lead, lang)}</p>
                     <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] font-semibold text-teal">
                       {t.common.readMore} <Icon name="arrow" size={14} strokeWidth={2} />
@@ -360,12 +373,20 @@ export function HomeClient({ places }: { places: Place[] }) {
         </div>
       </section>
 
+      {/* ------------------------------------------------------------ Отзывы */}
+      <section className={SECTION}>
+        <div className={WRAP}>
+          <SectionHead eyebrow={t.common.reviews} title={t.common.reviewsTitle} />
+          <Reviews items={[REVIEWS[0], REVIEWS[2], REVIEWS[4], REVIEWS[6], REVIEWS[8], REVIEWS[9]]} showPlace={(slug) => { const p = places.find((x) => x.slug === slug); return p ? pick(p.title, lang).split(" ").slice(0, 3).join(" ") : ""; }} />
+        </div>
+      </section>
+
       {/* ------------------------------------------------------------ Вопросы */}
       <section className={`${SECTION} bg-cream-2`}>
         <div className={`${WRAP} grid gap-8 lg:grid-cols-[0.8fr_1.2fr]`}>
           <div>
             <span className="eyebrow">FAQ</span>
-            <h2 className="display m-0 mt-2.5 text-[clamp(32px,3.6vw,48px)] text-ink-2">{t.home.faqTitle}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(27px,3.0vw,40px)] text-ink-2">{t.home.faqTitle}</h2>
           </div>
           <div className="surface px-5 sm:px-6">
             {t.home.faq.map((f) => (
@@ -381,13 +402,15 @@ export function HomeClient({ places }: { places: Place[] }) {
         </div>
       </section>
 
+      <EthnoBand id="band-contact" />
+
       {/* -------------------------------------------------- Заявка: единое окно */}
       <section id="contact" className={`${SECTION} scroll-mt-20`}>
         <div className={WRAP}>
           <div className="pine-card grid gap-9 p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr]">
             <div>
               <span className="eyebrow eyebrow-light">{t.home.contact.eyebrow}</span>
-              <h2 className="display m-0 mt-2.5 max-w-[16ch] text-[clamp(32px,3.3vw,45px)] leading-[1.08] text-white">{t.home.contact.title}</h2>
+              <h2 className="display m-0 mt-2.5 max-w-[16ch] text-[clamp(27px,2.8vw,38px)] leading-[1.08] text-white">{t.home.contact.title}</h2>
               <p className="m-0 mt-4 max-w-[52ch] text-[15.5px] leading-relaxed text-white/[.84]">{t.home.contact.text}</p>
               <div className="mt-6 grid gap-2.5 rounded-[10px] border border-white/[.14] bg-white/[.06] px-[18px] py-4">
                 {t.home.promises.map((h) => (
@@ -404,11 +427,13 @@ export function HomeClient({ places }: { places: Place[] }) {
               <Link href="/hosts/" className="pill pill-light mt-6">{t.home.hostsBtn1}</Link>
             </div>
 
-            <div className="rounded-2xl bg-paper p-6 text-fg sm:p-7">
+            <div className="overflow-hidden rounded-2xl bg-paper text-fg">
+              <TermeBand id="terme-contact" height={14} />
+              <div className="p-6 sm:p-7">
               {sent ? (
                 <div role="status" className="flex h-full flex-col items-start justify-center gap-4">
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-teal-soft text-teal"><Icon name="check" size={22} strokeWidth={2.2} /></span>
-                  <p className="display m-0 text-[28px] leading-[1.15]">{t.home.contact.sent}</p>
+                  <p className="display m-0 text-[24px] leading-[1.15]">{t.home.contact.sent}</p>
                   <button type="button" onClick={() => setSent(false)} className="pill pill-ghost h-10 cursor-pointer px-5 text-[14px]">{t.home.contact.send}</button>
                 </div>
               ) : (
@@ -434,6 +459,7 @@ export function HomeClient({ places }: { places: Place[] }) {
                   <button type="submit" className="pill pill-accent w-full cursor-pointer">{t.home.contact.send}<Icon name="arrow" size={15} strokeWidth={2} /></button>
                 </form>
               )}
+              </div>
             </div>
           </div>
         </div>

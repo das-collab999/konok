@@ -3,10 +3,11 @@
 
 import type { ArtName } from "@/components/art";
 import type { L } from "@/lib/i18n";
+import { CUSTOMS } from "./customs";
 
 export type Story = {
   slug: string;
-  kind: "dish" | "place";
+  kind: "dish" | "place" | "custom";
   art: ArtName;
   title: L;
   lead: L;
@@ -541,6 +542,7 @@ export const STORIES: Story[] = [
       },
     ],
   },
+  ...CUSTOMS,
 ];
 
 export const getStory = (slug: string) => STORIES.find((s) => s.slug === slug);

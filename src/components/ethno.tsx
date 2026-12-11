@@ -208,7 +208,7 @@ export function Medallion({ id, size = 320, color = "currentColor", className = 
 /* ────────────────────────────── каймы и ковёр */
 
 /** Полоса «зубчики» — внешняя кайма ковра. */
-export function ZigzagBand({ id, height = 22, color = "#EDE2C8", bg = "#D97724", flip = false, className = "" }: { id: string; height?: number; color?: string; bg?: string; flip?: boolean; className?: string }) {
+export function ZigzagBand({ id, height = 22, color = "#FBF1DD", bg = "#B0141F", flip = false, className = "" }: { id: string; height?: number; color?: string; bg?: string; flip?: boolean; className?: string }) {
   const w = height * 1.15;
   return (
     <svg width="100%" height={height} className={className} aria-hidden="true" style={{ display: "block", transform: flip ? "scaleY(-1)" : undefined }}>
@@ -279,10 +279,10 @@ const SHYRDAK_QUADRANT: Part[] = [
 export function Shyrdak({
   id,
   className = "",
-  base = "#D97724",
-  field = "#2B4664",
-  motif = "#EDE2C8",
-  frame = "#C08A2E",
+  base = "#B0141F",
+  field = "#5E0A12",
+  motif = "#FBF1DD",
+  frame = "#E3A010",
   rows = 4,
 }: { id: string; className?: string; base?: string; field?: string; motif?: string; frame?: string; rows?: number }) {
   const w = 300;
@@ -341,9 +341,9 @@ export function Shyrdak({
 export function TermeBand({
   id,
   height = 30,
-  bg = "#D97724",
-  a = "#EDE2C8",
-  b = "#C08A2E",
+  bg = "#B0141F",
+  a = "#FBF1DD",
+  b = "#E3A010",
   className = "",
 }: { id: string; height?: number; bg?: string; a?: string; b?: string; className?: string }) {
   const cell = 60;
@@ -377,9 +377,9 @@ export function TermeBand({
 export function AlaKiyiz({
   id,
   className = "",
-  bg = "#D97724",
-  cream = "#EDE2C8",
-  dark = "#2B4664",
+  bg = "#B0141F",
+  cream = "#FBF1DD",
+  dark = "#5E0A12",
 }: { id: string; className?: string; bg?: string; cream?: string; dark?: string }) {
   const curlSmall = curl({ r0: 26, rEnd: 4, th0: -90, th1: 320, w0: 11 });
   return (
@@ -409,5 +409,16 @@ export function AlaKiyiz({
       <rect width="240" height="240" fill={`url(#${id}-p)`} />
       <rect width="240" height="240" filter={`url(#${id}-felt)`} opacity="0.2" style={{ mixBlendMode: "multiply" }} />
     </svg>
+  );
+}
+
+/** Красная лента с зигзагом и бегущим орнаментом — разделитель разделов. */
+export function EthnoBand({ id, className = "" }: { id: string; className?: string }) {
+  return (
+    <div className={`bg-ink ${className}`} aria-hidden="true">
+      <ZigzagBand id={`${id}-t`} height={14} />
+      <div className="overflow-hidden py-1"><div className="band-drift"><OrnamentBand id={`${id}-o`} height={34} color="#F6C453" /></div></div>
+      <ZigzagBand id={`${id}-b`} height={14} flip />
+    </div>
   );
 }

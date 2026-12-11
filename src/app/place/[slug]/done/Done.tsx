@@ -40,7 +40,7 @@ export function Done({ place }: { place: Place }) {
         <span className="eyebrow">{t.done.greeting}</span>
       </div>
 
-      <h1 className="display m-0 mt-6 max-w-[16ch] text-[clamp(28px,4.6vw,48px)]">
+      <h1 className="display m-0 mt-6 max-w-[16ch] text-[clamp(24px,3.9vw,40px)]">
         {name ? `${name}, ${t.done.titleWith}` : t.done.title}
       </h1>
 
@@ -52,7 +52,7 @@ export function Done({ place }: { place: Place }) {
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-5">
           <span className="eyebrow">{t.done.code}</span>
           <span className="flex items-center gap-3">
-            <span className="serif text-[28px] tracking-wide">{code}</span>
+            <span className="serif text-[24px] tracking-wide">{code}</span>
             <button type="button" onClick={copy} className="h-11 cursor-pointer rounded-full border border-rule-strong px-4 text-[13px] transition-colors hover:border-ink">
               {copied ? t.common.copied : t.common.copy}
             </button>

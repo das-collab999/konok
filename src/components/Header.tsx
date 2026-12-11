@@ -45,7 +45,7 @@ export function Header() {
 
   return (
     <>
-    <header className={`sticky top-0 z-50 border-b border-rule/70 backdrop-blur-[14px] transition-shadow ${scrolled ? "bg-cream/[.97] shadow-[0_4px_16px_rgba(15,53,48,.06)]" : "bg-cream/[.88]"}`}>
+    <header className={`sticky top-0 z-50 border-b border-rule/70 backdrop-blur-[14px] transition-shadow ${scrolled ? "bg-cream/[.97] shadow-[0_4px_16px_rgba(94,10,18,.06)]" : "bg-cream/[.88]"}`}>
       <div className="relative mx-auto flex h-16 max-w-[1220px] items-center justify-between gap-5 px-5 sm:h-[76px] sm:px-10">
         <Link href="/" className="flex h-11 flex-none items-center gap-2.5 text-fg no-underline">
           <span className="flex h-9 w-9 flex-none items-center justify-center rounded-[11px] bg-[linear-gradient(135deg,var(--color-ink),var(--color-teal))] text-white sm:h-[38px] sm:w-[38px]">
@@ -72,7 +72,7 @@ export function Header() {
           <LangPicker />
           <button
             type="button" onClick={() => setDrawer(true)}
-            className="hidden h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-paper px-3.5 text-[14px] font-semibold transition-[border-color,box-shadow] hover:border-teal hover:shadow-[0_4px_16px_rgba(15,53,48,.06)] sm:inline-flex"
+            className="hidden h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-paper px-3.5 text-[14px] font-semibold transition-[border-color,box-shadow] hover:border-teal hover:shadow-[0_4px_16px_rgba(94,10,18,.06)] sm:inline-flex"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="text-teal" aria-hidden="true">
               <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
@@ -93,7 +93,7 @@ export function Header() {
 
       {/* меню на телефоне, как в NOMAD: выпадает под шапкой */}
       {menu && (
-        <nav className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(15,53,48,.1)] min-[1360px]:hidden">
+        <nav className="absolute inset-x-0 top-full flex flex-col gap-1 border-b border-rule bg-paper px-5 py-4 shadow-[0_14px_36px_rgba(94,10,18,.1)] min-[1360px]:hidden">
           {links.map((i) => (
             <Link key={i.href} href={i.href} className="flex h-11 items-center justify-between rounded-[10px] px-3 text-[15.5px] font-semibold text-fg no-underline hover:bg-cream">
               {i.label}
@@ -110,12 +110,12 @@ export function Header() {
 
     {/* «Мой маршрут»: выезжающая справа панель с сохранёнными местами */}
     {drawer && (
-      <div className="fixed inset-0 z-[150] flex justify-end bg-[rgba(7,26,24,.65)] backdrop-blur-[5px]" onClick={() => setDrawer(false)} role="dialog" aria-modal="true" aria-label={t.common.favourites}>
-        <div className="flex h-full w-[min(440px,100%)] flex-col bg-paper shadow-[0_24px_60px_rgba(8,33,30,.24)]" onClick={(e) => e.stopPropagation()}>
+      <div className="fixed inset-0 z-[150] flex justify-end bg-[rgba(58,6,11,.65)] backdrop-blur-[5px]" onClick={() => setDrawer(false)} role="dialog" aria-modal="true" aria-label={t.common.favourites}>
+        <div className="flex h-full w-[min(440px,100%)] flex-col bg-paper shadow-[0_24px_60px_rgba(46,5,10,.24)]" onClick={(e) => e.stopPropagation()}>
           <div className="flex items-center justify-between border-b border-rule px-[22px] py-5">
             <div>
               <span className="eyebrow">{t.common.onlyFavourites}</span>
-              <h3 className="display m-0 text-[28px]">{t.common.favourites}</h3>
+              <h3 className="display m-0 text-[24px]">{t.common.favourites}</h3>
             </div>
             <button type="button" onClick={() => setDrawer(false)} aria-label="×" className="grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-full border border-rule bg-paper text-[20px] leading-none">×</button>
           </div>
@@ -185,7 +185,7 @@ export function TabBar() {
 
 export function Footer() {
   const { t } = useLang();
-  const link = "inline-flex h-9 items-center text-[14px] text-on-dark-muted no-underline transition-colors hover:text-[#8ee3d9]";
+  const link = "inline-flex h-9 items-center text-[14px] text-on-dark-muted no-underline transition-colors hover:text-[#F8D98A]";
 
   return (
     <footer className="bg-ink-2 text-on-dark-muted">

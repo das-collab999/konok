@@ -13,13 +13,14 @@ export function StoriesIndex() {
   const { lang, t } = useLang();
   const dishes = STORIES.filter((s) => s.kind === "dish");
   const places = STORIES.filter((s) => s.kind === "place");
+  const customs = STORIES.filter((s) => s.kind === "custom");
 
   const card = (slug: string, art: Parameters<typeof Art>[0]["name"], title: string, lead: string) => (
     <li key={slug} className="overflow-hidden surface">
       <Link href={`/stories/${slug}/`} className="block text-fg no-underline">
         <PhotoSlot name={STORY_PHOTO[slug]} alt={title} sizes="(max-width: 640px) 90vw, 380px" className="aspect-[3/2]" />
         <div className="p-5">
-          <h3 className="serif m-0 text-[22px]">{title}</h3>
+          <h3 className="serif m-0 text-[18px]">{title}</h3>
           <p className="m-0 mt-2.5 text-[15px] leading-relaxed text-fg-muted">{lead}</p>
           <span className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold text-teal">
             {t.common.readMore} →
@@ -34,17 +35,28 @@ export function StoriesIndex() {
       <PageHead eyebrow={t.common.stories} title={t.common.storiesTitle} sub={t.common.storiesSub} />
 
       <section className="mx-auto max-w-[1220px] px-5 py-10 sm:py-16 sm:px-10">
-        <span className="eyebrow">{t.guide.sections.food}</span>
-        <h2 className="display m-0 mt-4 text-[clamp(25px,3.4vw,36px)]">{t.guide.foodTitle}</h2>
-        <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          {dishes.map((s) => card(s.slug, s.art, pick(s.title, lang), pick(s.lead, lang)))}
+        <span className="eyebrow">{t.common.customs}</span>
+        <h2 className="display m-0 mt-4 text-[clamp(21px,2.9vw,30px)]">{t.common.customsTitle}</h2>
+        <p className="m-0 mt-3 max-w-[62ch] text-[16px] leading-relaxed text-fg-muted">{t.common.customsSub}</p>
+        <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          {customs.map((s) => card(s.slug, s.art, pick(s.title, lang), pick(s.lead, lang)))}
         </ul>
       </section>
 
       <section className="border-t border-rule bg-cream-2">
+      <div className="mx-auto max-w-[1220px] px-5 py-10 sm:py-16 sm:px-10">
+        <span className="eyebrow">{t.guide.sections.food}</span>
+        <h2 className="display m-0 mt-4 text-[clamp(21px,2.9vw,30px)]">{t.guide.foodTitle}</h2>
+        <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          {dishes.map((s) => card(s.slug, s.art, pick(s.title, lang), pick(s.lead, lang)))}
+        </ul>
+      </div>
+      </section>
+
+      <section className="border-t border-rule">
         <div className="mx-auto max-w-[1220px] px-5 py-10 sm:py-16 sm:px-10">
           <span className="eyebrow">{t.common.aboutPlace}</span>
-          <h2 className="display m-0 mt-4 text-[clamp(25px,3.4vw,36px)]">{t.common.mapTitle}</h2>
+          <h2 className="display m-0 mt-4 text-[clamp(21px,2.9vw,30px)]">{t.common.mapTitle}</h2>
           <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {places.map((s) => card(s.slug, s.art, pick(s.title, lang), pick(s.lead, lang)))}
           </ul>

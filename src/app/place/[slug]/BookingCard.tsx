@@ -66,7 +66,7 @@ export function BookingCard({ place }: { place: Place }) {
     <aside id="book" className="w-full scroll-mt-20 lg:sticky lg:top-24 lg:w-[380px] lg:flex-none">
       <div className="panel p-6 sm:p-7">
         <div className="flex items-baseline gap-2 border-b border-rule pb-5">
-          <span className="display text-[40px] leading-none text-ink-2">${place.pricePerPersonUsd}</span>
+          <span className="display text-[34px] leading-none text-ink-2">${place.pricePerPersonUsd}</span>
           <span className="text-[13px] text-fg-subtle">{t.place.withMeals}</span>
         </div>
 
@@ -87,7 +87,7 @@ export function BookingCard({ place }: { place: Place }) {
           <div className="flex flex-col">
             {EXTRAS.map((x) => (
               <label key={x.id} className="flex cursor-pointer items-center gap-3 border-b border-cream-2 py-3">
-                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggle(x.id)} className="h-5 w-5 accent-[#147D73]" />
+                <input type="checkbox" checked={extras.includes(x.id)} onChange={() => toggle(x.id)} className="h-5 w-5 accent-[#B0141F]" />
                 <span className="flex-1 text-[14px]">{pick(x.label, lang)}</span>
                 <span className="text-[13px] text-fg-muted">{x.per === "trip" ? `$${x.priceUsd}` : `$${x.priceUsd}/${t.common.guests}`}</span>
               </label>
@@ -102,7 +102,7 @@ export function BookingCard({ place }: { place: Place }) {
           <div className="mt-3 flex items-baseline justify-between border-t border-rule-strong pt-4 text-fg">
             <span className="text-[12.5px] font-bold uppercase tracking-[0.1em] text-teal">{t.common.total}</span>
             <span className="text-right">
-              <span className="display block text-[34px] leading-none text-ink-2">${total}</span>
+              <span className="display block text-[29px] leading-none text-ink-2">${total}</span>
               <span className="block text-[12px] text-fg-subtle">≈ {toSom(total)} {t.common.som}</span>
             </span>
           </div>

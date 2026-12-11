@@ -16,7 +16,7 @@ export function MapClient({ places }: { places: Place[] }) {
       <section className="mx-auto max-w-[1220px] px-5 py-10 sm:px-10">
         <div className="max-w-[40rem]">
           <span className="eyebrow">{t.common.regions}</span>
-          <h2 className="display m-0 mt-3 text-[clamp(25px,3.6vw,38px)]">{t.common.regionsTitle}</h2>
+          <h2 className="display m-0 mt-3 text-[clamp(21px,3.0vw,32px)]">{t.common.regionsTitle}</h2>
           <p className="m-0 mt-3 text-[16px] leading-relaxed text-fg-muted">{t.common.regionsSub}</p>
         </div>
         <div className="mt-7">

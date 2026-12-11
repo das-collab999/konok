@@ -66,7 +66,7 @@ export function StaysClient({ places }: { places: Place[] }) {
   return (
     <>
       <PageHead eyebrow={t.nav.stays} title={t.home.staysTitle} sub={t.home.staysSub}>
-          <div className="mt-7 grid gap-4 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(8,33,30,.24)] sm:grid-cols-3 sm:p-5">
+          <div className="mt-7 grid gap-4 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(46,5,10,.24)] sm:grid-cols-3 sm:p-5">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="s-region" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.where}</label>
               <select id="s-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className="field cursor-pointer">
@@ -121,7 +121,7 @@ export function StaysClient({ places }: { places: Place[] }) {
         {stays.length === 0 ? (
           <div className="mt-12 rounded-2xl border border-dashed border-rule bg-paper px-8 py-8 sm:py-12 sm:py-20 text-center">
             <Motif name="kyial" size={64} className="mx-auto text-teal/40" />
-            <p className="serif m-0 mt-5 text-[24px]">{onlyFav && fav.list.length === 0 ? t.common.favourites : t.home.emptyTitle}</p>
+            <p className="serif m-0 mt-5 text-[20px]">{onlyFav && fav.list.length === 0 ? t.common.favourites : t.home.emptyTitle}</p>
             <p className="m-0 mt-3 text-[15px] text-fg-muted">{onlyFav && fav.list.length === 0 ? t.common.noFavourites : t.home.emptySub}</p>
           </div>
         ) : (
