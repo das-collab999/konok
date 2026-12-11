@@ -1,8 +1,9 @@
 "use client";
 
+import { go } from "@/lib/nav";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { loginDemo } from "@/lib/auth";
 import { PLACES } from "@/data/places";
 import { pick } from "@/lib/i18n";
@@ -27,7 +28,6 @@ export function HostPanel({ me }: { me: User }) {
   const [day, setDay] = useState("");
   const [saved, setSaved] = useState(false);
   const [accepted, setAccepted] = useState("");
-  const router = useRouter();
   // открыть место из ссылки (?place=…) или то, где есть новая бронь
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("place");
@@ -82,7 +82,7 @@ export function HostPanel({ me }: { me: User }) {
       {accepted && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#2E7D4F]/30 bg-[#E9F6EE] px-5 py-4">
           <strong className="text-[15px] text-[#1F5A38]">{tx(`Бронь ${accepted} подтверждена. Турист уже видит это у себя.`, `Booking ${accepted} confirmed. The guest already sees it.`)}</strong>
-          <button type="button" onClick={async () => { await loginDemo("guest"); router.push("/bookings/"); }} className={btnDark}>{tx("Демо: посмотреть как турист", "Demo: view as the guest")}</button>
+          <button type="button" onClick={async () => { await loginDemo("guest"); go("/bookings/"); }} className={btnDark}>{tx("Демо: посмотреть как турист", "Demo: view as the guest")}</button>
         </div>
       )}
 

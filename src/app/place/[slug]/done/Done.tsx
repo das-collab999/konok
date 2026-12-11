@@ -1,8 +1,10 @@
 "use client";
 
+import { go } from "@/lib/nav";
+
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { loginDemo } from "@/lib/auth";
 import { bookingCode, type Place } from "@/data/places";
 import { formatDate, useBooking } from "@/lib/useBooking";
@@ -16,9 +18,8 @@ export function Done({ place }: { place: Place }) {
   const name = sp.get("name") ?? "";
   const code = sp.get("c") ?? bookingCode(place, nights, guests);
   const [copied, setCopied] = useState(false);
-  const router = useRouter();
   const en = lang === "en" || lang === "zh";
-  const asHost = async () => { await loginDemo("host"); router.push(`/account/?place=${place.slug}`); };
+  const asHost = async () => { await loginDemo("host"); go(`/account/?place=${place.slug}`); };
 
   const copy = async () => {
     try {

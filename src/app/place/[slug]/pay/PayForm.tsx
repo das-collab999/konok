@@ -1,8 +1,9 @@
 "use client";
 
+import { go } from "@/lib/nav";
+
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import type { Place } from "@/data/places";
 import { formatDate, useBooking } from "@/lib/useBooking";
 import { saveBooking } from "@/lib/bookings";
@@ -13,7 +14,6 @@ import { currentUser } from "@/lib/auth";
 const field = "field";
 
 export function PayForm({ place }: { place: Place }) {
-  const router = useRouter();
   const { lang, t } = useLang();
   const { nights, guests, date, total, query } = useBooking(place);
   const [method, setMethod] = useState(0);
@@ -53,7 +53,7 @@ export function PayForm({ place }: { place: Place }) {
       createdAt: new Date().toISOString().slice(0, 10),
     });
 
-    router.push(`/place/${place.slug}/done/?${query}&name=${encodeURIComponent(name.trim())}&c=${code}`);
+    go(`/place/${place.slug}/done/?${query}&name=${encodeURIComponent(name.trim())}&c=${code}`);
   };
 
   return (
