@@ -4,10 +4,10 @@
 // Но страницы сайта берём сначала из сети, а кэш держим как запасной вариант.
 // Иначе после обновления сайта телефон упрямо показывает вчерашнюю версию:
 // именно из-за этого обновления «не доезжали» до гостя.
-const CACHE = "konok-v2";
+const CACHE = "konok-v3";
 
 /** Сколько ждём сеть, прежде чем показать сохранённую страницу. */
-const NET_TIMEOUT = 3500;
+const NET_TIMEOUT = 12000;
 
 self.addEventListener("install", () => self.skipWaiting());
 
@@ -21,7 +21,7 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-/** Страница сайта: сеть вперёд, кэш — подстраховка. */
+/** Сеть вперёд, кэш — подстраховка без интернета. */
 async function pageFirstNetwork(req) {
   const cache = await caches.open(CACHE);
   try {
@@ -34,9 +34,11 @@ async function pageFirstNetwork(req) {
   } catch {
     const hit = await cache.match(req);
     if (hit) return hit;
-    // Ничего не сохранено — отдаём любую страницу сайта, что есть под рукой.
-    const any = await cache.match(new URL("./", self.location).pathname);
-    if (any) return any;
+    // Ничего не сохранено — для страницы отдаём главную, что есть под рукой.
+    if (req.mode === "navigate") {
+      const any = await cache.match(new URL("./", self.location).pathname);
+      if (any) return any;
+    }
     throw new Error("offline");
   }
 }
@@ -61,9 +63,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  const isPage =
-    req.mode === "navigate" ||
-    (req.headers.get("accept") || "").includes("text/html");
-
-  event.respondWith(isPage ? pageFirstNetwork(req) : assetStaleWhileRevalidate(req));
+  // Только файлы сборки с хэшем в имени (/_next/static/) никогда не меняются —
+  // их отдаём из кэша. Всё остальное (страницы, данные переходов, фото, иконки)
+  // берём из сети, чтобы после обновления сайта сразу была новая версия.
+  const hashed = url.pathname.includes("/_next/static/");
+  event.respondWith(hashed ? assetStaleWhileRevalidate(req) : pageFirstNetwork(req));
 });
