@@ -231,8 +231,8 @@ export function Cover({ place, wide = false, className = "", priority = false }:
   // Фотографии пока нет: спокойная войлочная плашка с узором вместо
   // рисунка — так честнее и не выглядит дешёвой картинкой.
   return (
-    <span className={`flex items-center justify-center bg-[linear-gradient(135deg,#e4eeeb,#f1ede4)] ${className.replace("object-cover", "")}`} aria-hidden="true">
-      <Medallion id={`cover-${place.slug}${wide ? "-w" : ""}`} size={wide ? 260 : 180} color="#147D73" className="h-auto w-[40%] max-w-[220px] opacity-[0.16]" />
+    <span className={`flex items-center justify-center bg-[linear-gradient(135deg,#F6E3D6,#f1ede4)] ${className.replace("object-cover", "")}`} aria-hidden="true">
+      <Medallion id={`cover-${place.slug}${wide ? "-w" : ""}`} size={wide ? 260 : 180} color="#B0141F" className="h-auto w-[40%] max-w-[220px] opacity-[0.16]" />
     </span>
   );
 }
@@ -269,9 +269,9 @@ export function HeroArt({ className = "" }: { className?: string }) {
           <stop offset="100%" stopColor="#f1ede4" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="hero-shade" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#071a18" stopOpacity="0.14" />
-          <stop offset="60%" stopColor="#071a18" stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#071a18" stopOpacity="0.12" />
+          <stop offset="0%" stopColor="#3A060B" stopOpacity="0.14" />
+          <stop offset="60%" stopColor="#3A060B" stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#3A060B" stopOpacity="0.12" />
         </linearGradient>
         <filter id="hero-grain">
           <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />

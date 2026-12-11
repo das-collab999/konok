@@ -48,7 +48,7 @@ export function ArtDefs() {
           <stop offset="0%" stopColor="#A49C8C" /><stop offset="100%" stopColor="#726A5D" />
         </linearGradient>
         <linearGradient id="knk-redrock" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#C06148" /><stop offset="100%" stopColor="#D97724" />
+          <stop offset="0%" stopColor="#C06148" /><stop offset="100%" stopColor="#C8102E" />
         </linearGradient>
         <linearGradient id="knk-grass" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#5C7D5C" /><stop offset="100%" stopColor="#3B5540" />
@@ -63,7 +63,7 @@ export function ArtDefs() {
           <stop offset="0%" stopColor="#A93029" /><stop offset="100%" stopColor="#7A1C18" />
         </linearGradient>
         <radialGradient id="knk-sun" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#F6D98A" /><stop offset="100%" stopColor="#F8C98A" />
+          <stop offset="0%" stopColor="#F6D98A" /><stop offset="100%" stopColor="#F6C453" />
         </radialGradient>
       </defs>
     </svg>
@@ -127,7 +127,7 @@ const ART: Record<ArtName, React.ReactNode> = {
       <ellipse cx="111" cy="121" rx="12" ry="6" fill="#C2664A" opacity="0.65" />
       <ellipse cx="172" cy="138" rx="23" ry="13" fill="url(#knk-meat)" />
       <ellipse cx="167" cy="133" rx="10" ry="5" fill="#C2664A" opacity="0.6" />
-      <ellipse cx="146" cy="152" rx="19" ry="10" fill="#D97724" />
+      <ellipse cx="146" cy="152" rx="19" ry="10" fill="#C8102E" />
       <g stroke="#FFFDF7" strokeWidth="3.4" fill="none" opacity="0.95" strokeLinecap="round">
         <path d="M92 150 q16 -7 32 0" /><path d="M186 144 q14 -6 28 2" /><path d="M136 116 q12 -6 24 1" />
       </g>
@@ -158,7 +158,7 @@ const ART: Record<ArtName, React.ReactNode> = {
       <ellipse cx="150" cy="90" rx="80" ry="17" fill="#2F2924" />
       <g>
         <ellipse cx="124" cy="88" rx="22" ry="11" fill="url(#knk-meat)" />
-        <ellipse cx="166" cy="92" rx="19" ry="10" fill="#D97724" />
+        <ellipse cx="166" cy="92" rx="19" ry="10" fill="#C8102E" />
         <ellipse cx="146" cy="84" rx="16" ry="8" fill="#C87B23" />
         <ellipse cx="118" cy="84" rx="9" ry="4" fill="#C2664A" opacity="0.7" />
       </g>
@@ -300,8 +300,8 @@ const ART: Record<ArtName, React.ReactNode> = {
       {shadow(104, 150, 60, 11, 0.09)}
       <path d="M46 96 h116 a58 44 0 0 1 -116 0 z" fill="url(#knk-red)" />
       <ellipse cx="104" cy="96" rx="58" ry="14" fill="#B4473C" />
-      <ellipse cx="104" cy="94" rx="46" ry="10" fill="#D97724" />
-      <rect x="88" y="70" width="32" height="14" rx="5" fill="#D97724" />
+      <ellipse cx="104" cy="94" rx="46" ry="10" fill="#C8102E" />
+      <rect x="88" y="70" width="32" height="14" rx="5" fill="#C8102E" />
       <circle cx="104" cy="68" r="8" fill="#C08A2E" />
       <path d="M162 104 q40 4 36 34" stroke="url(#knk-red)" strokeWidth="12" fill="none" strokeLinecap="round" />
       {shadow(224, 158, 36, 7, 0.08)}
@@ -320,9 +320,9 @@ const ART: Record<ArtName, React.ReactNode> = {
       {shadow(150, 182, 96, 12, 0.14)}
       <path d="M46 176 q0 -82 104 -82 t104 82 z" fill="url(#knk-felt)" />
       <path d="M46 176 h208 v8 h-208 z" fill="#CFC3AC" />
-      <path d="M52 140 q98 -24 196 0" stroke="#D97724" strokeWidth="10" fill="none" />
+      <path d="M52 140 q98 -24 196 0" stroke="#C8102E" strokeWidth="10" fill="none" />
       <path d="M52 152 q98 -20 196 0" stroke="#C08A2E" strokeWidth="4" fill="none" opacity="0.8" />
-      <rect x="128" y="136" width="44" height="40" rx="3" fill="#D97724" />
+      <rect x="128" y="136" width="44" height="40" rx="3" fill="#C8102E" />
       <rect x="134" y="142" width="32" height="34" rx="2" fill="#6E1A17" />
       <circle cx="150" cy="96" r="13" fill="#C08A2E" />
       <path d="M150 96 v-14 M138 88 l-10 -10 M162 88 l10 -10" stroke="#C08A2E" strokeWidth="4" strokeLinecap="round" />
@@ -368,8 +368,8 @@ const ART: Record<ArtName, React.ReactNode> = {
       <path d="M0 176 q86 -28 160 -6 q72 -22 140 6 v44 h-300 z" fill="#3B5540" />
       {shadow(150, 170, 42, 7, 0.16)}
       <path d="M112 166 q0 -38 38 -38 t38 38 z" fill="url(#knk-felt)" />
-      <path d="M118 150 q32 -10 64 0" stroke="#D97724" strokeWidth="6" fill="none" />
-      <rect x="140" y="150" width="20" height="16" fill="#D97724" />
+      <path d="M118 150 q32 -10 64 0" stroke="#C8102E" strokeWidth="6" fill="none" />
+      <rect x="140" y="150" width="20" height="16" fill="#C8102E" />
       <g fill="#FFFDF7">
         <ellipse cx="56" cy="180" rx="13" ry="9" /><circle cx="46" cy="174" r="6" />
         <ellipse cx="86" cy="192" rx="11" ry="8" /><circle cx="77" cy="187" r="5" />
@@ -382,7 +382,7 @@ const ART: Record<ArtName, React.ReactNode> = {
     <>
       <rect width="300" height="220" fill="url(#knk-sky)" />
       <path d="M0 184 l64 -100 l42 54 l36 -42 l56 88 z" fill="url(#knk-redrock)" />
-      <path d="M78 184 l54 -72 l48 72 z" fill="#D97724" />
+      <path d="M78 184 l54 -72 l48 72 z" fill="#C8102E" />
       <path d="M186 184 l50 -66 l64 66 z" fill="#A5422F" />
       <g stroke="#6E1A17" strokeWidth="3" opacity="0.5">
         <path d="M60 180 l16 -40" /><path d="M120 178 l12 -34" /><path d="M230 180 l10 -32" />
@@ -451,7 +451,7 @@ const ART: Record<ArtName, React.ReactNode> = {
       </g>
       <path d="M166 66 q20 -23 40 -14 q-20 11 -26 26 z" fill="#4E3520" />
       <circle cx="212" cy="58" r="4" fill="#F4F0E6" />
-      <path d="M118 122 h54 q10 0 10 10 t-10 10 h-54 q-10 0 -10 -10 t10 -10 z" fill="#D97724" opacity="0.9" />
+      <path d="M118 122 h54 q10 0 10 10 t-10 10 h-54 q-10 0 -10 -10 t10 -10 z" fill="#C8102E" opacity="0.9" />
       <path d="M112 132 h66" stroke="#C08A2E" strokeWidth="3" />
     </>
   ),
@@ -479,8 +479,8 @@ const ART: Record<ArtName, React.ReactNode> = {
       <path d="M114 102 h50 v30 h-50 z" fill="#CFE0EC" />
       <path d="M172 102 h42 l24 26 h-66 z" fill="#CFE0EC" />
       <rect x="36" y="150" width="220" height="16" rx="6" fill="#1B3148" />
-      <g><circle cx="86" cy="168" r="20" fill="#071A18" /><circle cx="86" cy="168" r="8" fill="#B9B3A4" /></g>
-      <g><circle cx="216" cy="168" r="20" fill="#071A18" /><circle cx="216" cy="168" r="8" fill="#B9B3A4" /></g>
+      <g><circle cx="86" cy="168" r="20" fill="#3A060B" /><circle cx="86" cy="168" r="8" fill="#B9B3A4" /></g>
+      <g><circle cx="216" cy="168" r="20" fill="#3A060B" /><circle cx="216" cy="168" r="8" fill="#B9B3A4" /></g>
       <rect x="240" y="116" width="18" height="12" rx="4" fill="#F6D58E" />
     </>
   ),
@@ -492,9 +492,9 @@ const ART: Record<ArtName, React.ReactNode> = {
       <path d="M114 108 h46 v28 h-46 z" fill="#CFE0EC" />
       <path d="M168 108 h42 l22 24 h-64 z" fill="#CFE0EC" />
       <rect x="44" y="152" width="208" height="16" rx="6" fill="#C98B2A" />
-      <rect x="120" y="80" width="60" height="16" rx="5" fill="#D97724" />
-      <g><circle cx="92" cy="170" r="20" fill="#071A18" /><circle cx="92" cy="170" r="8" fill="#B9B3A4" /></g>
-      <g><circle cx="210" cy="170" r="20" fill="#071A18" /><circle cx="210" cy="170" r="8" fill="#B9B3A4" /></g>
+      <rect x="120" y="80" width="60" height="16" rx="5" fill="#C8102E" />
+      <g><circle cx="92" cy="170" r="20" fill="#3A060B" /><circle cx="92" cy="170" r="8" fill="#B9B3A4" /></g>
+      <g><circle cx="210" cy="170" r="20" fill="#3A060B" /><circle cx="210" cy="170" r="8" fill="#B9B3A4" /></g>
     </>
   ),
   taxi: (
@@ -504,9 +504,9 @@ const ART: Record<ArtName, React.ReactNode> = {
       <path d="M86 108 h50 v32 h-56 z" fill="#CFE0EC" />
       <path d="M146 108 h48 l16 32 h-64 z" fill="#CFE0EC" />
       <rect x="40" y="144" width="220" height="22" rx="10" fill="#E0D6C2" />
-      <rect x="126" y="82" width="48" height="16" rx="5" fill="#F8C98A" />
-      <g><circle cx="92" cy="168" r="19" fill="#071A18" /><circle cx="92" cy="168" r="7" fill="#B9B3A4" /></g>
-      <g><circle cx="210" cy="168" r="19" fill="#071A18" /><circle cx="210" cy="168" r="7" fill="#B9B3A4" /></g>
+      <rect x="126" y="82" width="48" height="16" rx="5" fill="#F6C453" />
+      <g><circle cx="92" cy="168" r="19" fill="#3A060B" /><circle cx="92" cy="168" r="7" fill="#B9B3A4" /></g>
+      <g><circle cx="210" cy="168" r="19" fill="#3A060B" /><circle cx="210" cy="168" r="7" fill="#B9B3A4" /></g>
     </>
   ),
   plane: (
@@ -539,7 +539,7 @@ const ART: Record<ArtName, React.ReactNode> = {
     <>
       <rect width="300" height="220" fill="url(#knk-sky)" />
       <circle cx="92" cy="74" r="34" fill="url(#knk-sun)" />
-      <g stroke="#F8C98A" strokeWidth="5" strokeLinecap="round" opacity="0.8">
+      <g stroke="#F6C453" strokeWidth="5" strokeLinecap="round" opacity="0.8">
         <path d="M92 24 v-12 M92 136 v12 M42 74 h-12 M142 74 h12 M56 38 l-9 -9 M128 110 l9 9 M128 38 l9 -9 M56 110 l-9 9" />
       </g>
       <g fill="#FFFFFF">
@@ -612,10 +612,10 @@ const ART: Record<ArtName, React.ReactNode> = {
       {shadow(140, 176, 86, 12, 0.1)}
       <rect x="48" y="76" width="184" height="86" rx="10" fill="#4C6B4E" transform="rotate(-6 140 119)" />
       <rect x="62" y="90" width="156" height="58" rx="6" fill="#5C7D5C" transform="rotate(-6 140 119)" />
-      <circle cx="140" cy="118" r="24" fill="#F8C98A" />
+      <circle cx="140" cy="118" r="24" fill="#F6C453" />
       <circle cx="140" cy="118" r="16" fill="#C08A2E" />
       <circle cx="226" cy="150" r="32" fill="#C08A2E" />
-      <circle cx="226" cy="150" r="22" fill="#F8C98A" />
+      <circle cx="226" cy="150" r="22" fill="#F6C453" />
       <path d="M218 150 h16 M226 142 v16" stroke="#8E6420" strokeWidth="4" strokeLinecap="round" />
     </>
   ),
@@ -627,7 +627,7 @@ const ART: Record<ArtName, React.ReactNode> = {
       <path d="M68 184 q0 -54 44 -54 t44 54 z" fill="url(#knk-red)" />
       <circle cx="190" cy="104" r="20" fill="#2B4664" />
       <path d="M158 184 q0 -42 32 -42 t32 42 z" fill="#2B4664" />
-      <path d="M148 150 q14 -12 28 -2" stroke="#D97724" strokeWidth="7" fill="none" strokeLinecap="round" />
+      <path d="M148 150 q14 -12 28 -2" stroke="#C8102E" strokeWidth="7" fill="none" strokeLinecap="round" />
       <circle cx="252" cy="48" r="18" fill="url(#knk-sun)" />
     </>
   ),

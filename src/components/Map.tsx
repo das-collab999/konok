@@ -19,7 +19,7 @@ type Item =
   | { type: "place"; id: string; lat: number; lng: number; name: string; sub: string; color: string; place: Place }
   | { type: "poi"; id: string; lat: number; lng: number; name: string; sub: string; color: string; poi: Poi };
 
-const STAY_COLOR = "#D97724";
+const STAY_COLOR = "#C8102E";
 const MIN_Z = 1;
 const MAX_Z = 8;
 
@@ -262,20 +262,20 @@ export function KyrgyzMap({
           {sel?.type === "place" && (
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div className="min-w-0">
-                <Link href={`/place/${sel.place.slug}/${query ? `?${query}` : ""}`} className="serif text-[21px] text-fg no-underline hover:underline">
+                <Link href={`/place/${sel.place.slug}/${query ? `?${query}` : ""}`} className="serif text-[18px] text-fg no-underline hover:underline">
                   {sel.name}
                 </Link>
                 <p className="m-0 mt-1 text-[14px] text-fg-muted">
                   {pick(sel.place.place, lang)} · {sel.place.altitudeM} {t.common.altitude} · {t.common.fromBishkek} {sel.place.hoursFromBishkek} {t.common.hours}
                 </p>
               </div>
-              <span className="serif text-[21px]">${sel.place.pricePerPersonUsd}</span>
+              <span className="serif text-[18px]">${sel.place.pricePerPersonUsd}</span>
             </div>
           )}
           {sel?.type === "poi" && (
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <div className="min-w-0">
-                <p className="serif m-0 text-[21px]">{sel.name}</p>
+                <p className="serif m-0 text-[18px]">{sel.name}</p>
                 {sel.sub && <p className="m-0 mt-1 max-w-[60ch] text-[14px] text-fg-muted">{sel.sub}</p>}
               </div>
               {sel.poi.story && (

@@ -13,6 +13,8 @@ import { MEAL_PHOTO, STORY_PHOTO } from "@/data/photos";
 import { getStory } from "@/data/stories";
 import { Reveal } from "@/components/motion";
 import { BookingCard } from "./BookingCard";
+import { Reviews, Stars } from "@/components/Reviews";
+import { ratingFor, reviewsFor } from "@/data/reviews";
 
 export function PlaceView({ place }: { place: Place }) {
   const { lang, t } = useLang();
@@ -79,18 +81,18 @@ export function PlaceView({ place }: { place: Place }) {
       </nav>
 
       {/* обложка места: фото во всю ширину, заголовок поверх, как главный экран NOMAD */}
-      <div className="relative mt-2 overflow-hidden rounded-[24px] bg-ink-2 shadow-[0_24px_60px_rgba(8,33,30,.24)]">
+      <div className="relative mt-2 overflow-hidden rounded-[24px] bg-ink-2 shadow-[0_24px_60px_rgba(46,5,10,.24)]">
         <Cover place={place} wide priority className="block aspect-[4/5] w-full object-cover sm:aspect-[21/9]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,26,24,.15)_0%,rgba(7,26,24,.35)_45%,rgba(7,26,24,.9)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(58,6,11,.15)_0%,rgba(58,6,11,.35)_45%,rgba(58,6,11,.9)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-9">
-          <span className="eyebrow eyebrow-line m-0 !text-[#8ee3d9]">{pick(place.place, lang)}</span>
-          <h1 className="display m-0 mt-2.5 max-w-[18ch] text-[clamp(34px,4.6vw,60px)] leading-[1.04] text-white">{pick(place.title, lang)}</h1>
+          <span className="eyebrow eyebrow-line m-0 !text-[#F8D98A]">{pick(place.place, lang)}</span>
+          <h1 className="display m-0 mt-2.5 max-w-[18ch] text-[clamp(29px,3.9vw,50px)] leading-[1.04] text-white">{pick(place.title, lang)}</h1>
           <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/[.94] px-3 py-1.5 text-[12.5px] font-semibold text-ink-2">
             <Icon name="check" size={13} strokeWidth={2.6} className="text-teal" />{t.common.verifiedFull}
           </span>
         </div>
         {!hasPlacePhoto(place, true) && (
-          <span className="absolute right-4 top-4 rounded-full bg-[rgba(7,26,24,.74)] px-4 py-2 text-[12px] font-semibold text-white">{t.place.photoSoon}</span>
+          <span className="absolute right-4 top-4 rounded-full bg-[rgba(58,6,11,.74)] px-4 py-2 text-[12px] font-semibold text-white">{t.place.photoSoon}</span>
         )}
       </div>
 
@@ -114,7 +116,7 @@ export function PlaceView({ place }: { place: Place }) {
           type="button" onClick={() => fav.toggle(place.slug)} aria-pressed={fav.has(place.slug)}
           className="chip h-11 bg-paper px-5 text-[14px]"
         >
-          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill={fav.has(place.slug) ? "#D97724" : "none"} stroke="#D97724" strokeWidth="1.8">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill={fav.has(place.slug) ? "#C8102E" : "none"} stroke="#C8102E" strokeWidth="1.8">
             <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
           </svg>
           {t.common.favourite}
@@ -150,13 +152,13 @@ export function PlaceView({ place }: { place: Place }) {
         <div className="flex min-w-0 flex-1 flex-col gap-6">
           <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.story}</span>
-            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{pick(place.host, lang)}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(24px,2.5vw,30px)] text-ink-2">{pick(place.host, lang)}</h2>
             <p className="m-0 mt-3 max-w-[62ch] text-[16px] leading-relaxed text-fg-muted">{pick(place.story, lang)}</p>
           </section>
 
           <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.facts}</span>
-            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.factsTitle}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(24px,2.5vw,30px)] text-ink-2">{t.place.factsTitle}</h2>
             <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
               {facts.map((f) => (
                 <li key={f.k} className="flex items-center gap-3.5 rounded-[10px] border-l-[3px] border-teal bg-cream px-4 py-3">
@@ -172,7 +174,7 @@ export function PlaceView({ place }: { place: Place }) {
 
           <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.table}</span>
-            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.tableTitle}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(24px,2.5vw,30px)] text-ink-2">{t.place.tableTitle}</h2>
             <p className="m-0 mt-3 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{t.place.tableSub}</p>
             <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2">
               {table.map((m) => (
@@ -184,7 +186,7 @@ export function PlaceView({ place }: { place: Place }) {
                   )}
                   <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <h3 className="display m-0 text-[22px]">{pick(m.title, lang)}</h3>
+                    <h3 className="display m-0 text-[18px]">{pick(m.title, lang)}</h3>
                     {m.vegetarian && (
                       <span className="rounded-full border border-moss px-2.5 py-0.5 text-[12px] text-moss">
                         {m.note ? pick(m.note, lang) : t.guide.noMeat}
@@ -203,7 +205,7 @@ export function PlaceView({ place }: { place: Place }) {
 
           <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.road}</span>
-            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.roadTitle}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(24px,2.5vw,30px)] text-ink-2">{t.place.roadTitle}</h2>
             <p className="m-0 mt-3 max-w-[62ch] text-[16px] leading-relaxed text-fg-muted">{pick(place.road, lang)}</p>
 
             <ul className="m-0 mt-6 grid list-none gap-3 p-0">
@@ -222,7 +224,7 @@ export function PlaceView({ place }: { place: Place }) {
 
           <section className="surface p-6 sm:p-8">
             <span className="eyebrow">{t.place.packing}</span>
-            <h2 className="display m-0 mt-2.5 text-[clamp(28px,3vw,36px)] text-ink-2">{t.place.packingTitle}</h2>
+            <h2 className="display m-0 mt-2.5 text-[clamp(24px,2.5vw,30px)] text-ink-2">{t.place.packingTitle}</h2>
             <ul className="m-0 mt-5 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2">
               {PACKING.slice(0, 6).map((item) => (
                 <li key={item.ru} className="flex items-start gap-3 border-b border-cream-2 py-3 text-[15px]">
@@ -239,7 +241,7 @@ export function PlaceView({ place }: { place: Place }) {
                 <PhotoSlot name={STORY_PHOTO[story.slug]} alt={pick(story.title, lang)} sizes="200px" className="aspect-[3/2] w-[140px] flex-none overflow-hidden rounded-2xl sm:w-[200px]" />
                 <span className="min-w-0 flex-1 basis-[240px]">
                   <span className="eyebrow block">{t.common.aboutPlace}</span>
-                  <span className="display mt-1.5 block text-[28px] text-ink-2">{pick(story.title, lang)}</span>
+                  <span className="display mt-1.5 block text-[24px] text-ink-2">{pick(story.title, lang)}</span>
                   <span className="mt-2 block max-w-[52ch] text-[15px] leading-relaxed text-fg-muted">{pick(story.lead, lang)}</span>
                   <span className="mt-3 inline-flex items-center gap-2 text-[14px] font-semibold text-teal">
                     {t.common.readMore} →
@@ -249,17 +251,32 @@ export function PlaceView({ place }: { place: Place }) {
             </Reveal>
           )}
 
+          {reviewsFor(place.slug).length > 0 && (
+            <section className="surface p-6 sm:p-8">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span className="eyebrow">{t.common.reviews}</span>
+                  <h2 className="display m-0 mt-2.5 text-[clamp(24px,2.5vw,30px)] text-ink-2">{t.common.reviewsTitle}</h2>
+                </div>
+                <span className="flex items-center gap-2 text-[15px] font-semibold text-ink-2">
+                  <Stars value={ratingFor(place.slug) ?? 0} /> {ratingFor(place.slug)} · {reviewsFor(place.slug).length} {t.common.reviewsCount}
+                </span>
+              </div>
+              <div className="mt-5 [&_ul]:lg:grid-cols-2"><Reviews items={reviewsFor(place.slug)} /></div>
+            </section>
+          )}
+
           <Reveal>
             <section className="pine-card p-6 sm:p-8">
               <span className="eyebrow eyebrow-light">{t.place.safety}</span>
-              <h2 className="display m-0 mt-2.5 text-[32px] text-white">{t.place.safetyTitle}</h2>
+              <h2 className="display m-0 mt-2.5 text-[27px] text-white">{t.place.safetyTitle}</h2>
               <p className="m-0 mt-3 max-w-[58ch] text-[15px] leading-relaxed text-white/80">
                 {t.place.safetyText} {place.hasSignal ? "" : t.place.noSignal}
               </p>
               <ul className="m-0 mt-5 grid list-none grid-cols-2 gap-3 p-0">
                 {EMERGENCY.slice(0, 4).map((c) => (
-                  <li key={c.phone} className="rounded-[10px] border border-white/10 bg-[rgba(7,26,24,.55)] px-4 py-3">
-                    <a href={`tel:${c.phone}`} className="display block text-[30px] leading-none text-mint no-underline">{c.phone}</a>
+                  <li key={c.phone} className="rounded-[10px] border border-white/10 bg-[rgba(58,6,11,.55)] px-4 py-3">
+                    <a href={`tel:${c.phone}`} className="display block text-[25px] leading-none text-mint no-underline">{c.phone}</a>
                     <span className="mt-1 block text-[12.5px] text-white/70">{pick(c.title, lang)}</span>
                   </li>
                 ))}

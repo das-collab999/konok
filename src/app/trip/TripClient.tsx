@@ -101,7 +101,7 @@ export function TripClient() {
         {/* =============================================== МАРШРУТЫ */}
         {show("routes") && (
           <section id="routes" className="scroll-mt-32">
-            <h2 className="display m-0 text-[clamp(22px,3.4vw,34px)]">{t.trip.sections.routes}</h2>
+            <h2 className="display m-0 text-[clamp(18px,2.9vw,29px)]">{t.trip.sections.routes}</h2>
             <p className="m-0 mt-3 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{t.trip.routesSub}</p>
 
             {/* выбор маршрута */}
@@ -117,13 +117,13 @@ export function TripClient() {
                     className={`tile relative overflow-hidden p-5 text-left transition-transform ${
                       on ? "!border-accent shadow-[inset_0_0_0_1.5px_var(--color-accent),var(--sh-lift)]" : "hover:-translate-y-0.5"
                     }`}
-                    style={{ ["--tile-tint" as string]: on ? "rgba(217,119,36,.14)" : "rgba(181,127,42,.07)" }}
+                    style={{ ["--tile-tint" as string]: on ? "rgba(200,16,46,.14)" : "rgba(181,127,42,.07)" }}
                   >
                     <Motif name={r.id === "short" ? "bugu" : r.id === "classic" ? "kochkor" : "tumar"} className="tile-mark" />
                     <span className="relative block text-[11px] font-bold uppercase tracking-[.14em] text-accent">
                       {r.days} {daysWord(r.days, lang, t.trip.days)}
                     </span>
-                    <span className="serif relative mt-2 block text-[19px] leading-tight">{pick(r.title, lang)}</span>
+                    <span className="serif relative mt-2 block text-[16px] leading-tight">{pick(r.title, lang)}</span>
                     <span className="relative mt-2 block text-[13px] leading-snug text-fg-muted">{pick(r.lead, lang)}</span>
                     <span className="relative mt-3 block text-[13px] font-semibold">
                       ≈ ${r.usd} <span className="font-normal text-fg-subtle">{t.trip.perPerson}</span>
@@ -149,7 +149,7 @@ export function TripClient() {
                         {d.n}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <h3 className="serif m-0 text-[18px] leading-snug">{pick(d.where, lang)}</h3>
+                        <h3 className="serif m-0 text-[16px] leading-snug">{pick(d.where, lang)}</h3>
                         <p className="m-0 mt-2 text-[15px] leading-relaxed text-fg-muted">{pick(d.what, lang)}</p>
                         <div className="mt-3 flex flex-wrap items-center gap-2">
                           {d.drive ? (
@@ -177,7 +177,7 @@ export function TripClient() {
         {/* =============================================== БЮДЖЕТ */}
         {show("budget") && (
           <section id="budget" className={`scroll-mt-32 ${show("routes") && !tabs ? "mt-16" : ""}`}>
-            <h2 className="display m-0 text-[clamp(22px,3.4vw,34px)]">{t.trip.sections.budget}</h2>
+            <h2 className="display m-0 text-[clamp(18px,2.9vw,29px)]">{t.trip.sections.budget}</h2>
             <p className="m-0 mt-3 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{t.trip.budgetSub}</p>
 
             <div className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
@@ -186,7 +186,7 @@ export function TripClient() {
                 <div className="grid gap-6 sm:grid-cols-2">
                   <label className="block">
                     <span className="eyebrow">{t.trip.daysLabel}</span>
-                    <span className="serif mt-2 block text-[28px] leading-none">{days}</span>
+                    <span className="serif mt-2 block text-[24px] leading-none">{days}</span>
                     <input
                       type="range" min={2} max={21} value={days}
                       onChange={(e) => setDays(+e.target.value)}
@@ -196,7 +196,7 @@ export function TripClient() {
                   </label>
                   <label className="block">
                     <span className="eyebrow">{t.trip.peopleLabel}</span>
-                    <span className="serif mt-2 block text-[28px] leading-none">{people}</span>
+                    <span className="serif mt-2 block text-[24px] leading-none">{people}</span>
                     <input
                       type="range" min={1} max={8} value={people}
                       onChange={(e) => setPeople(+e.target.value)}
@@ -233,7 +233,7 @@ export function TripClient() {
                         <span className="block text-[15px]">{pick(b.title, lang)}</span>
                         <span className="mt-0.5 block text-[12.5px] leading-snug text-fg-subtle">{pick(b.note, lang)}</span>
                       </span>
-                      <span className="serif flex-none text-[17px]">${b.usd[comfort]}</span>
+                      <span className="serif flex-none text-[16px]">${b.usd[comfort]}</span>
                     </li>
                   ))}
                 </ul>
@@ -243,21 +243,21 @@ export function TripClient() {
               <aside className="panel h-fit overflow-hidden p-0 lg:sticky lg:top-28">
                 <div className="bg-ink px-6 py-7 text-cream">
                   <span className="text-[11px] font-bold uppercase tracking-[.14em] text-gold">{t.trip.totalTrip}</span>
-                  <span className="serif mt-2 block text-[clamp(32px,6vw,46px)] leading-none">${fmt(perPerson)}</span>
+                  <span className="serif mt-2 block text-[clamp(27px,5.0vw,39px)] leading-none">${fmt(perPerson)}</span>
                   <span className="mt-2 block text-[13px] text-cream/70">{t.trip.perPerson}</span>
                 </div>
                 <div className="px-6 py-5">
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="text-[14px] text-fg-muted">{t.trip.perDay}</span>
-                    <span className="serif text-[19px]">${Math.round(perDayReal)}</span>
+                    <span className="serif text-[16px]">${Math.round(perDayReal)}</span>
                   </div>
                   <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-rule pt-3">
                     <span className="text-[14px] text-fg-muted">{t.trip.forAll} · {people}</span>
-                    <span className="serif text-[19px]">${fmt(total)}</span>
+                    <span className="serif text-[16px]">${fmt(total)}</span>
                   </div>
                   <div className="mt-3 flex items-baseline justify-between gap-4 border-t border-rule pt-3">
                     <span className="text-[14px] text-fg-muted">{t.common.som}</span>
-                    <span className="serif text-[19px]">{fmt(Math.round(total * RATES[0].som))}</span>
+                    <span className="serif text-[16px]">{fmt(Math.round(total * RATES[0].som))}</span>
                   </div>
                   <p className="m-0 mt-4 text-[12.5px] leading-relaxed text-fg-subtle">{t.trip.budgetNote}</p>
                   <Link href="/stays/" className="chip mt-5 h-12 w-full justify-center no-underline">
@@ -274,11 +274,11 @@ export function TripClient() {
           <section id="pack" className={`scroll-mt-32 ${!tabs ? "mt-16" : ""}`}>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <h2 className="display m-0 text-[clamp(22px,3.4vw,34px)]">{t.trip.sections.pack}</h2>
+                <h2 className="display m-0 text-[clamp(18px,2.9vw,29px)]">{t.trip.sections.pack}</h2>
                 <p className="m-0 mt-3 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{t.trip.packSub}</p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="serif text-[17px]">{packed.length} / {allItems.length} {t.trip.packDone}</span>
+                <span className="serif text-[16px]">{packed.length} / {allItems.length} {t.trip.packDone}</span>
                 {packed.length > 0 && (
                   <button type="button" onClick={() => savePacked([])} className="chip h-10 px-4 text-[12px]">
                     {t.trip.packReset}
@@ -298,7 +298,7 @@ export function TripClient() {
               {PACK_GROUPS.map((g, gi) => (
                 <Reveal key={g.id} delay={gi * 60} className="h-full">
                   <div className="surface h-full p-5 sm:p-6">
-                    <h3 className="serif m-0 flex items-center gap-2.5 text-[17px]">
+                    <h3 className="serif m-0 flex items-center gap-2.5 text-[16px]">
                       <Medallion id={`pack-${g.id}`} size={26} className="text-ochre" />
                       {pick(g.title, lang)}
                     </h3>
@@ -343,7 +343,7 @@ export function TripClient() {
         {/* =============================================== ДЕНЬГИ */}
         {show("money") && (
           <section id="money" className={`scroll-mt-32 ${!tabs ? "mt-16" : ""}`}>
-            <h2 className="display m-0 text-[clamp(22px,3.4vw,34px)]">{t.trip.sections.money}</h2>
+            <h2 className="display m-0 text-[clamp(18px,2.9vw,29px)]">{t.trip.sections.money}</h2>
             <p className="m-0 mt-3 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{t.trip.moneySub}</p>
 
             {/* конвертер */}
@@ -370,7 +370,7 @@ export function TripClient() {
                 </div>
               </div>
               <div className="mt-6 flex items-baseline gap-3 border-t border-rule pt-5">
-                <span className="serif text-[clamp(28px,5vw,40px)] leading-none">{fmt(som)}</span>
+                <span className="serif text-[clamp(24px,4.2vw,34px)] leading-none">{fmt(som)}</span>
                 <span className="text-[15px] text-fg-muted">{t.trip.somOut}</span>
               </div>
               <p className="m-0 mt-3 text-[12.5px] leading-relaxed text-fg-subtle">{pick(RATES_ASOF, lang)}</p>
@@ -381,7 +381,7 @@ export function TripClient() {
               {MONEY.map((m, i) => (
                 <Reveal key={m.title.ru} delay={i * 50} className="h-full">
                   <div className="tile h-full p-5 sm:p-6" style={{ ["--tile-tint" as string]: "rgba(35,75,99,.08)" }}>
-                    <h3 className="serif m-0 text-[17px] leading-snug">{pick(m.title, lang)}</h3>
+                    <h3 className="serif m-0 text-[16px] leading-snug">{pick(m.title, lang)}</h3>
                     <p className="m-0 mt-2.5 text-[14.5px] leading-relaxed text-fg-muted">{pick(m.text, lang)}</p>
                   </div>
                 </Reveal>
@@ -390,7 +390,7 @@ export function TripClient() {
 
             {/* экстренные номера */}
             <div className="mt-10">
-              <h3 className="display m-0 mt-7 text-[clamp(19px,2.6vw,26px)]">{t.trip.emergencyTitle}</h3>
+              <h3 className="display m-0 mt-7 text-[clamp(16px,2.2vw,22px)]">{t.trip.emergencyTitle}</h3>
               <p className="m-0 mt-2 max-w-[56ch] text-[14.5px] leading-relaxed text-fg-muted">{t.trip.emergencySub}</p>
               <ul className="m-0 mt-5 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
                 {EMERGENCY.map((c) => (
@@ -401,7 +401,7 @@ export function TripClient() {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[13px] text-fg-muted">{pick(c.title, lang)}</span>
-                        <span className="serif block text-[20px] leading-tight">{c.phone}</span>
+                        <span className="serif block text-[17px] leading-tight">{c.phone}</span>
                       </span>
                     </a>
                   </li>

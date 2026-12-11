@@ -136,7 +136,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
     <section>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr]">
         {/* сцена: тёмная, как 3D-карта NOMAD */}
-        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(94,234,212,.18)] bg-[radial-gradient(circle_at_50%_45%,rgba(20,125,115,.22),rgba(4,16,15,.9))] shadow-[0_24px_60px_rgba(8,33,30,.24)]">
+        <div ref={box} className="relative min-w-0 lg:min-h-[300px] overflow-hidden rounded-[24px] border border-[rgba(246,196,83,.18)] bg-[radial-gradient(circle_at_50%_45%,rgba(176,20,31,.22),rgba(4,16,15,.9))] shadow-[0_24px_60px_rgba(46,5,10,.24)]">
           <svg
             viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
             className="block h-auto w-full select-none lg:h-full"
@@ -151,14 +151,14 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                   key={r.id}
                   d={r.d}
                   fill={r.color}
-                  stroke="#071A18"
+                  stroke="#3A060B"
                   strokeWidth={1.6 / kNow}
                   strokeLinejoin="round"
                   className={open ? "" : "cursor-pointer"}
                   style={{
                     opacity: other ? 0 : open ? 1 : hover && !lit ? 0.55 : 0.95,
                     pointerEvents: other ? "none" : "auto",
-                    filter: lit ? "brightness(1.08) drop-shadow(0 0 6px rgba(94,234,212,.35))" : "none",
+                    filter: lit ? "brightness(1.08) drop-shadow(0 0 6px rgba(246,196,83,.35))" : "none",
                     transition: "opacity .45s ease, filter .25s ease",
                   }}
                   onMouseEnter={() => setHover(r.id)}
@@ -168,7 +168,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
               );
             })}
 
-            <g fill="#8FD3F0" opacity={0.9} style={{ pointerEvents: "none" }}>
+            <g fill="#9FD0EA" opacity={0.9} style={{ pointerEvents: "none" }}>
               {REGION_LAKES.filter((d) => !region || inBox(d, region.bbox)).map((d, i) => <path key={i} d={d} />)}
             </g>
 
@@ -181,7 +181,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                 fontSize={15}
                 fontWeight={700}
                 fill="#FFFFFF"
-                stroke="rgba(7,26,24,.65)"
+                stroke="rgba(58,6,11,.65)"
                 strokeWidth={3}
                 style={{ pointerEvents: "none", paintOrder: "stroke" }}
               >
@@ -202,7 +202,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                       fontSize={11 / k}
                       fontWeight={700}
                       fill="#FFFFFF"
-                      stroke="rgba(7,26,24,.8)"
+                      stroke="rgba(58,6,11,.8)"
                       strokeWidth={3 / k}
                       style={{ paintOrder: "stroke" }}
                     >
@@ -216,7 +216,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
             {region && frame === target && inRegion.stays.map((p) => (
               <g key={p.slug} transform={`translate(${mapX(p.lng)} ${mapY(p.lat)})`} style={{ pointerEvents: "none" }}>
                 <g transform={`scale(${1 / k})`}>
-                  <path d="M0 6 C-9 -6 -13 -12 -13 -17 A13 13 0 0 1 13 -17 C13 -12 9 -6 0 6 Z" fill="#D97724" stroke="#FFFFFF" strokeWidth="1.6" />
+                  <path d="M0 6 C-9 -6 -13 -12 -13 -17 A13 13 0 0 1 13 -17 C13 -12 9 -6 0 6 Z" fill="#C8102E" stroke="#FFFFFF" strokeWidth="1.6" />
                   <circle cx="0" cy="-17" r="4.5" fill="#FFFFFF" />
                 </g>
               </g>
@@ -227,7 +227,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
             <button
               type="button"
               onClick={() => open_(null)}
-              className="absolute left-3 top-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[rgba(7,26,24,.75)] px-4 text-[13px] font-semibold text-white backdrop-blur sm:left-4 sm:top-4"
+              className="absolute left-3 top-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-white/20 bg-[rgba(58,6,11,.75)] px-4 text-[13px] font-semibold text-white backdrop-blur sm:left-4 sm:top-4"
             >
               <Icon name="back" size={15} strokeWidth={1.9} />
               {t.common.wholeCountry}
@@ -235,28 +235,28 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
           )}
 
           {!open && (
-            <p className="pointer-events-none absolute bottom-3 left-4 m-0 rounded-full border border-white/10 bg-[rgba(7,26,24,.75)] px-3 py-1.5 text-[12px] text-white/75">
+            <p className="pointer-events-none absolute bottom-3 left-4 m-0 rounded-full border border-white/10 bg-[rgba(58,6,11,.75)] px-3 py-1.5 text-[12px] text-white/75">
               {t.common.regionTap}
             </p>
           )}
         </div>
 
         {/* панель области, как «инспектор» NOMAD */}
-        <div className="flex min-w-0 flex-col justify-between rounded-[24px] border border-white/[.14] bg-[linear-gradient(145deg,#0b2522,#0f3530)] p-6 text-white shadow-[0_24px_60px_rgba(8,33,30,.24)] sm:p-[26px]">
+        <div className="flex min-w-0 flex-col justify-between rounded-[24px] border border-white/[.14] bg-[linear-gradient(145deg,#5E0A12,#7A0D18)] p-6 text-white shadow-[0_24px_60px_rgba(46,5,10,.24)] sm:p-[26px]">
           {region ? (
             <div>
               <span className="eyebrow eyebrow-light flex items-center gap-2">
                 <span className="h-3 w-3 rounded-full" style={{ background: region.color }} />
                 {t.common.region}
               </span>
-              <h3 className="display m-0 mt-2 text-[34px] leading-[1.1] text-white">{pick(region.name, lang)}</h3>
+              <h3 className="display m-0 mt-2 text-[29px] leading-[1.1] text-white">{pick(region.name, lang)}</h3>
               <p className="m-0 mt-2.5 text-[14.5px] leading-relaxed text-white/80">{pick(region.lead, lang)}</p>
               <div className="mt-4 grid grid-cols-2 gap-2.5">
-                <div className="rounded-[10px] border border-white/10 bg-[rgba(7,26,24,.62)] p-3">
+                <div className="rounded-[10px] border border-white/10 bg-[rgba(58,6,11,.62)] p-3">
                   <small className="block text-[12px] text-white/65">{t.nav.stays}</small>
                   <strong className="text-[19px]">{inRegion.stays.length}</strong>
                 </div>
-                <div className="rounded-[10px] border border-white/10 bg-[rgba(7,26,24,.62)] p-3">
+                <div className="rounded-[10px] border border-white/10 bg-[rgba(58,6,11,.62)] p-3">
                   <small className="block text-[12px] text-white/65">{t.common.mapPage}</small>
                   <strong className="text-[19px] text-gold">{inRegion.poi.length}</strong>
                 </div>
@@ -279,7 +279,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
           ) : (
             <div>
               <span className="eyebrow eyebrow-light">{t.common.regions}</span>
-              <h3 className="display m-0 mt-2 text-[34px] leading-[1.1] text-white">{t.common.regionTap}</h3>
+              <h3 className="display m-0 mt-2 text-[29px] leading-[1.1] text-white">{t.common.regionTap}</h3>
               <ul className="m-0 mt-4 grid list-none gap-1.5 p-0">
                 {REGION_SHAPES.map((r) => (
                   <li key={r.id} className="flex items-center gap-2.5 text-[13.5px] text-white/80">
@@ -337,7 +337,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
                 <span className="h-3.5 w-3.5 rounded-full" style={{ background: region.color }} />
                 {t.common.region}
               </span>
-              <h3 className="display m-0 mt-3 text-[clamp(26px,4vw,40px)]">{pick(region.name, lang)}</h3>
+              <h3 className="display m-0 mt-3 text-[clamp(22px,3.4vw,34px)]">{pick(region.name, lang)}</h3>
               <p className="m-0 mt-3 text-[16px] leading-relaxed text-fg-muted">{pick(region.lead, lang)}</p>
             </div>
             <p className="m-0 text-[13px] text-fg-subtle">
@@ -346,7 +346,7 @@ export function RegionMap({ places, full = true }: { places: Place[]; full?: boo
           </div>
 
           {inRegion.stays.length > 0 && (
-            <Group title={t.nav.stays} color="#D97724">
+            <Group title={t.nav.stays} color="#C8102E">
               {inRegion.stays.map((p) => (
                 <Card
                   key={p.slug}

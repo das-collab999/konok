@@ -25,15 +25,15 @@ export function StoryView({ story }: { story: Story }) {
 
       <header className="mt-6 grid items-center gap-10 border-b border-rule pb-10 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <span className="eyebrow">{story.kind === "dish" ? t.common.aboutDish : t.common.aboutPlace}</span>
-          <h1 className="display m-0 mt-4 max-w-[16ch] text-[clamp(30px,5vw,52px)]">{pick(story.title, lang)}</h1>
+          <span className="eyebrow">{story.kind === "dish" ? t.common.aboutDish : story.kind === "custom" ? t.common.aboutCustom : t.common.aboutPlace}</span>
+          <h1 className="display m-0 mt-4 max-w-[16ch] text-[clamp(25px,4.2vw,44px)]">{pick(story.title, lang)}</h1>
           <p className="m-0 mt-6 max-w-[54ch] text-[17px] leading-relaxed text-fg-muted">{pick(story.lead, lang)}</p>
 
           <ul className="m-0 mt-8 flex list-none flex-wrap gap-x-10 gap-y-4 p-0">
             {story.facts.map((f) => (
               <li key={f.k.ru}>
                 <span className="block text-[12px] uppercase tracking-[0.14em] text-fg-subtle">{pick(f.k, lang)}</span>
-                <span className="serif mt-1 block text-[20px]">{pick(f.v, lang)}</span>
+                <span className="serif mt-1 block text-[17px]">{pick(f.v, lang)}</span>
               </li>
             ))}
           </ul>
@@ -54,7 +54,7 @@ export function StoryView({ story }: { story: Story }) {
                 <span className="eyebrow flex items-center gap-2.5">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h2 className="serif m-0 mt-3 text-[26px]">{pick(b.h, lang)}</h2>
+                <h2 className="serif m-0 mt-3 text-[22px]">{pick(b.h, lang)}</h2>
                 <p className="m-0 mt-4 text-[17px] leading-relaxed text-fg-muted">{pick(b.p, lang)}</p>
               </section>
             </Reveal>
@@ -63,6 +63,8 @@ export function StoryView({ story }: { story: Story }) {
           <div className="mt-6 flex flex-wrap gap-3 border-t border-rule pt-8">
             {story.kind === "dish" ? (
               <Link href="/guide/#food" className="pill pill-ghost">{t.guide.sections.food}</Link>
+            ) : story.kind === "custom" ? (
+              <Link href="/history/" className="pill pill-ghost">{t.common.history}</Link>
             ) : (
               <Link href="/stays/" className="pill pill-ghost">{t.nav.stays}</Link>
             )}
@@ -79,7 +81,7 @@ export function StoryView({ story }: { story: Story }) {
                 <Link href={`/stories/${s.slug}/`} className="flex items-center gap-4 py-4 text-fg no-underline">
                   <PhotoSlot name={STORY_PHOTO[s.slug]} alt={pick(s.title, lang)} sizes="84px" className="h-[56px] w-[84px] flex-none" />
                   <span className="min-w-0">
-                    <span className="serif block text-[18px]">{pick(s.title, lang)}</span>
+                    <span className="serif block text-[16px]">{pick(s.title, lang)}</span>
                     <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold text-accent">
                       {t.common.readMore} <Icon name="arrow" size={13} strokeWidth={1.8} />
                     </span>

@@ -9,40 +9,39 @@
    Имена токенов прежние, чтобы все страницы перекрасились сразу.
    --------------------------------------------------------------- */
 @theme {
-  /* Surfaces */
-  --color-cream: #faf8f4;      /* page — bg-cream */
-  --color-cream-2: #f1ede4;    /* quiet band — bg-sand */
-  --color-paper: #ffffff;      /* cards, inputs */
-  --color-ink: #0f3530;        /* dark band, buttons — pine */
-  --color-ink-2: #071a18;      /* pine-dark */
+  /* Поверхности: войлок и белая юрта */
+  --color-cream: #FBF7F0;
+  --color-cream-2: #F4EBDD;
+  --color-paper: #FFFFFF;
+  /* Главный цвет — красный флага Кыргызстана */
+  --color-ink: #B0141F;
+  --color-ink-2: #5E0A12;
 
-  /* Lines */
-  --color-rule: #e3ddd2;
-  --color-rule-strong: #d2cabb;
-  --color-rule-dark: #1f4a44;
+  --color-rule: #EADDCB;
+  --color-rule-strong: #D9C6AE;
+  --color-rule-dark: #7A2A2F;
 
-  /* Text */
-  --color-fg: #142220;
-  --color-fg-muted: #526360;
-  --color-fg-subtle: #7b8b88;
-  --color-on-dark: #ffffff;
-  --color-on-dark-muted: #b4c6c2;
+  --color-fg: #2A1114;
+  --color-fg-muted: #6B5654;
+  --color-fg-subtle: #8F7C78;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #F1CFC9;
 
-  /* Accent */
-  --color-accent: #d97724;        /* оранжевый акцент, кнопки брони */
-  --color-accent-hover: #be6215;
-  --color-accent-soft: #fbeee2;
-  --color-teal: #147d73;          /* подписи, ссылки, активные элементы */
-  --color-teal-soft: rgba(20, 125, 115, 0.1);
-  --color-mint: #5eead4;          /* подписи на тёмном */
-  --color-ochre: #be6215;
-  --color-gold: #f8c98a;
-  --color-indigo: #147d73;
+  /* Золото солнца-тундука */
+  --color-accent: #D4900A;
+  --color-accent-hover: #B57A06;
+  --color-accent-soft: #FCEFD2;
+  --color-teal: #B0141F;
+  --color-teal-soft: rgba(176, 20, 31, 0.08);
+  --color-mint: #F6C453;
+  --color-ochre: #B57A06;
+  --color-gold: #F6C453;
+  --color-indigo: #2B4664;
   --color-moss: #45614a;
-  --color-success: #147d73;
+  --color-success: #2F7D4A;
 
-  --font-sans: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-onest), sans-serif;
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -59,17 +58,17 @@ body {
 /* Заголовки: Cormorant Garamond, жирный, без капса */
 .display {
   font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.005em;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: inherit;
 }
 
 .serif {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
 }
 
 /* Подпись над заголовком: бирюзовая, капсом */
@@ -93,9 +92,9 @@ body {
   --r-card: 16px;
   --r-btn: 10px;
   --r-chip: 999px;
-  --sh-soft: 0 4px 16px rgba(15, 53, 48, 0.06);
-  --sh-lift: 0 14px 36px rgba(15, 53, 48, 0.1);
-  --sh-deep: 0 24px 60px rgba(8, 33, 30, 0.24);
+  --sh-soft: 0 4px 16px rgba(94,10,18, 0.06);
+  --sh-lift: 0 14px 36px rgba(94,10,18, 0.1);
+  --sh-deep: 0 24px 60px rgba(46,5,10, 0.24);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sheen: linear-gradient(transparent, transparent);
 }
@@ -122,7 +121,7 @@ body {
   border-radius: var(--r-tile);
   border: 1px solid var(--color-rule);
   background:
-    radial-gradient(125% 100% at 100% 100%, var(--tile-tint, rgba(20,125,115,.08)), transparent 62%),
+    radial-gradient(125% 100% at 100% 100%, var(--tile-tint, rgba(176,20,31,.08)), transparent 62%),
     var(--sheen), var(--color-paper);
   box-shadow: var(--sh-soft);
   transition: box-shadow .35s ease, transform .35s ease, border-color .35s ease;
@@ -206,15 +205,15 @@ body {
 .pill:active { transform: none; }
 .pill-solid { background: var(--color-ink); color: #fff; border-color: var(--color-ink); }
 .pill-solid:hover { background: var(--color-teal); border-color: var(--color-teal); }
-.pill-accent { background: var(--color-accent); color: #fff; border-color: var(--color-accent); box-shadow: 0 8px 20px rgba(217, 119, 36, 0.28); }
-.pill-accent:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.pill-accent { background: #F2B01E; color: #2A0A0C; border-color: #F2B01E; box-shadow: 0 8px 20px rgba(212, 144, 10, 0.3); }
+.pill-accent:hover { background: #E3A010; border-color: #E3A010; }
 .pill-ghost { background: transparent; color: var(--color-fg); border-color: var(--color-rule); }
 .pill-ghost:hover { border-color: var(--color-ink); background: var(--color-cream-2); }
 .pill-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.28); }
 .pill-light:hover { background: rgba(255,255,255,.12); border-color: #fff; }
 
 /* Тёмный блок NOMAD: хвойный градиент */
-.pine-band { background: radial-gradient(circle at 30% 20%, #103b35 0%, #071a18 65%, #04100f 100%); color: #fff; }
+.pine-band { background: radial-gradient(circle at 30% 20%, #B0141F 0%, #7A0D18 55%, #3A060B 100%); color: #fff; }
 .pine-card { background: linear-gradient(135deg, var(--color-ink-2), var(--color-ink)); color: #fff; border-radius: var(--r-tile); box-shadow: var(--sh-deep); }
 
 /* Короткая линия перед подписью, как в шапке NOMAD */
@@ -293,7 +292,7 @@ body {
   z-index: 200;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 30% 20%, #103b35 0%, #071a18 65%, #04100f 100%);
+  background: radial-gradient(circle at 30% 20%, #B0141F 0%, #7A0D18 55%, #3A060B 100%);
   transition: transform 0.9s cubic-bezier(.76,0,.24,1), opacity .9s ease;
 }
 .intro-out { transform: translateY(-100%); opacity: 0; }
@@ -418,7 +417,7 @@ body.is-pitch { overflow: hidden; }
 .pitch-cover { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: var(--color-ink); }
 .pitch-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; }
 .pitch-cover-text { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; padding: clamp(20px, 3.4vw, 46px); color: var(--color-cream); }
-.pitch-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,26,24,.82) 0%, rgba(7,26,24,.25) 45%, rgba(7,26,24,.1) 100%); }
+.pitch-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(58,6,11,.82) 0%, rgba(58,6,11,.25) 45%, rgba(58,6,11,.1) 100%); }
 .pitch-cover-text { z-index: 1; }
 .pitch-cover-text .pitch-h1, .pitch-cover-text .pitch-lead { color: var(--color-cream); }
 .pitch-kg { margin: 16px 0 0; font-family: var(--font-display); font-size: clamp(17px, 2.2vw, 24px); color: var(--color-gold); }

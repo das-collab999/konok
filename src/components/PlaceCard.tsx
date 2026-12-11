@@ -5,6 +5,7 @@ import { toSom, type Place } from "@/data/places";
 import { useFavourites } from "@/lib/favourites";
 import { pick, useLang, type L } from "@/lib/i18n";
 import { Cover, Icon, type IconName } from "./ui";
+import { ratingFor } from "@/data/reviews";
 
 export function placeChips(p: Place): { key: string; label: L; icon: IconName }[] {
   const chips: { key: string; label: L; icon: IconName }[] = [];
@@ -38,7 +39,13 @@ export function PlaceCard({ place, query = "" }: { place: Place; query?: string 
             {t.common.verified}
           </span>
         </span>
-        <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(7,26,24,.74)] px-[11px] py-[5px] text-[12px] font-semibold text-white backdrop-blur-[8px]">
+        {ratingFor(place.slug) && (
+          <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/[.94] px-[10px] py-[5px] text-[12px] font-bold text-ink-2">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#E3A010" /></svg>
+            {ratingFor(place.slug)}
+          </span>
+        )}
+        <span className="absolute bottom-3 left-3 rounded-full bg-[rgba(58,6,11,.74)] px-[11px] py-[5px] text-[12px] font-semibold text-white backdrop-blur-[8px]">
           {place.altitudeM} {t.common.altitude}
         </span>
       </Link>
@@ -49,10 +56,10 @@ export function PlaceCard({ place, query = "" }: { place: Place; query?: string 
         aria-pressed={fav.has(place.slug)}
         aria-label={t.common.favourite}
         title={t.common.favourite}
-        className="absolute right-3 top-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/[.94] shadow-[0_4px_16px_rgba(15,53,48,.12)] transition-transform hover:scale-105"
+        className="absolute right-3 top-3 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-white/[.94] shadow-[0_4px_16px_rgba(94,10,18,.12)] transition-transform hover:scale-105"
       >
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"
-          fill={fav.has(place.slug) ? "#D97724" : "none"} stroke="#D97724" strokeWidth="1.9">
+          fill={fav.has(place.slug) ? "#C8102E" : "none"} stroke="#C8102E" strokeWidth="1.9">
           <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
         </svg>
       </button>
@@ -60,7 +67,7 @@ export function PlaceCard({ place, query = "" }: { place: Place; query?: string 
       <div className="flex flex-1 flex-col p-5">
         <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-teal">{pick(place.place, lang)}</span>
 
-        <h3 className="display m-0 mt-1 text-[25px] leading-[1.15]">
+        <h3 className="display m-0 mt-1 text-[21px] leading-[1.15]">
           <Link href={href} className="text-fg no-underline transition-colors hover:text-teal">
             {pick(place.title, lang)}
           </Link>

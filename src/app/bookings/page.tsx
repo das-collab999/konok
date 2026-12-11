@@ -40,7 +40,7 @@ export default function BookingsPage() {
       {list !== null && list.length === 0 && (
         <div className="mt-12 rounded-2xl border border-dashed border-rule bg-paper px-8 py-8 sm:py-12 sm:py-20 text-center">
           <Motif name="gul" size={72} className="mx-auto text-teal/40" />
-          <p className="serif m-0 mt-5 text-[24px]">{t.bookings.emptyTitle}</p>
+          <p className="serif m-0 mt-5 text-[20px]">{t.bookings.emptyTitle}</p>
           <p className="m-0 mt-3 text-[15px] text-fg-muted">{t.bookings.emptySub}</p>
           <Link href="/stays/" className="pill pill-solid mt-8">{t.bookings.emptyBtn}</Link>
         </div>
@@ -60,7 +60,7 @@ export default function BookingsPage() {
                     <span className="text-[13px] tracking-[0.12em] text-fg-subtle">{b.code}</span>
                   </div>
 
-                  <h2 className="serif m-0 mt-3 text-[24px]">
+                  <h2 className="serif m-0 mt-3 text-[20px]">
                     <Link href={`/place/${b.slug}/`} className="text-fg no-underline decoration-rule-strong underline-offset-4 hover:underline">{b.title}</Link>
                   </h2>
 
@@ -71,7 +71,7 @@ export default function BookingsPage() {
                 </div>
 
                 <div className="flex items-end gap-6">
-                  <span className="serif text-[30px]">${b.total}</span>
+                  <span className="serif text-[25px]">${b.total}</span>
                   <button
                     type="button"
                     onClick={() => forget(b.code)}
@@ -89,7 +89,7 @@ export default function BookingsPage() {
       {/* Избранное */}
       <section className="mt-20 border-t border-rule pt-10">
         <span className="eyebrow">{t.common.favourites}</span>
-        <h2 className="display m-0 mt-4 text-[clamp(24px,3.2vw,34px)]">{t.common.favourites}</h2>
+        <h2 className="display m-0 mt-4 text-[clamp(20px,2.7vw,29px)]">{t.common.favourites}</h2>
         {saved.length === 0 ? (
           <p className="m-0 mt-5 max-w-[52ch] text-[15px] text-fg-muted">{t.common.noFavourites}</p>
         ) : (

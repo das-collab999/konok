@@ -55,7 +55,7 @@ export function GuideClient() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[30rem]">
               <span className="eyebrow">{t.guide.sections.food}</span>
-              <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.guide.foodTitle}</h2>
+              <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.foodTitle}</h2>
             </div>
             <p className="m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.foodSub}</p>
           </div>
@@ -72,7 +72,7 @@ export function GuideClient() {
                       <PhotoSlot name={MEAL_PHOTO[m.title.ru]} alt={pick(m.title, lang)} sizes="(max-width: 640px) 76vw, 380px" className="aspect-[3/2]" />
                       <div className="p-5">
                         <div className="flex flex-wrap items-baseline justify-between gap-3">
-                          <h4 className="serif m-0 text-[22px]">{pick(m.title, lang)}</h4>
+                          <h4 className="serif m-0 text-[18px]">{pick(m.title, lang)}</h4>
                           {m.vegetarian && (
                             <span className="rounded-full border border-moss px-2.5 py-0.5 text-[12px] text-moss">
                               {m.note ? pick(m.note, lang) : t.guide.noMeat}
@@ -105,7 +105,7 @@ export function GuideClient() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-[30rem]">
                 <span className="eyebrow">{t.guide.sections.road}</span>
-                <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.guide.roadTitle}</h2>
+                <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.roadTitle}</h2>
               </div>
               <p className="m-0 max-w-[44ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.roadSub}</p>
             </div>
@@ -115,12 +115,12 @@ export function GuideClient() {
                 <RevealItem key={tr.title.ru} delay={i * 70} className="surface mb-3 grid grid-cols-1 gap-x-6 gap-y-3 p-5 sm:grid-cols-[56px_1fr_auto]">
                   <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name={tr.title.ru === "Верхом" ? "horse" : tr.title.ru === "Маршрутка" ? "jeep" : "car"} size={24} strokeWidth={1.6} /></span>
                   <div>
-                    <h3 className="serif m-0 text-[22px]">{pick(tr.title, lang)}</h3>
+                    <h3 className="serif m-0 text-[18px]">{pick(tr.title, lang)}</h3>
                     <p className="m-0 mt-2 max-w-[60ch] text-[15px] leading-relaxed text-fg-muted">{pick(tr.text, lang)}</p>
                     <p className="m-0 mt-2 text-[13px] text-fg-subtle">{t.guide.suits}: {pick(tr.best, lang)}</p>
                   </div>
                   <div className="text-left sm:text-right">
-                    <div className="serif text-[18px]">{pick(tr.price, lang)}</div>
+                    <div className="serif text-[16px]">{pick(tr.price, lang)}</div>
                     <div className="mt-1 text-[13px] text-fg-subtle">{pick(tr.time, lang)}</div>
                   </div>
                 </RevealItem>
@@ -135,14 +135,14 @@ export function GuideClient() {
         <section id="conditions" className="mx-auto max-w-[1220px] scroll-mt-24 px-5 py-10 sm:py-16 sm:px-10">
           <div className="max-w-[32rem]">
             <span className="eyebrow">{t.guide.sections.conditions}</span>
-            <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.guide.conditionsTitle}</h2>
+            <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.conditionsTitle}</h2>
           </div>
           <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
             {CONDITIONS.map((c) => (
               <li key={c.title.ru} className="surface flex flex-col gap-3 p-5 min-[420px]:flex-row min-[420px]:gap-4">
                 <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-teal-soft text-ink"><Icon name="mount" size={22} strokeWidth={1.6} /></span>
                 <div className="min-w-0">
-                  <h3 className="serif m-0 text-[20px]">{pick(c.title, lang)}</h3>
+                  <h3 className="serif m-0 text-[17px]">{pick(c.title, lang)}</h3>
                   <p className="m-0 mt-2 max-w-[56ch] text-[15px] leading-relaxed text-fg-muted">{pick(c.text, lang)}</p>
                 </div>
               </li>
@@ -157,7 +157,7 @@ export function GuideClient() {
           <div className="mx-auto flex max-w-[1220px] flex-wrap gap-12 px-5 py-10 sm:py-16 sm:px-10">
             <div className="flex-1 basis-[300px]">
               <span className="eyebrow">{t.guide.sections.packing}</span>
-              <h2 className="display m-0 mt-4 max-w-[12ch] text-[clamp(25px,3.6vw,38px)]">{t.guide.packingTitle}</h2>
+              <h2 className="display m-0 mt-4 max-w-[12ch] text-[clamp(21px,3.0vw,32px)]">{t.guide.packingTitle}</h2>
               <p className="m-0 mt-5 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.packingSub}</p>
             </div>
             <ul className="m-0 flex flex-1 basis-[380px] list-none flex-col p-0">
@@ -178,14 +178,14 @@ export function GuideClient() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-[30rem]">
               <span className="eyebrow">{t.guide.sections.manners}</span>
-              <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.guide.mannersTitle}</h2>
+              <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.mannersTitle}</h2>
             </div>
             <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.mannersSub}</p>
           </div>
           <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
             {ETIQUETTE.map((e) => (
               <li key={e.title.ru} className="surface p-5">
-                <h3 className="serif m-0 text-[20px]">{pick(e.title, lang)}</h3>
+                <h3 className="serif m-0 text-[17px]">{pick(e.title, lang)}</h3>
                 <p className="m-0 mt-2 text-[15px] leading-relaxed text-fg-muted">{pick(e.text, lang)}</p>
               </li>
             ))}
@@ -200,14 +200,14 @@ export function GuideClient() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-[30rem]">
                 <span className="eyebrow">{t.guide.sections.words}</span>
-                <h2 className="display m-0 mt-4 text-[clamp(26px,3.8vw,40px)]">{t.guide.wordsTitle}</h2>
+                <h2 className="display m-0 mt-4 text-[clamp(22px,3.2vw,34px)]">{t.guide.wordsTitle}</h2>
               </div>
               <p className="m-0 max-w-[42ch] text-[15px] leading-relaxed text-fg-muted">{t.guide.wordsSub}</p>
             </div>
             <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-x-10 gap-y-0 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {PHRASES.map((p) => (
                 <li key={p.ky} className="flex items-baseline justify-between gap-4 border-t border-rule py-4">
-                  <span className="serif text-[20px]">{p.ky}</span>
+                  <span className="serif text-[17px]">{p.ky}</span>
                   <span className="text-right text-[14px] text-fg-muted">{pick(p.ru, lang)}</span>
                 </li>
               ))}
@@ -222,12 +222,12 @@ export function GuideClient() {
           <div className="mx-auto flex max-w-[1220px] flex-wrap gap-14 px-5 py-10 sm:py-16 sm:px-10">
             <div className="flex-1 basis-[320px]">
               <span className="eyebrow text-gold">{t.guide.sections.help}</span>
-              <h2 className="display m-0 mt-4 max-w-[14ch] text-[clamp(25px,3.6vw,38px)] text-cream">{t.guide.helpTitle}</h2>
+              <h2 className="display m-0 mt-4 max-w-[14ch] text-[clamp(21px,3.0vw,32px)] text-cream">{t.guide.helpTitle}</h2>
               <p className="m-0 mt-6 max-w-[48ch] text-[15px] leading-relaxed text-on-dark-muted">{t.guide.helpText}</p>
               <p className="m-0 mt-5 max-w-[48ch] text-[15px] leading-relaxed text-on-dark-muted">{t.guide.helpText2}</p>
               <Link href="/bookings/" className="pill pill-light mt-8">{t.nav.bookings}</Link>
               <DrawIn duration={2000} className="mt-10 hidden sm:block">
-                <Medallion id="help-med" size={180} color="#F8C98A" className="opacity-70" />
+                <Medallion id="help-med" size={180} color="#F6C453" className="opacity-70" />
               </DrawIn>
             </div>
 
@@ -238,7 +238,7 @@ export function GuideClient() {
                     <div className="text-[15px] text-cream">{pick(c.title, lang)}</div>
                     {c.note && <div className="mt-1 text-[13px] text-on-dark-muted">{pick(c.note, lang)}</div>}
                   </div>
-                  <a href={`tel:${c.phone}`} className="serif inline-flex h-11 items-center text-[26px] text-gold no-underline">{c.phone}</a>
+                  <a href={`tel:${c.phone}`} className="serif inline-flex h-11 items-center text-[22px] text-gold no-underline">{c.phone}</a>
                 </RevealItem>
               ))}
             </ul>

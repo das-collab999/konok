@@ -59,7 +59,7 @@ export default function HostsPage() {
               <span className="eyebrow self-center">Бүгүн</span>
 
               <div className="max-w-[320px] self-start rounded-[4px_16px_16px_16px] bg-paper p-4">
-                <p className="serif m-0 text-[17px]">Жаңы брондоо</p>
+                <p className="serif m-0 text-[16px]">Жаңы брондоо</p>
                 <dl className="m-0 mt-3 flex flex-col">
                   {[["Конок", "Anna, Германия"], ["Күнү", "12–14-июль (2 түн)"], ["Адам саны", "2"], ["Кошумча", "ат сейили, трансфер"], ["Сизге түшөт", "8 900 сом"]].map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-3 border-b border-rule py-1.5 text-[13px] last:border-b-0">
@@ -117,7 +117,7 @@ export default function HostsPage() {
        <div className="pine-card mx-auto grid w-full max-w-[1220px] gap-9 p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr]">
         <div>
         <span className="eyebrow eyebrow-light">{t.hosts.joinEyebrow}</span>
-        <h2 className="display m-0 mt-2.5 max-w-[16ch] text-[clamp(32px,3.3vw,45px)] leading-[1.08] text-white">{t.hosts.joinTitle}</h2>
+        <h2 className="display m-0 mt-2.5 max-w-[16ch] text-[clamp(27px,2.8vw,38px)] leading-[1.08] text-white">{t.hosts.joinTitle}</h2>
         <p className="m-0 mt-4 max-w-[54ch] text-[15.5px] leading-relaxed text-white/[.84]">{t.hosts.joinText}</p>
         </div>
         <div className="rounded-2xl bg-paper p-6 text-fg sm:p-7">

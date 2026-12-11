@@ -53,17 +53,17 @@ export function PayForm({ place }: { place: Place }) {
         <Icon name="back" size={15} strokeWidth={1.6} /> {t.pay.back}
       </Link>
 
-      <h1 className="display m-0 mt-4 text-[clamp(27px,4.2vw,44px)]">{t.pay.title}</h1>
+      <h1 className="display m-0 mt-4 text-[clamp(23px,3.5vw,37px)]">{t.pay.title}</h1>
 
       <div className="mt-8 flex flex-wrap items-end justify-between gap-4 border-y border-rule py-6">
         <div className="min-w-0">
-          <p className="serif m-0 text-[20px]">{pick(place.title, lang)}</p>
+          <p className="serif m-0 text-[17px]">{pick(place.title, lang)}</p>
           <p className="m-0 mt-2 text-[13px] text-fg-subtle">
             {pick(place.place, lang)} · {nights} {t.common.nights} · {guests} {t.common.guests}
             {date ? ` · ${t.place.arrival}: ${formatDate(date, lang)}` : ""}
           </p>
         </div>
-        <span className="serif text-[32px]">${total}</span>
+        <span className="serif text-[27px]">${total}</span>
       </div>
 
       <form onSubmit={submit} noValidate className="mt-10 flex flex-col gap-10">
@@ -87,7 +87,7 @@ export function PayForm({ place }: { place: Place }) {
           <div className="flex flex-col">
             {t.pay.methods.map((m, i) => (
               <label key={m.t} className={`flex cursor-pointer items-center gap-4 border-b py-4 transition-colors ${method === i ? "border-ink" : "border-rule"}`}>
-                <input type="radio" name="pay" checked={method === i} onChange={() => setMethod(i)} className="h-5 w-5 accent-[#D97724]" />
+                <input type="radio" name="pay" checked={method === i} onChange={() => setMethod(i)} className="h-5 w-5 accent-[#C8102E]" />
                 <span className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
                   <span className="text-[16px]">{m.t}</span>
                   <span className="text-[13px] text-fg-subtle">{m.d}</span>
