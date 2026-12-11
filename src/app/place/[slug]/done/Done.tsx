@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { loginDemo } from "@/lib/auth";
 import { bookingCode, type Place } from "@/data/places";
 import { formatDate, useBooking } from "@/lib/useBooking";
 import { pick, useLang } from "@/lib/i18n";
@@ -15,6 +16,9 @@ export function Done({ place }: { place: Place }) {
   const name = sp.get("name") ?? "";
   const code = sp.get("c") ?? bookingCode(place, nights, guests);
   const [copied, setCopied] = useState(false);
+  const router = useRouter();
+  const en = lang === "en" || lang === "zh";
+  const asHost = async () => { await loginDemo("host"); router.push(`/account/?place=${place.slug}`); };
 
   const copy = async () => {
     try {
@@ -48,6 +52,11 @@ export function Done({ place }: { place: Place }) {
         {pick(place.host, lang)} {t.done.text}
       </p>
 
+      <p className="m-0 mt-5 inline-flex items-center gap-2 rounded-full bg-[#FFF4D6] px-4 py-2 text-[14.5px] font-semibold text-[#7A4A00]">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#F2B01E]" />
+        {en ? "Status: new — waiting for the host to accept" : "Статус: новая — ждём, когда хозяин нажмёт «Кабыл алам»"}
+      </p>
+
       <div className="mt-10 bg-paper p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-5">
           <span className="eyebrow">{t.done.code}</span>
@@ -79,7 +88,7 @@ export function Done({ place }: { place: Place }) {
 
       <div className="mt-10 flex flex-wrap gap-3">
         <Link href="/bookings/" className="pill pill-solid">{t.done.myBookings}</Link>
-        <Link href="/hosts/" className="pill pill-ghost">{t.done.hostView}</Link>
+        <button type="button" onClick={asHost} className="pill pill-accent cursor-pointer">{en ? "Demo: open as the host" : "Демо: открыть как хозяин"}</button>
         <Link href="/" className="pill pill-ghost">{t.done.home}</Link>
       </div>
     </div>

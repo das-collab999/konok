@@ -22,11 +22,17 @@ export function PayForm({ place }: { place: Place }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
+  const [agree, setAgree] = useState(false);
+  const en = lang === "en" || lang === "zh";
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (name.trim().length < 2 || phone.replace(/\D/g, "").length < 7) {
       setError(t.pay.error);
+      return;
+    }
+    if (!agree) {
+      setError(en ? "Please accept the booking rules and the personal data terms." : "Отметьте согласие с правилами брони и обработкой персональных данных.");
       return;
     }
     setError("");
@@ -99,6 +105,16 @@ export function PayForm({ place }: { place: Place }) {
             ))}
           </div>
         </fieldset>
+
+        <label className="flex cursor-pointer items-start gap-3 text-[14.5px] leading-relaxed text-fg-muted">
+          <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-1 h-5 w-5 flex-none accent-[#C8102E]" />
+          <span>
+            {en ? "I accept the " : "Я согласен(на) с "}
+            <Link href="/rules/" target="_blank" className="font-semibold text-teal">{en ? "booking and cancellation rules" : "правилами бронирования и отмены"}</Link>
+            {en ? " and the " : " и "}
+            <Link href="/privacy/" target="_blank" className="font-semibold text-teal">{en ? "processing of my personal data" : "обработкой персональных данных"}</Link>
+          </span>
+        </label>
 
         {error && <p role="alert" className="m-0 border-l-2 border-accent bg-accent-soft px-4 py-3 text-[14px] text-accent">{error}</p>}
 

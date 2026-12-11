@@ -257,6 +257,8 @@ export function Footer() {
               <Link href="/trip/" className={link}>{t.nav.trip}</Link>
               <Link href="/history/" className={link}>{t.common.history}</Link>
               <Link href="/about/" className={link}>{lang === "zh" ? "关于我们" : lang === "en" ? "About us" : "О нас"}</Link>
+              <Link href="/rules/" className={link}>{lang === "ru" || lang === "ky" ? "Правила брони и отмены" : "Booking rules"}</Link>
+              <Link href="/privacy/" className={link}>{lang === "ru" || lang === "ky" ? "Персональные данные" : "Personal data"}</Link>
             </div>
             <div className="flex flex-col gap-2">
               <span className="text-[15px] font-semibold text-white">{t.common.forGuests}</span>
