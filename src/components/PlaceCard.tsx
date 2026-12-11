@@ -7,6 +7,7 @@ import { pick, useLang, type L } from "@/lib/i18n";
 import { Cover, Icon, type IconName } from "./ui";
 import { ratingFor } from "@/data/reviews";
 import { useLivePlace } from "@/lib/demoStore";
+import { AvailBadge } from "./Availability";
 
 export function placeChips(p: Place): { key: string; label: L; icon: IconName }[] {
   const chips: { key: string; label: L; icon: IconName }[] = [];
@@ -38,10 +39,7 @@ export function PlaceCard({ place: base, query = "" }: { place: Place; query?: s
       <Link href={href} className="relative block aspect-[16/10] overflow-hidden bg-cream-2 no-underline">
         <Cover place={place} className="zoom block h-full w-full object-cover" />
         <span className="pointer-events-none absolute left-3 right-14 top-3 flex justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[.94] px-[11px] py-[5px] text-[12px] font-semibold text-ink-2">
-            <Icon name="check" size={12} strokeWidth={2.6} className="text-teal" />
-            {t.common.verified}
-          </span>
+          <AvailBadge place={place} date={new URLSearchParams(query).get("d") || undefined} onPhoto />
         </span>
         {ratingFor(place.slug) && (
           <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/[.94] px-[10px] py-[5px] text-[12px] font-bold text-ink-2">

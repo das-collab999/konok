@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { SosSheet } from "@/components/Sos";
+import { ChatInbox } from "@/components/Chat";
 import { PLACES } from "@/data/places";
 import type { User } from "@/lib/auth";
 import { activeTrip, allBookings, setStatus, tickets, useStore } from "@/lib/demoStore";
@@ -67,6 +68,10 @@ export function GuestPanel({ me }: { me: User }) {
         ) : (
           <Empty>{tx("Броней пока нет. Выберите юрту — бронь появится здесь.", "No bookings yet. Pick a yurt and it will show up here.")}</Empty>
         )}
+      </Block>
+
+      <Block title={tx("Сообщения хозяевам", "Messages with hosts")}>
+        <ChatInbox me={me} side="guest" />
       </Block>
 
       <Block title={tx("Помощь куратора", "Curator support")}>

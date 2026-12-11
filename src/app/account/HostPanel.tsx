@@ -9,6 +9,8 @@ import { listUsers } from "@/lib/auth";
 import { COMMISSION, allBookings, edits, saveEdit, setStatus, useStore, usd } from "@/lib/demoStore";
 import { REVIEWS } from "@/data/reviews";
 import { Stars } from "@/components/Reviews";
+import { ChatInbox } from "@/components/Chat";
+import { AvailBadge } from "@/components/Availability";
 import { Block, BookingRow, Empty, Stat, btnDark, btnGhost, btnGold, useTx } from "./parts";
 
 export function HostPanel({ me }: { me: User }) {
@@ -58,6 +60,11 @@ export function HostPanel({ me }: { me: User }) {
         <Stat label={tx("Рейтинг", "Rating")} value={reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) : "—"} />
       </div>
 
+      <div className="surface flex flex-wrap items-center gap-3 px-5 py-4">
+        <strong className="text-[15px] text-ink-2">{tx("Сейчас у вас:", "Right now:")}</strong>
+        <AvailBadge place={place} />
+      </div>
+
       <Block title={tx("Брони", "Bookings")} right={<Link href={`/place/${slug}/`} className={btnGhost}>{tx("Моё место на сайте", "My place on the site")}</Link>}>
         {list.length ? (
           <ul className="m-0 grid list-none gap-3 p-0">
@@ -79,6 +86,10 @@ export function HostPanel({ me }: { me: User }) {
             ))}
           </ul>
         ) : <Empty>{tx("Броней пока нет.", "No bookings yet.")}</Empty>}
+      </Block>
+
+      <Block title={tx("Сообщения гостей", "Guest messages")}>
+        <ChatInbox me={me} side="host" slugs={mySlugs} />
       </Block>
 
       <div className="grid gap-6 lg:grid-cols-2">

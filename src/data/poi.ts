@@ -100,7 +100,7 @@ export const POI: Poi[] = [
   { id: "altyn-arashan", kind: "nature", lat: 42.380, lng: 78.630,
     name: { ru: "Алтын-Арашан", en: "Altyn-Arashan", zh: "阿尔金阿拉善" },
     note: { ru: "Горячие источники в ущелье над Караколом", en: "Hot springs in a gorge above Karakol", zh: "卡拉科尔上方峡谷中的温泉" } },
-  { id: "kel-suu", kind: "nature", lat: 40.383, lng: 76.520,
+  { id: "kel-suu", kind: "nature", lat: 40.383, lng: 76.520, story: "kel-suu",
     name: { ru: "Кёль-Суу", en: "Kel-Suu", zh: "科尔苏湖" },
     note: { ru: "Озеро у китайской границы, нужен пропуск", en: "A lake by the Chinese border; a permit is required", zh: "中吉边境附近的湖泊，需要通行证" } },
   { id: "lenin-peak", kind: "nature", lat: 39.420, lng: 72.880,

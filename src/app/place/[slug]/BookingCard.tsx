@@ -6,7 +6,8 @@ import { EXTRAS, calcTotal, toSom, type Place } from "@/data/places";
 import { formatDate } from "@/lib/useBooking";
 import { pick, useLang } from "@/lib/i18n";
 import { Icon } from "@/components/ui";
-import { hitsBlocked, useLivePlace } from "@/lib/demoStore";
+import { hitsBlocked, useAvailability, useLivePlace } from "@/lib/demoStore";
+import { AvailBadge, availText } from "@/components/Availability";
 
 function Stepper({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
   const btn =
@@ -59,10 +60,18 @@ export function BookingCard({ place: base }: { place: Place }) {
     return e ? pick(e.label, lang) : id;
   };
 
-  const busy = !place.open || hitsBlocked(place.blocked, date, nights);
+  const avail = useAvailability(base, date || undefined);
+  const noRoom = !!avail && (avail.state === "full" || avail.state === "offseason" || avail.state === "closed");
+  const tooMany = !!avail && !noRoom && guests > avail.left;
+  const busy = !place.open || hitsBlocked(place.blocked, date, nights) || noRoom || tooMany;
+  const en = lang === "en" || lang === "zh";
   const busyText = !place.open
-    ? (lang === "en" || lang === "zh" ? "The host isn't taking guests right now" : "Хозяин сейчас не принимает гостей")
-    : (lang === "en" || lang === "zh" ? "These dates are taken — choose others" : "Эти даты заняты — выберите другие");
+    ? (en ? "The host isn't taking guests right now" : "Хозяин сейчас не принимает гостей")
+    : noRoom && avail
+      ? availText(avail, lang, false)
+      : tooMany && avail
+        ? (en ? `Only ${avail.left} places left — reduce guests` : `Осталось ${avail.left} мест — уменьшите число гостей`)
+        : (en ? "These dates are taken — choose others" : "Эти даты заняты — выберите другие");
 
   const book = () => {
     if (busy) return;
@@ -76,6 +85,10 @@ export function BookingCard({ place: base }: { place: Place }) {
         <div className="flex items-baseline gap-2 border-b border-rule pb-5">
           <span className="display text-[34px] leading-none text-ink-2">${place.pricePerPersonUsd}</span>
           <span className="text-[13px] text-fg-subtle">{t.place.withMeals}</span>
+        </div>
+        <div className="flex flex-col gap-1.5 border-b border-cream-2 py-3.5">
+          <AvailBadge place={base} />
+          {date && <AvailBadge place={base} date={date} />}
         </div>
 
         <div className="flex flex-col">
