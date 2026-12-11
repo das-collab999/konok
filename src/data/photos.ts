@@ -18,6 +18,11 @@ export type PhotoMeta = {
 };
 
 export const PHOTOS: Record<string, PhotoMeta> = {
+  // Обычаи: фото прислала команда (декабрь 2026), улучшены Real-ESRGAN
+  "kn-custom-shyrdak-1": { w: 1600, h: 1600, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-custom-ak-kalpak-1": { w: 1600, h: 1419, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-custom-manas-1": { w: 1600, h: 1985, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-custom-tushoo-1": { w: 1600, h: 1065, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   // Еда: фото прислала команда (декабрь 2026), улучшены Real-ESRGAN
   "kn-food-manty-1": { w: 1600, h: 1051, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-food-kuurdak-1": { w: 1600, h: 1200, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
@@ -192,18 +197,18 @@ export const STORY_PHOTO: Record<string, string> = {
   // Быт и традиции: пока временные снимки, позже — свои фото (список в README).
   "boz-uy": "kn-boz-uy-1",
   "konok-dastorkon": "kn-dastorkon-1",
-  manas: "museum-w",
+  manas: "kn-custom-manas-1",
   "kok-boru": "jetyoguz-horses-w",
-  shyrdak: "shyrdak-w",
-  "ak-kalpak": "felt-rugs-w",
-  "tushoo-kesuu": "tashrabat-family-w",
+  shyrdak: "kn-custom-shyrdak-1",
+  "ak-kalpak": "kn-custom-ak-kalpak-1",
+  "tushoo-kesuu": "kn-custom-tushoo-1",
   nooruz: "kn-food-tea-1",
 };
 
 /** Снимок для обычая со страницы истории. */
 export const CUSTOM_PHOTO: Record<string, string> = {
   yurt: "kn-boz-uy-1",
-  felt: "felt-rugs-w",
+  felt: "kn-custom-shyrdak-1",
   table: "kn-dastorkon-1",
   kokboru: "jailoo-w",
 };
@@ -220,7 +225,7 @@ export const ERA_PHOTO: Record<string, string> = {
 };
 
 /** Снимок для впечатления (порядок как в t.home.experiences). */
-export const EXPERIENCE_PHOTO: string[] = ["shyrdak-w", "kn-food-beshbarmak-1", "jetyoguz-horses-w", "sunset-w"];
+export const EXPERIENCE_PHOTO: string[] = ["kn-custom-shyrdak-1", "kn-food-beshbarmak-1", "jetyoguz-horses-w", "sunset-w"];
 
 /** Галереи: все снимки места или рассказа (ключ места — slug, рассказа — "story:slug"). */
 export const GALLERY: Record<string, string[]> = {
