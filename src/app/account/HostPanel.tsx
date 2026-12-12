@@ -14,6 +14,7 @@ import { REVIEWS } from "@/data/reviews";
 import { Stars } from "@/components/Reviews";
 import { ChatInbox } from "@/components/Chat";
 import { AvailBadge } from "@/components/Availability";
+import { SosStatus } from "@/components/SosStatus";
 import { Block, BookingRow, Empty, Stat, btnDark, btnGhost, btnGold, useTx } from "./parts";
 
 export function HostPanel({ me }: { me: User }) {
@@ -83,6 +84,7 @@ export function HostPanel({ me }: { me: User }) {
               )}
             </p>
             {a.messages[0]?.text && <p className="m-0 mt-1.5 text-[14px] text-[#8A1A14]/80">«{a.messages[0].text}»</p>}
+            <div className="mt-3"><SosStatus ticket={a} canAck by={`${me.name} (${tx("хозяин", "host")})`} /></div>
             <div className="mt-3 flex flex-wrap gap-2">
               {a.sos?.phone && <a href={`tel:${a.sos.phone.replace(/\s/g, "")}`} className="rounded-full bg-[#D7261E] px-5 py-2.5 text-[14.5px] font-bold text-white no-underline">{tx("Позвонить гостю", "Call the guest")} {a.sos.phone}</a>}
               <a href="tel:112" className="rounded-full border-2 border-[#D7261E] px-5 py-2 text-[14.5px] font-bold text-[#8A1A14] no-underline">{tx("Позвонить 112", "Call 112")}</a>

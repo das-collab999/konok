@@ -8,7 +8,9 @@ import { useEffect, useRef, useState } from "react";
 import { PLACES } from "@/data/places";
 import { pick, useLang } from "@/lib/i18n";
 import { listUsers, useAuth, type User } from "@/lib/auth";
-import { activeTrip, sendSos, useStore, type Booking } from "@/lib/demoStore";
+import { activeTrip, sendSos, useStore, type Booking, type Ticket } from "@/lib/demoStore";
+import { readTraveller } from "@/lib/traveller";
+import { SosStatus } from "./SosStatus";
 
 /**
  * SOS для туриста в поездке: сигнал куратору с координатами,
@@ -43,6 +45,7 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
   const [state, setState] = useState<"idle" | "locating" | "sent">("idle");
   const [geo, setGeo] = useState<Geo | null>(null);
   const [note, setNote] = useState("");
+  const [sent, setSent] = useState<Ticket | null>(null);
   const place = PLACES.find((p) => p.slug === trip?.slug);
 
   const slug = trip?.slug;
@@ -63,7 +66,7 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
     setState("locating");
     const g = await locate();
     setGeo(g);
-    sendSos({ userId: me.id, userName: me.name, phone: me.phone, slug: trip?.slug, lat: g?.lat, lng: g?.lng, acc: g?.acc, note });
+    setSent(sendSos({ userId: me.id, userName: me.name, phone: me.phone, slug: trip?.slug, lat: g?.lat, lng: g?.lng, acc: g?.acc, note, country: readTraveller().country }));
     setState("sent");
   };
 
@@ -95,6 +98,7 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
         ) : (
           <div className="mt-5 grid gap-3 rounded-[18px] border border-[rgba(47,125,74,.5)] bg-[rgba(47,125,74,.15)] p-4">
             <strong className="text-[16px]">{tx("Сигнал отправлен", "Alert sent")}{curator ? ` · ${curator.name}` : ""}</strong>
+            {sent && <SosStatus ticket={sent} dark />}
             <p className="m-0 text-[14px] text-white/75">
               {geo ? `${tx("Ваши координаты", "Your coordinates")}: ${where}${geo.acc ? ` (±${geo.acc} ${tx("м", "m")})` : ""}` : tx("Координаты получить не удалось — включите геолокацию или скажите куратору, где вы.", "Couldn't get your location — turn on location or tell the curator where you are.")}
             </p>
