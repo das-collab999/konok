@@ -38,7 +38,7 @@ export function GuestPanel({ me }: { me: User }) {
           <span className="eyebrow eyebrow-light">{trip ? tx("Вы в поездке", "You're on a trip") : tx("Безопасность", "Safety")}</span>
           <h2 className="display m-0 mt-1.5 text-[22px] text-white">{trip ? trip.title : tx("Кнопка SOS всегда под рукой", "SOS is always at hand")}</h2>
           <p className="m-0 mt-1.5 text-[14px] leading-relaxed text-white/65">
-            {tx("Одно нажатие — куратор получит ваши координаты. Здесь же звонок куратору и номера 112, 103, 102, 101.", "One tap sends your location to the curator. Plus a call to your curator and 112, 103, 102, 101.")}
+            {tx("Одно нажатие — куратор и хозяин получат ваши координаты. Здесь же звонок куратору и номера 112, 103, 102, 101.", "One tap sends your location to the curator and host. Plus a call to your curator and 112, 103, 102, 101.")}
           </p>
         </div>
         <button type="button" onClick={() => setSos(true)} className="h-14 flex-none cursor-pointer rounded-full border-[3px] border-white bg-[#D7261E] px-7 text-[16px] font-extrabold tracking-[0.04em] text-white shadow-[0_10px_28px_rgba(215,38,30,.45)]">

@@ -8,6 +8,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { readBookings, type SavedBooking } from "./bookings";
+import { PLACES } from "@/data/places";
 
 export type Status = "new" | "confirmed" | "declined" | "done" | "cancelled";
 export type Booking = SavedBooking & { status: Status; createdAt: string; userId?: string; email?: string };
@@ -187,7 +188,10 @@ export function sendSos(d: { userId: string; userName: string; phone?: string; s
   const all = tickets();
   const now = new Date();
   const at = now.toISOString().slice(0, 16).replace("T", " ");
-  const where = d.lat != null && d.lng != null ? `${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}` : "координаты не получены";
+  const pl = d.slug ? PLACES.find((x) => x.slug === d.slug) : undefined;
+  const where = d.lat != null && d.lng != null
+    ? `${d.lat.toFixed(5)}, ${d.lng.toFixed(5)}`
+    : pl ? `координаты с телефона не получены; последнее известное место по брони — ${pl.title.ru} (${pl.lat}, ${pl.lng})` : "координаты не получены";
   const t: Ticket = {
     id: "SOS-" + now.getTime().toString(36).slice(-4).toUpperCase(),
     userId: d.userId,
