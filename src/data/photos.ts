@@ -40,6 +40,8 @@ export const PHOTOS: Record<string, PhotoMeta> = {
   "kn-custom-manas-1": { w: 1600, h: 1985, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-custom-tushoo-1": { w: 1600, h: 1065, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   // Еда: фото прислала команда (декабрь 2026), улучшены Real-ESRGAN
+  "kn-food-shorpo-1": { w: 1600, h: 1264, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-food-maksym-1": { w: 1600, h: 1066, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-food-manty-1": { w: 1600, h: 1051, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-food-kuurdak-1": { w: 1600, h: 1200, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-food-boorsok-1": { w: 944, h: 1256, widths: [640,  944], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
@@ -190,6 +192,8 @@ export const MEAL_PHOTO: Record<string, string> = {
   "Каймак с мёдом": "kn-food-kaimak-1",
   "Курут": "kn-food-kurut-1",
   "Талкан": "kn-food-talkan-1",
+  "Шорпо": "kn-food-shorpo-1",
+  "Максым и чалап": "kn-food-maksym-1",
   "Кумыс": "kn-food-kumys-1",
   "Плов": "kn-food-plov-1",
   "Чай с горными травами": "kn-food-tea-1",
