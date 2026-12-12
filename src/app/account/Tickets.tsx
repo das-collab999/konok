@@ -5,6 +5,7 @@ import { PLACES } from "@/data/places";
 import { pick } from "@/lib/i18n";
 import type { User } from "@/lib/auth";
 import { saveTickets, tickets, type Ticket } from "@/lib/demoStore";
+import { SosStatus } from "@/components/SosStatus";
 import { Empty, btnDark, btnGhost, btnGold, useTx } from "./parts";
 
 /** Переписка гостя с куратором. side = кто смотрит. */
@@ -65,6 +66,7 @@ export function TicketList({ list, me, side }: { list: Ticket[]; me: User; side:
                     {t.sos.phone && <a href={`tel:${t.sos.phone.replace(/\s/g, "")}`} className="font-semibold text-[#8A1A14]">{tx("Позвонить", "Call")} {t.sos.phone}</a>}
                   </div>
                 )}
+                {t.sos && <div className="mb-3"><SosStatus ticket={t} canAck={side === "curator"} by={`${me.name} (${me.role === "admin" ? tx("админ", "admin") : tx("куратор", "curator")})`} /></div>}
                 <div className="flex flex-col gap-2.5">
                   {t.messages.map((m, i) => (
                     <div key={i} className={`max-w-[85%] rounded-[14px] px-4 py-2.5 text-[14.5px] leading-relaxed ${m.from === side ? "self-end bg-[#C8102E] text-white" : "self-start border border-rule bg-paper"}`}>

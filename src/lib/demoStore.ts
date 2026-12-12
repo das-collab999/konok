@@ -23,7 +23,7 @@ export type Ticket = {
   createdAt: string;
   messages: { from: "guest" | "curator"; name: string; text: string; at: string }[];
   /** Сигнал SOS: где был гость в момент нажатия. */
-  sos?: { lat?: number; lng?: number; acc?: number; at: string; phone?: string };
+  sos?: { lat?: number; lng?: number; acc?: number; at: string; phone?: string; ts?: number; country?: string; ackBy?: string; ackAt?: string };
 };
 
 export type PlaceEdit = { price?: number; open?: boolean; blocked?: string[]; note?: string; hidden?: boolean };
@@ -184,7 +184,7 @@ export function hitsBlocked(blocked: string[], date: string, nights: number) {
 }
 
 /** Сигнал SOS: создаёт срочное обращение куратору с координатами. */
-export function sendSos(d: { userId: string; userName: string; phone?: string; slug?: string; lat?: number; lng?: number; acc?: number; note?: string }) {
+export function sendSos(d: { userId: string; userName: string; phone?: string; slug?: string; lat?: number; lng?: number; acc?: number; note?: string; country?: string }) {
   const all = tickets();
   const now = new Date();
   const at = now.toISOString().slice(0, 16).replace("T", " ");
@@ -201,7 +201,7 @@ export function sendSos(d: { userId: string; userName: string; phone?: string; s
     status: "open",
     createdAt: at.slice(0, 10),
     messages: [{ from: "guest", name: d.userName, text: `${d.note?.trim() || "Нужна срочная помощь."} Где я: ${where}.${d.phone ? ` Телефон: ${d.phone}.` : ""}`, at }],
-    sos: { lat: d.lat, lng: d.lng, acc: d.acc, at, phone: d.phone },
+    sos: { lat: d.lat, lng: d.lng, acc: d.acc, at, phone: d.phone, ts: now.getTime(), country: d.country },
   };
   saveTickets([t, ...all]);
   return t;
@@ -302,3 +302,12 @@ export function markRead(id: string, side: "guest" | "host") {
 }
 
 export const unread = (c: Chat, side: "guest" | "host") => c.messages.length - ((side === "guest" ? c.readGuest : c.readHost) ?? 0);
+
+/** Через сколько минут неподтверждённый SOS уходит в МЧС. В демо — 1 минута, в рабочей версии — 5. */
+export const SOS_ESCALATE_MIN = 1;
+
+/** Кто-то из куратора, хозяина или админа нажал «Принял сигнал». */
+export function ackSos(id: string, by: string) {
+  const at = new Date().toTimeString().slice(0, 5);
+  saveTickets(tickets().map((t) => (t.id === id && t.sos && !t.sos.ackBy ? { ...t, sos: { ...t.sos, ackBy: by, ackAt: at } } : t)));
+}
