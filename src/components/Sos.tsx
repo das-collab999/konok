@@ -88,9 +88,9 @@ export function SosSheet({ me, trip, onClose }: { me: User; trip: Booking | null
           <div className="mt-5 grid gap-3">
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={tx("Что случилось? Можно пропустить", "What happened? Optional")} className="h-12 rounded-[14px] border border-white/15 bg-white/[.06] px-4 text-[15px] text-white outline-none placeholder:text-white/40 focus:border-[#F9C80E]" />
             <button type="button" onClick={send} disabled={state === "locating"} className="flex h-16 cursor-pointer items-center justify-center gap-3 rounded-[18px] border-0 bg-[#D7261E] text-[17px] font-bold text-white shadow-[0_10px_30px_rgba(215,38,30,.45)] disabled:opacity-70">
-              {state === "locating" ? tx("Определяю место…", "Getting location…") : tx("Отправить сигнал куратору", "Send alert to curator")}
+              {state === "locating" ? tx("Определяю место…", "Getting location…") : tx("Отправить сигнал куратору и хозяину", "Send alert to curator and host")}
             </button>
-            <p className="m-0 text-[13px] leading-snug text-white/55">{tx("Куратор сразу увидит, кто вы, где вы и в какой семье остановились.", "Your curator instantly sees who you are, where you are and which family you're staying with.")}</p>
+            <p className="m-0 text-[13px] leading-snug text-white/55">{tx("Куратор и хозяин сразу увидят, кто вы и где вы.", "Your curator and host instantly see who you are and where you are.")}</p>
           </div>
         ) : (
           <div className="mt-5 grid gap-3 rounded-[18px] border border-[rgba(47,125,74,.5)] bg-[rgba(47,125,74,.15)] p-4">

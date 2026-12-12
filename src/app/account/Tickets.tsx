@@ -53,7 +53,15 @@ export function TicketList({ list, me, side }: { list: Ticket[]; me: User; side:
                     <strong>{tx("Сигнал SOS", "SOS alert")} · {t.sos.at}</strong>
                     {t.sos.lat != null && t.sos.lng != null ? (
                       <a href={`https://maps.google.com/?q=${t.sos.lat},${t.sos.lng}`} target="_blank" rel="noreferrer" className="font-semibold text-[#8A1A14]">{tx("Открыть на карте", "Open on map")} ({t.sos.lat.toFixed(4)}, {t.sos.lng.toFixed(4)}{t.sos.acc ? `, ±${t.sos.acc} м` : ""})</a>
-                    ) : <span>{tx("без координат", "no coordinates")}</span>}
+                    ) : (() => {
+                      // телефон не отдал координаты (сел, нет связи, запрет) — показываем последнее известное место: юрту из брони
+                      const pl = PLACES.find((x) => x.slug === t.slug);
+                      return pl ? (
+                        <span>{tx("Телефон не передал координаты. Последнее известное место — по брони:", "No GPS from the phone. Last known place, from the booking:")}{" "}
+                          <a href={`https://maps.google.com/?q=${pl.lat},${pl.lng}`} target="_blank" rel="noreferrer" className="font-semibold text-[#8A1A14]">{tx("открыть на карте", "open on map")} ({pl.lat.toFixed(4)}, {pl.lng.toFixed(4)})</a>
+                        </span>
+                      ) : <span>{tx("без координат", "no coordinates")}</span>;
+                    })()}
                     {t.sos.phone && <a href={`tel:${t.sos.phone.replace(/\s/g, "")}`} className="font-semibold text-[#8A1A14]">{tx("Позвонить", "Call")} {t.sos.phone}</a>}
                   </div>
                 )}

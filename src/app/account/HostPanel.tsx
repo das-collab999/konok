@@ -9,7 +9,7 @@ import { PLACES } from "@/data/places";
 import { pick } from "@/lib/i18n";
 import type { User } from "@/lib/auth";
 import { listUsers } from "@/lib/auth";
-import { COMMISSION, allBookings, edits, saveEdit, setStatus, useStore, usd } from "@/lib/demoStore";
+import { COMMISSION, allBookings, edits, saveEdit, setStatus, tickets, useStore, usd } from "@/lib/demoStore";
 import { REVIEWS } from "@/data/reviews";
 import { Stars } from "@/components/Reviews";
 import { ChatInbox } from "@/components/Chat";
@@ -58,8 +58,39 @@ export function HostPanel({ me }: { me: User }) {
   const blocked = e.blocked ?? [];
   const open = e.open ?? true;
 
+  // SOS от гостей любого из мест хозяина: хозяин ближе всех и знает местность
+  const alarms = tick >= 0 ? tickets().filter((t) => t.sos && t.status !== "closed" && t.slug && mySlugs.includes(t.slug)) : [];
+
   return (
     <div className="grid gap-6">
+      {alarms.map((a) => {
+        const pl = PLACES.find((p) => p.slug === a.slug);
+        const has = a.sos?.lat != null && a.sos?.lng != null;
+        const lat = has ? a.sos!.lat! : pl?.lat;
+        const lng = has ? a.sos!.lng! : pl?.lng;
+        return (
+          <section key={a.id} className="rounded-[20px] border-2 border-[#D7261E] bg-[#FBE3E1] p-4 text-[#8A1A14] sm:p-5">
+            <p className="m-0 text-[17px] font-extrabold">SOS · {a.userName} · {pl ? pick(pl.title, lang) : ""}</p>
+            <p className="m-0 mt-1 text-[14.5px] leading-relaxed">
+              {tx("Ваш гость нажал SOS", "Your guest pressed SOS")} · {a.sos?.at}.{" "}
+              {has
+                ? tx("Координаты с телефона гостя:", "Coordinates from the guest's phone:")
+                : tx("Телефон не передал координаты. Последнее известное место — ваше место по брони:", "No GPS from the phone. Last known place is your place from the booking:")}{" "}
+              {lat != null && lng != null && (
+                <a href={`https://maps.google.com/?q=${lat},${lng}`} target="_blank" rel="noreferrer" className="font-bold text-[#8A1A14] underline">
+                  {tx("открыть на карте", "open on map")} ({lat.toFixed(4)}, {lng.toFixed(4)}{has && a.sos?.acc ? `, ±${a.sos.acc} м` : ""})
+                </a>
+              )}
+            </p>
+            {a.messages[0]?.text && <p className="m-0 mt-1.5 text-[14px] text-[#8A1A14]/80">«{a.messages[0].text}»</p>}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {a.sos?.phone && <a href={`tel:${a.sos.phone.replace(/\s/g, "")}`} className="rounded-full bg-[#D7261E] px-5 py-2.5 text-[14.5px] font-bold text-white no-underline">{tx("Позвонить гостю", "Call the guest")} {a.sos.phone}</a>}
+              <a href="tel:112" className="rounded-full border-2 border-[#D7261E] px-5 py-2 text-[14.5px] font-bold text-[#8A1A14] no-underline">{tx("Позвонить 112", "Call 112")}</a>
+            </div>
+            <p className="m-0 mt-2 text-[13px] text-[#8A1A14]/75">{tx("Куратор тоже получил сигнал. Если знаете, куда пошёл гость, — сообщите куратору и спасателям.", "The curator got the alert too. If you know where the guest went, tell the curator and rescuers.")}</p>
+          </section>
+        );
+      })}
       {mySlugs.length > 1 && (
         <select value={slug} onChange={(ev) => setSlug(ev.target.value)} className="field max-w-md">
           {mySlugs.map((s) => <option key={s} value={s}>{pick(PLACES.find((p) => p.slug === s)!.title, lang)}</option>)}
