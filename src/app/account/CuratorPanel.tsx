@@ -7,6 +7,7 @@ import type { User } from "@/lib/auth";
 import { CHECK_ITEMS, allBookings, checks, edits, saveCheck, setStatus, tickets, useStore } from "@/lib/demoStore";
 import { Block, BookingRow, Empty, Stat, btnGhost, btnGold, useTx } from "./parts";
 import { TicketList } from "./Tickets";
+import { LastPoints } from "@/components/Track";
 
 export function CuratorPanel({ me }: { me: User }) {
   const { lang, tx } = useTx();
@@ -38,6 +39,8 @@ export function CuratorPanel({ me }: { me: User }) {
           <span className="text-[14.5px]">{tx("Турист просит срочной помощи — откройте сигнал ниже и позвоните ему.", "A traveller needs urgent help — open the alert below and call them.")}</span>
         </div>
       )}
+
+      <LastPoints slugs={fam} />
 
       <Block title={tx("Вопросы туристов", "Traveller questions")}>
         <TicketList list={myTickets} me={me} side="curator" />

@@ -6,6 +6,7 @@ import { Offline } from "@/components/Offline";
 import { ArtDefs } from "@/components/art";
 import { AutoTranslate } from "@/components/AutoTranslate";
 import { SosButton } from "@/components/Sos";
+import { TrackRunner } from "@/components/Track";
 import { TravellerPrompt } from "@/components/Traveller";
 import { HardNav } from "@/components/HardNav";
 
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TabBar />
           <AutoTranslate />
           <SosButton />
+          <TrackRunner />
           <TravellerPrompt />
           <HardNav />
         </LangProvider>
