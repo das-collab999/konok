@@ -502,3 +502,7 @@ input[type="date"].field::-webkit-date-and-time-value { line-height: 46px; }
 
 /* Гость уже бывал в Кыргызстане — тексты для новичков не показываем */
 html.traveller-exp .newbie { display: none !important; }
+
+/* список вариантов в выпадающем меню всегда тёмный текст на белом (на красном/тёмном фоне иначе текст белый на белом) */
+select option { color: #1f1a17; background-color: #ffffff; }
+select option:disabled { color: #8a817a; }
