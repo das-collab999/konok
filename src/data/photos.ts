@@ -129,6 +129,9 @@ export const PHOTOS: Record<string, PhotoMeta> = {
   "kn-boz-uy-2": { w: 1600, h: 1951, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-boz-uy-3": { w: 1340, h: 2388, widths: [640, 1200, 1340], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-boz-uy-4": { w: 1600, h: 1404, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-kel-suu-2": { w: 1600, h: 1067, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-kel-suu-3": { w: 1600, h: 1793, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-kel-suu-4": { w: 1200, h: 2139, widths: [640,  1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-kel-suu-1": { w: 1600, h: 898, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "alaarcha-w": { w: 600, h: 400, widths: [320, 600], author: "Gael Varoquaux", license: "CC BY 2.0", source: "Openverse", page: "https://www.flickr.com/photos/66885349@N03/15248931769" },
   "arslanbob": { w: 1200, h: 900, widths: [640, 1200], author: "Phopsiri Pianphatikul", license: "Unsplash License", source: "Openverse", page: "https://unsplash.com/photos/KCp4W1qvztc" },
@@ -251,7 +254,7 @@ export const EXPERIENCE_PHOTO: string[] = ["kn-exp-felt-1", "kn-exp-cooking-1", 
 
 /** Галереи: все снимки места или рассказа (ключ места — slug, рассказа — "story:slug"). */
 export const GALLERY: Record<string, string[]> = {
-  "story:kel-suu": ["kn-kel-suu-1"],
+  "story:kel-suu": ["kn-kel-suu-1", "kn-kel-suu-2", "kn-kel-suu-3", "kn-kel-suu-4"],
   "sonkul-aseke": ["kn-sonkul-aseke-1", "kn-sonkul-aseke-2", "kn-sonkul-aseke-3", "kn-sonkul-aseke-4"],
   "tash-rabat": ["kn-tash-rabat-place-1", "kn-tash-rabat-place-2", "kn-tash-rabat-place-3", "kn-tash-rabat-place-4"],
   "jety-oguz": ["kn-jety-oguz-place-1", "kn-jety-oguz-place-2", "kn-jety-oguz-place-3", "kn-jety-oguz-place-4"],
