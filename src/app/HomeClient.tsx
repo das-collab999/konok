@@ -14,7 +14,7 @@ import { EthnoBand, MOTIFS, Medallion, Motif, TermeBand, type MotifName } from "
 import { PhotoSlot } from "@/components/PhotoSlot";
 import { Photo, hasPhoto } from "@/components/Photo";
 import { STORIES } from "@/data/stories";
-import { STORY_PHOTO } from "@/data/photos";
+import { EXPERIENCE_PHOTO, STORY_PHOTO } from "@/data/photos";
 import { ROUTES } from "@/data/trip";
 
 const EXP_ICONS: IconName[] = ["wool", "food", "horse", "ball"];
@@ -261,13 +261,19 @@ export function HomeClient({ places }: { places: Place[] }) {
           <h3 className="display m-0 mb-6 mt-14 text-[27px] text-ink-2">{t.home.expTitle}</h3>
           <div className="grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
             {t.home.experiences.map((e, i) => (
-              <div key={e.t} className="rounded-2xl border border-rule bg-cream-2 p-[22px]">
-                <span className="mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-rule bg-paper text-ink">
-                  <Icon name={EXP_ICONS[i % EXP_ICONS.length]} size={20} strokeWidth={1.7} />
-                </span>
-                <h4 className="m-0 text-[17px] font-bold">{e.t}</h4>
-                <p className="m-0 mt-2 text-[14px] leading-relaxed text-fg-muted">{e.d}</p>
-                <span className="mt-3 block text-[13.5px] font-bold text-teal">{e.p}</span>
+              <div key={e.t} className="overflow-hidden rounded-2xl border border-rule bg-cream-2">
+                {EXPERIENCE_PHOTO[i] ? (
+                  <PhotoSlot name={EXPERIENCE_PHOTO[i]} alt={e.t} sizes="(max-width: 640px) 92vw, 300px" className="aspect-[3/2]" />
+                ) : (
+                  <span className="m-[22px] mb-0 flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-rule bg-paper text-ink">
+                    <Icon name={EXP_ICONS[i % EXP_ICONS.length]} size={20} strokeWidth={1.7} />
+                  </span>
+                )}
+                <div className="p-[22px]">
+                  <h4 className="m-0 text-[17px] font-bold">{e.t}</h4>
+                  <p className="m-0 mt-2 text-[14px] leading-relaxed text-fg-muted">{e.d}</p>
+                  <span className="mt-3 block text-[13.5px] font-bold text-teal">{e.p}</span>
+                </div>
               </div>
             ))}
           </div>

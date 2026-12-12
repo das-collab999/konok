@@ -15,10 +15,10 @@ export function StoriesIndex() {
   const places = STORIES.filter((s) => s.kind === "place");
   const customs = STORIES.filter((s) => s.kind === "custom");
 
-  const card = (slug: string, art: Parameters<typeof Art>[0]["name"], title: string, lead: string) => (
+  const card = (slug: string, art: Parameters<typeof Art>[0]["name"], title: string, lead: string, first = false) => (
     <li key={slug} className="overflow-hidden surface">
       <Link href={`/stories/${slug}/`} className="block text-fg no-underline">
-        <PhotoSlot name={STORY_PHOTO[slug]} alt={title} sizes="(max-width: 640px) 90vw, 380px" className="aspect-[3/2]" />
+        <PhotoSlot name={STORY_PHOTO[slug]} alt={title} sizes="(max-width: 640px) 90vw, 380px" className="aspect-[3/2]" priority={first} />
         <div className="p-5">
           <h3 className="serif m-0 text-[18px]">{title}</h3>
           <p className="m-0 mt-2.5 text-[15px] leading-relaxed text-fg-muted">{lead}</p>
@@ -39,7 +39,7 @@ export function StoriesIndex() {
         <h2 className="display m-0 mt-4 text-[clamp(21px,2.9vw,30px)]">{t.common.customsTitle}</h2>
         <p className="m-0 mt-3 max-w-[62ch] text-[16px] leading-relaxed text-fg-muted">{t.common.customsSub}</p>
         <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {customs.map((s) => card(s.slug, s.art, pick(s.title, lang), pick(s.lead, lang)))}
+          {customs.map((s, i) => card(s.slug, s.art, pick(s.title, lang), pick(s.lead, lang), i === 0))}
         </ul>
       </section>
 
