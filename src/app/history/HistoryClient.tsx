@@ -32,6 +32,7 @@ export function HistoryClient() {
                   <Photo
                     name={ERA_PHOTO[e.id]} alt={pick(e.title, lang)}
                     sizes="(max-width: 640px) 90vw, 560px"
+                    priority={i === 0}
                     className="mb-5 block aspect-[3/2] w-full max-w-[560px] object-cover"
                   />
                 )}
