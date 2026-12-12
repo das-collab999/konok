@@ -66,13 +66,7 @@ export function StaysClient({ places }: { places: Place[] }) {
   return (
     <>
       <PageHead eyebrow={t.nav.stays} title={t.home.staysTitle} sub={t.home.staysSub}>
-          <div className="mt-7 grid gap-4 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(46,5,10,.24)] sm:grid-cols-3 sm:p-5">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="s-region" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.where}</label>
-              <select id="s-region" value={region} onChange={(e) => setRegion(e.target.value as Region | "all")} className="field cursor-pointer">
-                {REGIONS.map((r) => <option key={r.key} value={r.key}>{pick(r.label, lang)}</option>)}
-              </select>
-            </div>
+          <div className="mt-7 grid gap-4 rounded-2xl bg-white/[.97] p-4 text-fg shadow-[0_24px_60px_rgba(46,5,10,.24)] sm:grid-cols-2 sm:p-5">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="s-date" className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-fg-muted">{t.home.when}</label>
               <input id="s-date" type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="field" />
@@ -87,13 +81,12 @@ export function StaysClient({ places }: { places: Place[] }) {
 
       <section className="mx-auto max-w-[1220px] px-5 py-10 sm:px-10">
         <div className="flex flex-col gap-3">
-          <div role="group" aria-label={t.home.where} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-            {REGIONS.map((r) => (
-              <button key={r.key} type="button" aria-pressed={region === r.key} onClick={() => setRegion(r.key)} className={chip(region === r.key)}>
-                {pick(r.label, lang)}
-              </button>
-            ))}
-          </div>
+          {region !== "all" && (
+            <p className="m-0 flex flex-wrap items-center gap-3 text-[14.5px] text-fg-muted">
+              <span>{lang === "en" || lang === "zh" ? "Region from the map:" : "Область с карты:"} <strong className="text-fg">{pick(REGIONS.find((r) => r.key === region)!.label, lang)}</strong></span>
+              <button type="button" onClick={() => setRegion("all")} className="cursor-pointer text-[13.5px] font-semibold text-teal underline underline-offset-4">{lang === "en" || lang === "zh" ? "Show all" : "Показать все места"}</button>
+            </p>
+          )}
           <div role="group" aria-label={t.home.importantForMe} className="-mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
             <span className="mr-1 flex-none whitespace-nowrap text-[13px] text-fg-subtle">{t.home.importantForMe}:</span>
             {FEATURES.map((f) => (

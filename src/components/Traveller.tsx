@@ -72,7 +72,6 @@ export function TravellerPrompt() {
         <button type="button" onClick={() => done()} disabled={!country && first === undefined} className="pill pill-accent mt-4 h-12 w-full cursor-pointer disabled:opacity-50">
           {tr(lang, "Готово", "Done")}
         </button>
-        <p className="m-0 mt-2 text-center text-[12.5px] text-fg-subtle">{tr(lang, "Ответы хранятся только на вашем телефоне. Изменить можно в путеводителе.", "Answers stay on your phone. Change them in the guide.")}</p>
       </div>
     </div>
   );
