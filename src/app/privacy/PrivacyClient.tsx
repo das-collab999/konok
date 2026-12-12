@@ -20,7 +20,7 @@ const SECS: Sec[] = [
   ]},
   { h: ["Передача третьим лицам", "Disclosure"], p: [
     ["Хозяину места передаются имя, номер телефона, даты поездки и число гостей.", "The Host receives the name, phone number, travel dates and number of guests."],
-    ["Куратору доступны сведения о брони и сигнал SOS с местоположением.", "The Curator has access to booking details and the SOS signal with location."],
+    ["Куратору доступны сведения о брони и сигнал SOS с местоположением. Сигнал SOS с местоположением также передаётся Хозяину места, где остановился Пользователь, — для оказания помощи.", "The Curator has access to booking details and the SOS signal with location. The SOS signal with location is also shared with the Host of the place where the User is staying, so they can help."],
     ["Иным лицам персональные данные передаются только в случаях, предусмотренных законодательством Кыргызской Республики.", "Data is disclosed to others only where required by the laws of the Kyrgyz Republic."],
   ]},
   { h: ["Хранение и защита", "Storage and protection"], p: [

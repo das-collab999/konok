@@ -42,7 +42,7 @@ const SECS: Sec[] = [
   { h: ["Ответственность сторон", "Liability"], p: [
     ["Хозяин отвечает за безопасность размещения, в том числе печного отопления, газового и электрического оборудования, а также животных, используемых для прогулок.", "The Host is responsible for the safety of the accommodation, including stove heating, gas and electrical equipment, and animals used for rides."],
     ["Сервис отвечает за достоверность сведений, проверенных Куратором, и за передачу заявки Хозяину.", "The Service is responsible for the accuracy of information checked by the Curator and for delivering the request to the Host."],
-    ["Функция SOS передаёт сведения о местоположении Куратору и не является вызовом экстренных служб. В экстренной ситуации Пользователь звонит по номеру 112.", "The SOS function sends location data to the Curator and is not a call to emergency services. In an emergency the User calls 112."],
+    ["Функция SOS передаёт сведения о местоположении Куратору и Хозяину и не является вызовом экстренных служб. В экстренной ситуации Пользователь звонит по номеру 112.", "The SOS function sends location data to the Curator and the Host and is not a call to emergency services. In an emergency the User calls 112."],
     ["Сервис рекомендует Пользователю оформить полис туристического страхования на весь период поездки.", "The Service recommends that the User buy travel insurance for the whole trip."],
   ]},
   { h: ["Персональные данные", "Personal data"], p: [
