@@ -18,6 +18,16 @@ export type PhotoMeta = {
 };
 
 export const PHOTOS: Record<string, PhotoMeta> = {
+  // Кок-бору, Нооруз и история: фото прислала команда (декабрь 2026)
+  "kn-custom-kokboru-1": { w: 1600, h: 1067, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-custom-nooruz-1": { w: 1600, h: 1067, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-hist-petro-1": { w: 1050, h: 788, widths: [640,  1050], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-hist-silk-1": { w: 1600, h: 1067, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-hist-burana-1": { w: 1200, h: 1600, widths: [640,  1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-hist-nomad-1": { w: 1200, h: 672, widths: [640,  1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-hist-russia-1": { w: 1600, h: 1067, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-hist-soviet-1": { w: 1200, h: 900, widths: [640,  1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
+  "kn-hist-today-1": { w: 1600, h: 900, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   // Впечатления: фото прислала команда (номера машин размыты, лицо ребёнка не показано)
   "kn-exp-transfer-1": { w: 1200, h: 800, widths: [640, 1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-exp-felt-1": { w: 1200, h: 1243, widths: [640, 1200], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
@@ -204,11 +214,11 @@ export const STORY_PHOTO: Record<string, string> = {
   "boz-uy": "kn-boz-uy-1",
   "konok-dastorkon": "kn-dastorkon-1",
   manas: "kn-custom-manas-1",
-  "kok-boru": "jetyoguz-horses-w",
+  "kok-boru": "kn-custom-kokboru-1",
   shyrdak: "kn-custom-shyrdak-1",
   "ak-kalpak": "kn-custom-ak-kalpak-1",
   "tushoo-kesuu": "kn-custom-tushoo-1",
-  nooruz: "kn-food-tea-1",
+  nooruz: "kn-custom-nooruz-1",
 };
 
 /** Снимок для обычая со страницы истории. */
@@ -216,18 +226,19 @@ export const CUSTOM_PHOTO: Record<string, string> = {
   yurt: "kn-boz-uy-1",
   felt: "kn-custom-shyrdak-1",
   table: "kn-dastorkon-1",
-  kokboru: "jailoo-w",
+  kokboru: "kn-custom-kokboru-1",
 };
 
 /** Снимок для эпохи на ленте времени. */
 export const ERA_PHOTO: Record<string, string> = {
-  petro: "petroglyph-w",
-  silk: "tashrabat-w",
-  karakhanid: "burana-w",
-  nomad: "jailoo-w",
-  russia: "karakol-cathedral-w",
-  soviet: "bishkek-w",
-  today: "museum-w",
+  petro: "kn-hist-petro-1",
+  silk: "kn-hist-silk-1",
+  karakhanid: "kn-hist-burana-1",
+  manas: "kn-custom-manas-1",
+  nomad: "kn-hist-nomad-1",
+  russia: "kn-hist-russia-1",
+  soviet: "kn-hist-soviet-1",
+  today: "kn-hist-today-1",
 };
 
 /** Снимок для впечатления (порядок как в t.home.experiences). */
@@ -236,7 +247,7 @@ export const TRANSPORT_PHOTO: Record<string, string> = {
   "Трансфер от Конок": "kn-exp-transfer-1",
   "Верхом": "kn-exp-horse-1",
 };
-export const EXPERIENCE_PHOTO: string[] = ["kn-exp-felt-1", "kn-exp-cooking-1", "kn-exp-horse-1", "sunset-w"];
+export const EXPERIENCE_PHOTO: string[] = ["kn-exp-felt-1", "kn-exp-cooking-1", "kn-exp-horse-1", "kn-custom-kokboru-1"];
 
 /** Галереи: все снимки места или рассказа (ключ места — slug, рассказа — "story:slug"). */
 export const GALLERY: Record<string, string[]> = {
