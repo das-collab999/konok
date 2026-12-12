@@ -81,7 +81,7 @@ export function BookingCard({ place: base }: { place: Place }) {
   };
 
   return (
-    <aside id="book" className="w-full scroll-mt-20 lg:sticky lg:top-24 lg:w-[380px] lg:flex-none">
+    <aside id="book" className="w-full scroll-mt-20 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-[380px] lg:flex-none lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin]">
       <div className="panel p-6 sm:p-7">
         <div className="flex items-baseline gap-2 border-b border-rule pb-5">
           <span className="display text-[34px] leading-none text-ink-2">${place.pricePerPersonUsd}</span>

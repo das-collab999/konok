@@ -18,6 +18,7 @@ export type PhotoMeta = {
 };
 
 export const PHOTOS: Record<string, PhotoMeta> = {
+  "kn-hist-burana-wide": { w: 1600, h: 1067, widths: [640, 1200, 1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   // Кок-бору, Нооруз и история: фото прислала команда (декабрь 2026)
   "kn-custom-kokboru-1": { w: 1600, h: 1067, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
   "kn-custom-nooruz-1": { w: 1600, h: 1067, widths: [640,  1200,  1600], author: "Команда Конока", license: "Предоставлено командой", source: "Конок", page: "" },
@@ -209,7 +210,7 @@ export const STORY_PHOTO: Record<string, string> = {
   boorsok: "kn-food-boorsok-1",
   kumys: "kn-food-kumys-1",
   plov: "kn-food-plov-1",
-  burana: "kn-hist-burana-1",
+  burana: "kn-hist-burana-wide",
   "tash-rabat": "kn-hist-silk-1",
   "son-kul": "kn-son-kul-1",
   "issyk-kul": "kn-issyk-kul-1",
@@ -240,7 +241,7 @@ export const CUSTOM_PHOTO: Record<string, string> = {
 export const ERA_PHOTO: Record<string, string> = {
   petro: "kn-hist-petro-1",
   silk: "kn-hist-silk-1",
-  karakhanid: "kn-hist-burana-1",
+  karakhanid: "kn-hist-burana-wide",
   manas: "kn-custom-manas-1",
   nomad: "kn-hist-nomad-1",
   russia: "kn-hist-russia-1",
