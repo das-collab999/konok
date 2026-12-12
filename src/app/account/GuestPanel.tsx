@@ -11,6 +11,7 @@ import { useFavourites } from "@/lib/favourites";
 import { PlaceCard } from "@/components/PlaceCard";
 import { Block, BookingRow, Empty, Stat, btnGhost, useTx } from "./parts";
 import { NewTicket, TicketList } from "./Tickets";
+import { TrackToggle } from "@/components/Track";
 
 export function GuestPanel({ me }: { me: User }) {
   const { tx } = useTx();
@@ -46,6 +47,7 @@ export function GuestPanel({ me }: { me: User }) {
         </button>
       </section>
       {sos && <SosSheet me={me} trip={trip} onClose={() => setSos(false)} />}
+      <TrackToggle />
 
       <Block title={tx("Мои поездки", "My trips")} right={<Link href="/stays/" className={btnGhost}>{tx("Найти жильё", "Find a stay")}</Link>}>
         {mine.length ? (

@@ -15,6 +15,7 @@ import { Stars } from "@/components/Reviews";
 import { ChatInbox } from "@/components/Chat";
 import { AvailBadge } from "@/components/Availability";
 import { SosStatus } from "@/components/SosStatus";
+import { LastPoints } from "@/components/Track";
 import { Block, BookingRow, Empty, Stat, btnDark, btnGhost, btnGold, useTx } from "./parts";
 
 export function HostPanel({ me }: { me: User }) {
@@ -93,6 +94,7 @@ export function HostPanel({ me }: { me: User }) {
           </section>
         );
       })}
+      <LastPoints slugs={mySlugs} />
       {mySlugs.length > 1 && (
         <select value={slug} onChange={(ev) => setSlug(ev.target.value)} className="field max-w-md">
           {mySlugs.map((s) => <option key={s} value={s}>{pick(PLACES.find((p) => p.slug === s)!.title, lang)}</option>)}
